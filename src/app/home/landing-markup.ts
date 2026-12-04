@@ -1,28 +1,40 @@
 const customerReviews = [
-  "I ordered an urgent replacement part for my business, and it arrived a full two days ahead of the estimated delivery date. The real-time tracking updates were accurate at every single checkpoint, which gave me complete peace of mind.",
-  "Hands down the best shipping experience I have had in years. Every single box in my multi-piece order arrived in pristine condition with zero dents, crushed corners, or rough handling.",
-  "Customer support was remarkably responsive when I realized I entered the wrong apartment number after dispatch. They updated my delivery instructions immediately, and the parcel still arrived right on time.",
-  "Fast, dependable, and fairly priced. I switched to using them for all my small business shipments three months ago, and they haven't missed a single delivery window since.",
-  "Our local delivery driver was courteous, rang the doorbell as requested, and placed the package safely under the porch cover out of the rain. That kind of attention to detail really stands out.",
-  "International shipping usually causes me a lot of stress, especially around border delays, but customs clearance was completely smooth and my parcel arrived right on the promised day.",
-  "I needed a fragile ceramic gift shipped across the country, and I was worried it wouldn't survive the trip. It arrived completely intact and well-cushioned thanks to their careful handling.",
-  "Their shipping rates are noticeably more competitive than the major carriers I used previously, yet their transit times are actually faster. It is rare to get both savings and speed.",
-  "We moved our entire e-commerce fulfillment over to this logistics team six months ago, and customer complaints about late or missing orders have dropped to virtually zero.",
-  "The courier arrived for pickup right on schedule and delivered the package to my client the very next afternoon. You really can't ask for smoother, more reliable service.",
-  "Even right in the middle of the peak holiday rush, they managed to get all my family gifts delivered before the weekend. Their operational efficiency is genuinely impressive.",
-  "Our commercial pallet shipment arrived cleanly wrapped, properly secured, and completely undamaged at our warehouse dock. Communication from the freight coordinator was solid throughout.",
-  "Five-star service all around! They handled a heavy, oversized furniture delivery with extreme care and carried it right up to my front door without a single scratch.",
-  "I have received over a dozen deliveries through this company over the past year, and every single experience has been punctual, smooth, and consistently professional.",
-  "Dependable logistics partners are hard to find these days, so I am glad I found this team. Even as a smaller shipper, they treat my account with the same priority as a large enterprise.",
-  "Zero lost parcels, fast regional transit times, and helpful human support whenever I have a quick question. They have easily become my first choice for every shipment.",
-  "From the moment the shipping label was created to the final knock on my front door, the communication and execution were top-notch. I wouldn't hesitate to recommend them.",
+  {"name":"Olivia Bennett","rating":5,"quote":"I ordered an urgent replacement part for my business, and it arrived a full two days ahead of the estimated delivery date. The real-time tracking updates were accurate at every single checkpoint, which gave me complete peace of mind.","portrait":[131,88]}, // Quote 1
+  {"name":"Alex Carter","rating":4.5,"quote":"Hands down the best shipping experience I have had in years. Every single box in my multi-piece order arrived in pristine condition with zero dents, crushed corners, or rough handling.","portrait":[322,88]}, // Quote 2
+  {"name":"Charlotte Hayes","rating":4,"quote":"Customer support was remarkably responsive when I realized I entered the wrong apartment number after dispatch. They updated my delivery instructions immediately, and the parcel still arrived right on time.","portrait":[513,88]}, // Quote 3
+  {"name":"Jordan Taylor","rating":5,"quote":"Fast, dependable, and fairly priced. I switched to using them for all my small business shipments three months ago, and they haven't missed a single delivery window since.","portrait":[895,88]}, // Quote 4
+  {"name":"Amelia Brooks","rating":4.5,"quote":"Our local delivery driver was courteous, rang the doorbell as requested, and placed the package safely under the porch cover out of the rain. That kind of attention to detail really stands out.","portrait":[1086,88]}, // Quote 5
+  {"name":"Morgan Reed","rating":4,"quote":"International shipping usually causes me a lot of stress, especially around border delays, but customs clearance was completely smooth and my parcel arrived right on the promised day.","portrait":[131,274]}, // Quote 6
+  {"name":"Taylor Brooks","rating":4.5,"quote":"I needed a fragile ceramic gift shipped across the country, and I was worried it wouldn't survive the trip. It arrived completely intact and well-cushioned thanks to their careful handling.","portrait":[513,274]}, // Quote 8
+  {"name":"Eleanor Clarke","rating":4,"quote":"Their shipping rates are noticeably more competitive than the major carriers I used previously, yet their transit times are actually faster. It is rare to get both savings and speed.","portrait":[704,274]}, // Quote 9
+  {"name":"Casey Bennett","rating":5,"quote":"We moved our entire e-commerce fulfillment over to this logistics team six months ago, and customer complaints about late or missing orders have dropped to virtually zero.","portrait":[895,274]}, // Quote 10
+  {"name":"Hannah Collins","rating":4.5,"quote":"The courier arrived for pickup right on schedule and delivered the package to my client the very next afternoon. You really can't ask for smoother, more reliable service.","portrait":[1086,274]}, // Quote 11
+  {"name":"Grace Sullivan","rating":5,"quote":"Even right in the middle of the peak holiday rush, they managed to get all my family gifts delivered before the weekend. Their operational efficiency is genuinely impressive."}, // Quote 13
+  {"name":"Chloe Parker","rating":4,"quote":"Our commercial pallet shipment arrived cleanly wrapped, properly secured, and completely undamaged at our warehouse dock. Communication from the freight coordinator was solid throughout."}, // Quote 15
+  {"name":"Cameron Hayes","rating":5,"quote":"Five-star service all around! They handled a heavy, oversized furniture delivery with extreme care and carried it right up to my front door without a single scratch.","portrait":[704,460]}, // Quote 18
+  {"name":"Emily Carter","rating":4.5,"quote":"I have received over a dozen deliveries through this company over the past year, and every single experience has been punctual, smooth, and consistently professional.","portrait":[895,460]}, // Quote 19
+  {"name":"Natalie Brooks","rating":4,"quote":"Dependable logistics partners are hard to find these days, so I am glad I found this team. Even as a smaller shipper, they treat my account with the same priority as a large enterprise.","portrait":[704,646]}, // Quote 23
+  {"name":"Rowan Fletcher","rating":5,"quote":"Zero lost parcels, fast regional transit times, and helpful human support whenever I have a quick question. They have easily become my first choice for every shipment.","portrait":[895,646]}, // Quote 24
+  {"name":"Lily Fletcher","rating":4.5,"quote":"From the moment the shipping label was created to the final knock on my front door, the communication and execution were top-notch. I wouldn't hesitate to recommend them.","portrait":[1277,646]}, // Quote 25
 ]
 
-const reviewCards = customerReviews.map((quote, index) => `
+const reviewRating = (customerReviews.reduce((total, review) => total + review.rating, 0) / customerReviews.length).toFixed(1)
+
+const reviewCards = customerReviews.map(({ name, quote, rating, portrait }, index) => `
             <li class="reviews-item"${index === 0 ? '' : ' hidden'}>
               <blockquote class="reviews-card">
                 <p>${quote}</p>
+                <span class="reviews-rating" role="img" aria-label="${rating} out of 5 stars">
+                  <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="reviews-rating-fill" style="width:${rating * 20}%" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </span>
               </blockquote>
+              <div class="reviews-profile">
+                ${portrait
+                  ? `<span class="reviews-avatar reviews-portrait" aria-hidden="true" style="background-position:${(portrait[0] - 55) / (1408 - 110) * 100}% ${(portrait[1] - 55) / (768 - 110) * 100}%"></span>`
+                  : `<span class="reviews-avatar" aria-hidden="true">${name.split(' ').map(part => part[0]).join('')}</span>`}
+                <span>${name}</span>
+              </div>
             </li>`).join('')
 
 // Static markup adapted from the supplied landing design.
@@ -503,7 +515,8 @@ export const landingMarkup = String.raw`
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <header class="reviews-heading">
           <h2 id="testimonials-title">Customer Reviews <strong>from Pickup to Delivery</strong></h2>
-          <p class="reviews-summary">${customerReviews.length} reviews</p>
+          <p class="reviews-summary"><span class="reviews-summary-star" aria-hidden="true">&#9733;</span> <strong>${reviewRating}/5</strong> from ${customerReviews.length} reviews</p>
+          <p class="reviews-summary">Illustrative portraits</p>
         </header>
 
         <div class="reviews-layout">
