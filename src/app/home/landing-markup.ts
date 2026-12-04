@@ -1,3 +1,42 @@
+// Fictional review content for previewing the review layout.
+const sampleReviews = [
+  ['AM', 5, 'I used the tracking number on my receipt to follow the parcel through delivery.'],
+  ['TO', 4, 'The tracking timeline made it easy to check when the parcel was picked up.'],
+  ['NE', 5, 'The freight paperwork and tracking number were easy to keep together.'],
+  ['AO', 5, 'I sent a box to my family and could see when it was out for delivery.'],
+  ['ZI', 4, 'The last recorded location helped me answer a question about where my parcel was.'],
+  ['LF', 5, 'I scanned the QR code on the ticket and opened the shipment details right away.'],
+  ['ON', 5, 'I knew when the package had been picked up and when it reached its destination.'],
+  ['CE', 4, 'The shipment page was easy to read on my phone.'],
+  ['TA', 5, 'I shared the tracking number with the recipient so we could both follow the parcel.'],
+  ['KS', 4, 'The estimated delivery date helped me plan when to collect the package.'],
+  ['DO', 5, 'The update times made it clear which shipment milestone was the most recent.'],
+  ['ME', 5, 'I could check whether my parcel had been delivered while I was away.'],
+  ['JA', 4, 'The progress stages gave me a quick overview before I opened the timeline.'],
+  ['SI', 5, 'It was simple to check the status of a road shipment from the receipt.'],
+  ['NU', 5, 'I liked being able to see the package details alongside the tracking updates.'],
+  ['EO', 4, 'The pickup and delivery entries were easy to find in the shipment history.'],
+  ['LC', 5, 'I checked the freight status before making arrangements at the receiving end.'],
+  ['RA', 4, 'The latest location and update time answered what I needed to know.'],
+  ['OB', 5, 'Having a tracking number made it easier to coordinate the handoff with my recipient.'],
+  ['SE', 4, 'The QR code saved me from typing the tracking number on my phone.'],
+  ['MO', 5, 'The delivery stages helped me understand what to expect after pickup.'],
+  ['AF', 5, 'I could see when our shipment was delivered without asking the recipient to check.'],
+  ['IJ', 4, 'The shipment timeline was useful when I needed to review the delivery dates later.'],
+] as const
+
+const sampleReviewCards = sampleReviews.map(([initials, rating, quote], index) => `
+            <li class="reviews-item"${index === 0 ? '' : ' hidden'}>
+              <div class="reviews-card">
+                <p>${quote}</p>
+                <span class="reviews-rating" role="img" aria-label="Sample rating: ${rating} out of 5 stars">${'&#9733;'.repeat(rating)}${'&#9734;'.repeat(5 - rating)}</span>
+              </div>
+              <div class="reviews-profile">
+                <span class="reviews-avatar" aria-hidden="true">${initials}</span>
+                <span>Sample reviewer ${index + 1}</span>
+              </div>
+            </li>`).join('')
+
 // Static markup adapted from the supplied landing design.
 export const landingMarkup = String.raw`
 
@@ -476,7 +515,7 @@ export const landingMarkup = String.raw`
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <header class="reviews-heading">
           <h2 id="testimonials-title">Customer Reviews <strong>from Pickup to Delivery</strong></h2>
-          <p>Customer reviews will appear here as they become available.</p>
+          <p id="reviews-note">Layout preview. These sample reviews and ratings are fictional.</p>
         </header>
 
         <div class="reviews-layout">
@@ -484,25 +523,13 @@ export const landingMarkup = String.raw`
             <span aria-hidden="true" class="reviews-quote">&#8220;</span>
             <h3 class="reviews-intro">What our customers are saying</h3>
             <div class="reviews-controls">
-              <button id="reviewsPrevious" type="button" data-home-action="scroll-reviews" data-home-value="previous" aria-label="Previous review card" aria-controls="reviewCards" disabled>&larr;</button>
-              <progress id="reviewsProgress" max="100" value="0" aria-label="Review cards scroll position"></progress>
-              <button id="reviewsNext" type="button" data-home-action="scroll-reviews" data-home-value="next" aria-label="Next review card" aria-controls="reviewCards" disabled>&rarr;</button>
+              <button id="reviewsPrevious" type="button" data-home-action="page-reviews" data-home-value="previous" aria-label="Previous reviews" aria-controls="reviewCards" disabled>&larr;</button>
+              <span id="reviewsProgress" aria-live="polite"></span>
+              <button id="reviewsNext" type="button" data-home-action="page-reviews" data-home-value="next" aria-label="Next reviews" aria-controls="reviewCards" disabled>&rarr;</button>
             </div>
           </div>
 
-          <ul id="reviewCards" class="reviews-track" tabindex="0" aria-label="Customer review placeholders">
-            <li class="reviews-card">
-              <h4>Parcel Delivery</h4>
-              <p>Reviews about sending and receiving parcels will appear here.</p>
-            </li>
-            <li class="reviews-card">
-              <h4>Shipment Tracking</h4>
-              <p>Reviews about following shipments and receiving updates will appear here.</p>
-            </li>
-            <li class="reviews-card">
-              <h4>Freight Services</h4>
-              <p>Reviews about sending freight by road or sea will appear here.</p>
-            </li>
+          <ul id="reviewCards" class="reviews-track" aria-label="Sample reviews" aria-describedby="reviews-note">${sampleReviewCards}
           </ul>
         </div>
       </div>

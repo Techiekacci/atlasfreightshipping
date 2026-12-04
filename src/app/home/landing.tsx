@@ -14,16 +14,23 @@ export function Landing() {
     const setHidden = (id: string, hidden: boolean) => find(id).classList.toggle('hidden', hidden)
     let dialog: HTMLElement | undefined
     let previousFocus: HTMLElement | null
-    const reviewCards = find('reviewCards')
+    const reviewCards = Array.from(find('reviewCards').querySelectorAll<HTMLLIElement>('.reviews-item'))
     const reviewsPrevious = find<HTMLButtonElement>('reviewsPrevious')
     const reviewsNext = find<HTMLButtonElement>('reviewsNext')
-    const reviewsProgress = find<HTMLProgressElement>('reviewsProgress')
+    const reviewsProgress = find('reviewsProgress')
+    const wideReviews = window.matchMedia('(min-width: 768px)')
+    let firstReview = 0
 
     function updateReviewControls() {
-      const maxScroll = reviewCards.scrollWidth - reviewCards.clientWidth
-      reviewsPrevious.disabled = reviewCards.scrollLeft <= 1
-      reviewsNext.disabled = reviewCards.scrollLeft >= maxScroll - 1
-      reviewsProgress.value = maxScroll > 0 ? (reviewCards.scrollLeft / maxScroll) * 100 : 0
+      const pageSize = wideReviews.matches ? 2 : 1
+      firstReview -= firstReview % pageSize
+      const end = Math.min(firstReview + pageSize, reviewCards.length)
+      reviewCards.forEach((card, index) => {
+        card.hidden = index < firstReview || index >= end
+      })
+      reviewsPrevious.disabled = firstReview === 0
+      reviewsNext.disabled = end >= reviewCards.length
+      reviewsProgress.textContent = 'Page ' + (firstReview / pageSize + 1) + ' of ' + Math.ceil(reviewCards.length / pageSize)
     }
 
     function closeDropdowns(openId?: string) {
@@ -73,13 +80,11 @@ export function Landing() {
           find('heroWidget').scrollIntoView({ behavior: 'smooth' })
           find('trackingNumberInput').focus({ preventScroll: true })
           break
-        case 'scroll-reviews': {
-          const first = reviewCards.children.item(0)
-          const second = reviewCards.children.item(1)
-          if (!first || !second) break
-          const distance = second.getBoundingClientRect().left - first.getBoundingClientRect().left
-          const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-          reviewCards.scrollBy({ left: value === 'previous' ? -distance : distance, behavior })
+        case 'page-reviews': {
+          const pageSize = wideReviews.matches ? 2 : 1
+          const lastPage = Math.floor((reviewCards.length - 1) / pageSize) * pageSize
+          firstReview = Math.min(lastPage, Math.max(0, firstReview + (value === 'previous' ? -pageSize : pageSize)))
+          updateReviewControls()
           break
         }
         case 'openBookingModal':
@@ -123,16 +128,13 @@ export function Landing() {
     }
 
     root.addEventListener('submit', handleSubmit)
-    reviewCards.addEventListener('scroll', updateReviewControls, { passive: true })
-    const reviewsResize = new ResizeObserver(updateReviewControls)
-    reviewsResize.observe(reviewCards)
+    wideReviews.addEventListener('change', updateReviewControls)
     updateReviewControls()
     document.addEventListener('click', handleClick)
     document.addEventListener('keydown', handleKey)
     return () => {
       root.removeEventListener('submit', handleSubmit)
-      reviewCards.removeEventListener('scroll', updateReviewControls)
-      reviewsResize.disconnect()
+      wideReviews.removeEventListener('change', updateReviewControls)
       document.removeEventListener('click', handleClick)
       document.removeEventListener('keydown', handleKey)
     }
