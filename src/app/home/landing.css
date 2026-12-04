@@ -2645,7 +2645,7 @@ video {
       }
 
       .hero-content > #heroWidget {
-        margin-bottom: 24px;
+        margin-bottom: 12px;
       }
     }
 
@@ -2656,9 +2656,13 @@ video {
     }
 
     @media (max-width: 1023px) {
+      header:has(#heroWidget) > div:first-child {
+        min-height: 0;
+      }
+
       .hero-content {
         justify-content: flex-start;
-        gap: 24px;
+        gap: 36px;
       }
 
       .hero-gradient {
