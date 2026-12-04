@@ -2643,6 +2643,10 @@ video {
       .hero-content > div:first-child {
         align-self: center;
       }
+
+      .hero-content > #heroWidget {
+        margin-bottom: 24px;
+      }
     }
 
     .hero-gradient {
@@ -2652,6 +2656,11 @@ video {
     }
 
     @media (max-width: 1023px) {
+      .hero-content {
+        justify-content: flex-start;
+        gap: 24px;
+      }
+
       .hero-gradient {
         background: linear-gradient(180deg, rgb(10 32 62 / 45%), rgb(8 22 44 / 60%) 40%, rgb(8 22 44 / 72%));
       }
