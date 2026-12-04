@@ -3,8 +3,6 @@
 import { useEffect, useRef } from 'react'
 import { landingMarkup } from './landing-markup'
 
-const activeTab = ['bg-uthao-gold', 'text-slate-950', 'font-semibold', 'shadow-md']
-const inactiveTab = ['text-white/85', 'hover:text-white', 'font-medium']
 const activeCorridor = ['bg-slate-900', 'text-white']
 const inactiveCorridor = ['bg-slate-100', 'text-slate-700', 'hover:bg-slate-200']
 
@@ -25,21 +23,12 @@ export function Landing() {
     const setHidden = (id: string, hidden: boolean) => find(id).classList.toggle('hidden', hidden)
     let dialog: HTMLElement | undefined
     let previousFocus: HTMLElement | null
-    let swapRotation = 0
 
     function closeDropdowns(openId?: string) {
       for (const trigger of root!.querySelectorAll<HTMLElement>('[data-home-action="toggleNavDropdown"]')) {
         const id = trigger.dataset.homeValue!
         setHidden(id, id !== openId)
         trigger.setAttribute('aria-expanded', String(id === openId))
-      }
-    }
-
-    function selectTab(tab: string) {
-      for (const name of ['tracking', 'schedules']) {
-        const selected = name === tab
-        setClasses(find(name === 'tracking' ? 'tabTracking' : 'tabSchedules'), selected, activeTab, inactiveTab)
-        setHidden(name + 'Panel', !selected)
       }
     }
 
@@ -79,26 +68,9 @@ export function Landing() {
         }
         case 'find-tracking':
           closeDropdowns()
-          selectTab('tracking')
           find('heroWidget').scrollIntoView({ behavior: 'smooth' })
           find('trackingNumberInput').focus({ preventScroll: true })
           break
-        case 'switchWidgetTab':
-          selectTab(value)
-          break
-        case 'swapPorts': {
-          const origin = find<HTMLSelectElement>('originPortSelect')
-          const destination = find<HTMLSelectElement>('destinationPortSelect')
-          const canSwap = Array.from(origin.options).some(option => option.value === destination.value)
-            && Array.from(destination.options).some(option => option.value === origin.value)
-          if (!canSwap) break
-          const previousOrigin = origin.value
-          origin.value = destination.value
-          destination.value = previousOrigin
-          swapRotation += 180
-          find('swapPortsBtn').style.transform = 'translateY(-50%) rotate(' + swapRotation + 'deg)'
-          break
-        }
         case 'selectCorridor':
           for (const button of root!.querySelectorAll<HTMLElement>('[data-corridor]')) {
             setClasses(button, button.dataset.corridor === value, activeCorridor, inactiveCorridor)
@@ -125,7 +97,6 @@ export function Landing() {
       if (!action) return
       event.preventDefault()
 
-      if (action === 'handleScheduleSearch') openDialog('resultsModal')
       if (action === 'submitBookingForm') setHidden('bookingConfirmation', false)
       if (action === 'handleNewsletterSubmit') {
         find('newsletterFeedback').textContent = 'Newsletter sign-up is unavailable.'

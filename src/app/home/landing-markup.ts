@@ -169,124 +169,11 @@ export const landingMarkup = String.raw`
             </h1>
           </div>
 
-          <!-- Right Interactive Tracking & Schedules Glass Card -->
+          <!-- Shipment tracking card -->
           <div id="heroWidget" class="w-full lg:w-[445px] glass-widget rounded-[22px] p-4 sm:p-5 text-white shrink-0">
 
-            <!-- Top Toggle Tabs -->
-            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/25 mb-4">
-              <button
-                type="button"
-                id="tabTracking"
-                data-home-action="switchWidgetTab" data-home-value="tracking"
-                class="py-2.5 px-4 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-white/85 hover:text-white cursor-pointer"
-              >
-                Tracking
-              </button>
-              <button
-                type="button"
-                id="tabSchedules"
-                data-home-action="switchWidgetTab" data-home-value="schedules"
-                class="py-2.5 px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-uthao-gold text-slate-950 shadow-md cursor-pointer"
-              >
-                Schedules
-              </button>
-            </div>
-
-            <!-- SCHEDULES TAB VIEW (Default Active per Mockup) -->
-            <form id="schedulesPanel" method="post" data-home-submit="handleScheduleSearch" class="space-y-2.5">
-              <div class="relative space-y-2.5">
-
-                <!-- Origin Port Input -->
-                <div class="relative">
-                  <div class="glass-input rounded-xl px-3.5 py-3 flex items-center gap-3">
-                    <!-- Ship / Port Icon -->
-                    <svg class="w-4 h-4 text-white/75 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 17l1.5 2h15l1.5-2M5 17V9a2 2 0 012-2h10a2 2 0 012 2v8M9 7V4h6v3M3 21c2 0 3-1 4.5-1s2.5 1 4.5 1 3-1 4.5-1 2.5 1 4.5 1" />
-                    </svg>
-                    <div class="flex-1 min-w-0 pr-8">
-                      <label for="originPortSelect" class="sr-only">Origin Port</label>
-                      <select
-                        id="originPortSelect"
-                        class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-white focus:outline-none appearance-none cursor-pointer truncate"
-                      >
-                        <option value="Boston, United States (BOCGP)" class="bg-slate-900 text-white" selected>Boston, United States (BOCGP)</option>
-                        <option value="Rotterdam, Netherlands (NLRTM)" class="bg-slate-900 text-white">Rotterdam, Netherlands (NLRTM)</option>
-                        <option value="Shanghai, China (CNSHA)" class="bg-slate-900 text-white">Shanghai, China (CNSHA)</option>
-                        <option value="Lagos, Nigeria (NGAPP)" class="bg-slate-900 text-white">Lagos, Nigeria (NGAPP)</option>
-                        <option value="Hamburg, Germany (DEHAM)" class="bg-slate-900 text-white">Hamburg, Germany (DEHAM)</option>
-                        <option value="Los Angeles, United States (USLAX)" class="bg-slate-900 text-white">Los Angeles, United States (USLAX)</option>
-                        <option value="Singapore, Singapore (SGSIN)" class="bg-slate-900 text-white">Singapore, Singapore (SGSIN)</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Floating Circular Yellow Swap Button (Matches Mockup) -->
-                <button
-                  type="button"
-                  id="swapPortsBtn"
-                  data-home-action="swapPorts"
-                  title="Swap Origin and Destination Ports"
-                  aria-label="Swap Origin and Destination Ports"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-uthao-gold hover:bg-uthao-goldHover text-slate-950 shadow-lg flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
-                  </svg>
-                </button>
-
-                <!-- Destination Port Input -->
-                <div class="relative">
-                  <div class="glass-input rounded-xl px-3.5 py-3 flex items-center gap-3">
-                    <!-- Location Pin Icon -->
-                    <svg class="w-4 h-4 text-white/75 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    <div class="flex-1 min-w-0 pr-8">
-                      <label for="destinationPortSelect" class="sr-only">Destination Port</label>
-                      <select
-                        id="destinationPortSelect"
-                        class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-white focus:outline-none appearance-none cursor-pointer truncate"
-                      >
-                        <option value="Singapore, Singapore (SGSIN)" class="bg-slate-900 text-white" selected>Singapore, Singapore (SGSIN)</option>
-                        <option value="Rotterdam, Netherlands (NLRTM)" class="bg-slate-900 text-white">Rotterdam, Netherlands (NLRTM)</option>
-                        <option value="Boston, United States (BOCGP)" class="bg-slate-900 text-white">Boston, United States (BOCGP)</option>
-                        <option value="Shanghai, China (CNSHA)" class="bg-slate-900 text-white">Shanghai, China (CNSHA)</option>
-                        <option value="Lagos, Nigeria (NGAPP)" class="bg-slate-900 text-white">Lagos, Nigeria (NGAPP)</option>
-                        <option value="Busan, South Korea (KRPUS)" class="bg-slate-900 text-white">Busan, South Korea (KRPUS)</option>
-                        <option value="Jebel Ali, UAE (AEJEA)" class="bg-slate-900 text-white">Jebel Ali, UAE (AEJEA)</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Bottom Row: Date Picker + Search Button -->
-              <div class="grid grid-cols-12 gap-2.5 pt-0.5">
-                <div class="col-span-6 glass-input rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                  <input
-                    type="date"
-                    id="departureDateInput"
-                    value="2025-08-29"
-                    class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-white focus:outline-none [color-scheme:dark] cursor-pointer"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  class="col-span-6 bg-uthao-orange hover:bg-uthao-orangeHover text-white font-medium text-xs sm:text-[13px] rounded-xl py-2.5 px-4 flex items-center justify-center gap-1.5 shadow-lg shadow-orange-950/30 transition-all cursor-pointer"
-                >
-                  <span>Search</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H8M17 7V16" />
-                  </svg>
-                </button>
-              </div>
-            </form>
-
-            <!-- TRACKING TAB VIEW -->
-            <form id="trackingPanel" method="get" action="/track" class="hidden space-y-3">
+            <h2 class="text-lg font-semibold mb-4">Tracking</h2>
+                        <form method="get" action="/track" class="space-y-3">
               <div class="glass-input rounded-xl px-3.5 py-3 flex items-center gap-3">
                 <svg class="w-4 h-4 text-uthao-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
@@ -939,34 +826,6 @@ export const landingMarkup = String.raw`
         </div>
       </div>
     </footer>
-  </div>
-
-  <!-- ==================== INTERACTIVE RESULTS MODAL (SCHEDULES & TRACKING) ==================== -->
-  <div id="resultsModal" role="dialog" aria-modal="true" aria-label="Schedule preview" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
-    <div class="bg-white rounded-[24px] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-7 relative">
-      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
-        <div>
-          <span id="resultsModalBadge" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-orange-100 text-uthao-orange mb-1.5">
-            Sailing Schedules
-          </span>
-          <h3 id="resultsModalTitle" class="text-xl sm:text-2xl font-semibold text-slate-900">
-            Schedule preview
-          </h3>
-          <p id="resultsModalSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
-        </div>
-        <button
-          type="button"
-          data-home-action="closeModal" data-home-value="resultsModal"
-          aria-label="Close modal"
-          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition cursor-pointer"
-        >
-          ✕
-        </button>
-      </div>
-
-      <!-- Dynamic Content Container -->
-      <div id="resultsModalBody" class="py-5 space-y-4 text-sm text-slate-600">Live sailing schedules are unavailable.</div>
-    </div>
   </div>
 
   <!-- ==================== GET STARTED / SHIP NOW BOOKING MODAL ==================== -->
