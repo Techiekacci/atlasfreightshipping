@@ -13,6 +13,7 @@ export default function UsersLayout({ children }: { children: ReactNode }) {
         <nav aria-label="Admin navigation">
           <Link href="/admin/overview">Overview</Link>
           <Link href="/admin/users" aria-current="page" className={styles.selected}>Users</Link>
+          <Link href="/admin/shipments">Shipments</Link>
           <Link href="/admin/create-account">Create account</Link>
         </nav>
       </aside>

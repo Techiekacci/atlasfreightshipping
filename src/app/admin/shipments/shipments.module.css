@@ -1,0 +1,11 @@
+.shipment { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: 10px; padding: 12px 0; text-decoration: none; overflow-wrap: anywhere; }
+.shipment:hover { background: #f6f6f6; }
+.shipment > span:nth-child(3) { justify-self: start; }
+.heading, .summary { margin-bottom: 14px; }
+.summary dd { width: fit-content; overflow-wrap: anywhere; }
+.history { padding: 10px 0; overflow-wrap: anywhere; }
+.history time { color: #555; font-size: 12px; }
+
+@media (max-width: 720px) {
+  .shipment { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
