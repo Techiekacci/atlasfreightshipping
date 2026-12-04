@@ -12,8 +12,8 @@
 }
 
 .card {
-  background: var(--surface, #fff);
-  border: 1px solid var(--border, #e3e6eb);
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
   border-radius: 10px;
   padding: 1.1rem;
   display: flex;
@@ -24,6 +24,7 @@
 .card h2 {
   margin: 0;
   font-size: 1.02rem;
+  color: #111;
 }
 
 .field {
@@ -51,8 +52,8 @@
   align-self: flex-start;
   border: 0;
   border-radius: 8px;
-  background: var(--accent, #0f172a);
-  color: #fff;
+  background: #f04a12;
+  color: #ffffff;
   padding: 0.55rem 0.95rem;
   font: inherit;
   font-size: 0.88rem;
