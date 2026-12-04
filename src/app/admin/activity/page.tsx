@@ -26,6 +26,7 @@ export default async function ActivityPage() {
           <Link href="/admin/receipts">Receipts</Link>
           <Link href="/admin/transactions">Transactions</Link>
           <Link href="/admin/signup-requests">Signup requests</Link>
+          <Link href="/admin/pricing">Pricing &amp; rules</Link>
           <Link href="/admin/create-account">Create account</Link>
         </nav>
       </aside>

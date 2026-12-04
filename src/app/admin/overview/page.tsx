@@ -42,6 +42,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
           <Link href="/admin/receipts">Receipts</Link>
           <Link href="/admin/transactions">Transactions</Link>
           <Link href="/admin/signup-requests">Signup requests</Link>
+          <Link href="/admin/pricing">Pricing &amp; rules</Link>
           <Link href="/admin/create-account">Create account</Link>
         </nav>
         <div className={styles.admin}><strong>{admin.name}</strong><small>Super admin</small></div>
