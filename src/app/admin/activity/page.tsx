@@ -10,15 +10,15 @@ import styles from './activity.module.css'
 export const metadata: Metadata = { title: 'Admin Live Activity', robots: { index: false, follow: false } }
 
 export default async function ActivityPage() {
-  await requireAdminOrSupport()
+  const account = await requireAdminOrSupport()
   const { events, rightNow } = await loadActivityData()
 
   return (
     <div className={shell.shell}>
       <aside className={shell.sidebar}>
-        <Link href="/admin/overview" className={shell.brand}>Atlas<b>Freight</b>Shipping</Link>
+        <Link href={account.role === 'super_admin' ? '/admin/overview' : '/admin/activity'} className={shell.brand}>Atlas<b>Freight</b>Shipping</Link>
         <nav aria-label="Admin navigation">
-          <Link href="/admin/overview">Overview</Link>
+          {account.role === 'super_admin' && <Link href="/admin/overview">Overview</Link>}
           <Link href="/admin/activity" aria-current="page" className={shell.selected}>Live activity</Link>
           <AlertsNavLink />
           <Link href="/admin/users">Users</Link>
@@ -26,8 +26,10 @@ export default async function ActivityPage() {
           <Link href="/admin/receipts">Receipts</Link>
           <Link href="/admin/transactions">Transactions</Link>
           <Link href="/admin/signup-requests">Signup requests</Link>
-          <Link href="/admin/pricing">Pricing &amp; rules</Link>
-          <Link href="/admin/create-account">Create account</Link>
+          {account.role === 'super_admin' && <>
+            <Link href="/admin/pricing">Pricing &amp; rules</Link>
+            <Link href="/admin/create-account">Create account</Link>
+          </>}
         </nav>
       </aside>
 
@@ -35,7 +37,7 @@ export default async function ActivityPage() {
         <header className={shell.header}>
           <div>
             <h1>Live activity</h1>
-            <p className={styles.subtitle}>Real-time stream of logins, receipts, shipment updates, top-ups, and admin actions.</p>
+            <p className={styles.subtitle}>Recent logins, receipts, shipment updates, and admin actions.</p>
           </div>
         </header>
 

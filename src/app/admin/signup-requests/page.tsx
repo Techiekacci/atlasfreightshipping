@@ -11,7 +11,7 @@ import styles from './requests.module.css'
 export const metadata: Metadata = { title: 'Admin Signup Requests', robots: { index: false, follow: false } }
 
 export default async function SignupRequestsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  await requireAdminOrSupport()
+  const account = await requireAdminOrSupport()
   const params = await searchParams
   const q = typeof params.q === 'string' ? params.q.trim().slice(0, 120) : ''
   const status = typeof params.status === 'string' && Object.hasOwn(labels, params.status) ? params.status as RequestFilter : 'pending'
@@ -22,9 +22,9 @@ export default async function SignupRequestsPage({ searchParams }: { searchParam
   return (
     <div className={shell.shell}>
       <aside className={shell.sidebar}>
-        <Link href="/admin/overview" className={shell.brand}>Atlas<b>Freight</b>Shipping</Link>
+        <Link href={account.role === 'super_admin' ? '/admin/overview' : '/admin/activity'} className={shell.brand}>Atlas<b>Freight</b>Shipping</Link>
         <nav aria-label="Admin navigation">
-          <Link href="/admin/overview">Overview</Link>
+          {account.role === 'super_admin' && <Link href="/admin/overview">Overview</Link>}
           <Link href="/admin/activity">Live activity</Link>
           <Link href="/admin/users">Users</Link>
           <Link href="/admin/shipments">Shipments</Link>
@@ -32,8 +32,10 @@ export default async function SignupRequestsPage({ searchParams }: { searchParam
           <Link href="/admin/receipts">Receipts</Link>
           <Link href="/admin/transactions">Transactions</Link>
           <Link href="/admin/signup-requests" aria-current="page" className={shell.selected}>Signup requests</Link>
-          <Link href="/admin/pricing">Pricing &amp; rules</Link>
-          <Link href="/admin/create-account">Create account</Link>
+          {account.role === 'super_admin' && <>
+            <Link href="/admin/pricing">Pricing &amp; rules</Link>
+            <Link href="/admin/create-account">Create account</Link>
+          </>}
         </nav>
       </aside>
       <main className={shell.main}>

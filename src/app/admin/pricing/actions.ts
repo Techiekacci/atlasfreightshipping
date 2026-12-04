@@ -2,100 +2,46 @@
 
 import { revalidatePath } from 'next/cache'
 import { requireSuperAdmin } from '../../../lib/auth/account'
+import { moneyPattern } from '../../../lib/receipts/fields'
 import { createSupabaseServiceClient } from '../../../lib/supabase/server'
 
-async function updateSetting(
-  key: string,
-  value: unknown,
-  summary: string,
-) {
-  const admin = await requireSuperAdmin()
-  const client = createSupabaseServiceClient()
-
-  const { data: existing } = await client
-    .from('settings')
-    .select('value')
-    .eq('key', key)
-    .maybeSingle()
-
-  const { error } = await client
-    .from('settings')
-    .upsert({ key, value }, { onConflict: 'key' })
-
-  if (error) {
-    throw new Error(`Unable to update ${key}.`)
-  }
-
-  await Promise.all([
-    client.from('audit_log').insert({
-      actor_id: admin.id,
-      action: 'setting_updated',
-      target_type: 'setting',
-      target_id: key,
-      old_value: existing?.value ?? null,
-      new_value: value,
-    }),
-    client.from('activity_events').insert({
-      type: 'admin_action',
-      actor_id: admin.id,
-      summary,
-      ref: key,
-    }),
-  ])
-
+async function updateSettings(changes: Record<string, unknown>) {
+  const admin = await requireSuperAdmin(true)
+  const { data, error } = await createSupabaseServiceClient().rpc('save_atlas_settings', {
+    administrator_id: admin.id,
+    changes,
+  })
+  if (error || !data) throw new Error('Unable to save settings.')
   revalidatePath('/admin/pricing')
   revalidatePath('/admin/alerts')
 }
 
-export async function savePricingAction(formData: FormData) {
-  const shippingFee = Number(formData.get('shipping_fee'))
-  const minimumTopup = Number(formData.get('minimum_topup'))
-
-  if (!Number.isFinite(shippingFee) || shippingFee < 0) {
-    throw new Error('Shipping fee must be a valid non-negative number.')
-  }
-  if (!Number.isFinite(minimumTopup) || minimumTopup < 0) {
-    throw new Error('Minimum top-up must be a valid non-negative number.')
-  }
-
-  await updateSetting('shipping_fee', shippingFee, `Updated shipping fee to ₦${shippingFee.toLocaleString('en-NG')}`)
-  await updateSetting('minimum_topup', minimumTopup, `Updated minimum top-up to ₦${minimumTopup.toLocaleString('en-NG')}`)
+function amount(form: FormData, key: string) {
+  const value = String(form.get(key) ?? '').trim()
+  if (!moneyPattern.test(value)) throw new Error('Enter a non-negative amount with up to two decimal places.')
+  return Number(value)
 }
 
-export async function savePaymentDetailsAction(formData: FormData) {
-  const bankName = String(formData.get('bank_name') ?? '').trim()
-  const accountName = String(formData.get('account_name') ?? '').trim()
-  const accountNumber = String(formData.get('account_number') ?? '').trim()
-  const cryptoNetwork = String(formData.get('crypto_network') ?? '').trim()
-  const cryptoAddress = String(formData.get('crypto_address') ?? '').trim()
-
-  await updateSetting(
-    'payment_details',
-    {
-      bank_name: bankName,
-      account_name: accountName,
-      account_number: accountNumber,
-      crypto_network: cryptoNetwork,
-      crypto_address: cryptoAddress,
-    },
-    'Updated top-up payment details',
-  )
+export async function savePricingAction(form: FormData) {
+  await updateSettings({
+    shipping_fee: amount(form, 'shipping_fee'),
+    minimum_topup: amount(form, 'minimum_topup'),
+  })
 }
 
-export async function saveAlertThresholdsAction(formData: FormData) {
-  const failedLoginCount = Math.max(1, Math.floor(Number(formData.get('failed_login_count')) || 5))
-  const failedLoginMinutes = Math.max(1, Math.floor(Number(formData.get('failed_login_minutes')) || 10))
-  const stuckDays = Math.max(1, Math.floor(Number(formData.get('stuck_days')) || 3))
-  const locationDays = Math.max(1, Math.floor(Number(formData.get('location_days')) || 3))
+export async function savePaymentDetailsAction(form: FormData) {
+  const keys = ['bank_name', 'account_name', 'account_number', 'crypto_network', 'crypto_address']
+  await updateSettings({
+    payment_details: Object.fromEntries(keys.map(key => [key, String(form.get(key) ?? '').trim()])),
+  })
+}
 
-  await updateSetting(
-    'alert_thresholds',
-    {
-      failed_login_count: failedLoginCount,
-      failed_login_minutes: failedLoginMinutes,
-      stuck_days: stuckDays,
-      location_days: locationDays,
-    },
-    'Updated alert threshold rules',
-  )
+export async function saveAlertThresholdsAction(form: FormData) {
+  const keys = ['failed_login_count', 'failed_login_minutes', 'stuck_days', 'location_days']
+  const values = keys.map(key => {
+    const value = String(form.get(key) ?? '').trim()
+    if (!/^[1-9]\d{0,5}$/.test(value)) throw new Error('Enter a positive whole number for each alert threshold.')
+    return [key, Number(value)]
+  })
+  await updateSettings({ alert_thresholds: Object.fromEntries(values) })
 }

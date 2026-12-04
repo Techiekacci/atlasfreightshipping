@@ -1,6 +1,5 @@
 'use client'
 
-import { createBrowserClient } from '@supabase/ssr'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ActivityEventRow } from './data'
 import styles from './activity.module.css'
@@ -34,65 +33,43 @@ export function ActivityFeed({ initialEvents }: { initialEvents: ActivityEventRo
   const [paused, setPaused] = useState(false)
   const [eventType, setEventType] = useState<string>('all')
   const [query, setQuery] = useState('')
-  const [liveStatus, setLiveStatus] = useState<'connecting' | 'live' | 'error'>(() =>
-    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? 'connecting' : 'error',
-  )
+  const [liveStatus, setLiveStatus] = useState<'connecting' | 'live' | 'error'>('connecting')
   const pausedRef = useRef(paused)
+  const cursor = useRef(initialEvents[0] ?? null)
 
   useEffect(() => {
-    pausedRef.current = paused
-  }, [paused])
-
-  useEffect(() => {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    if (!url || !key) {
-      return
+    const controller = new AbortController()
+    let timer: ReturnType<typeof setTimeout>
+    async function refresh() {
+      const previous = cursor.current
+      const params = previous ? new URLSearchParams({ date: previous.created_at, id: previous.id }) : ''
+      try {
+        const response = await fetch(`/admin/activity/feed?${params}`, { signal: controller.signal, cache: 'no-store' })
+        if (!response.ok) throw new Error('Activity feed unavailable')
+        const incoming: ActivityEventRow[] = await response.json()
+        if (controller.signal.aborted) return
+        if (previous) incoming.reverse()
+        if (incoming.length) {
+          cursor.current = incoming[0]
+          if (pausedRef.current) setQueued(rows => [...incoming, ...rows])
+          else setEvents(rows => [...incoming, ...rows].slice(0, 200))
+        }
+        setLiveStatus('live')
+      } catch {
+        if (!controller.signal.aborted) setLiveStatus('error')
+      } finally {
+        if (!controller.signal.aborted) timer = setTimeout(refresh, 5000)
+      }
     }
-
-    const supabase = createBrowserClient(url, key)
-    const channel = supabase
-      .channel('admin-live-activity')
-      .on(
-        'postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'activity_events' },
-        (payload) => {
-          const row = payload.new as {
-            id: string
-            type: string
-            actor_id: string | null
-            summary: string
-            ref: string | null
-            created_at: string
-          }
-          const incoming: ActivityEventRow = {
-            id: row.id,
-            type: row.type,
-            actor_id: row.actor_id,
-            actor_name: null,
-            actor_email: null,
-            summary: row.summary,
-            ref: row.ref,
-            created_at: row.created_at,
-          }
-          if (pausedRef.current) {
-            setQueued((prev) => [incoming, ...prev])
-          } else {
-            setEvents((prev) => [incoming, ...prev].slice(0, 200))
-          }
-        },
-      )
-      .subscribe((status) => {
-        if (status === 'SUBSCRIBED') setLiveStatus('live')
-        else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') setLiveStatus('error')
-      })
-
+    void refresh()
     return () => {
-      void supabase.removeChannel(channel)
+      controller.abort()
+      clearTimeout(timer)
     }
   }, [])
 
   function togglePause() {
+    pausedRef.current = !paused
     if (paused) {
       if (queued.length > 0) {
         setEvents((prev) => [...queued, ...prev].slice(0, 200))
@@ -145,7 +122,7 @@ export function ActivityFeed({ initialEvents }: { initialEvents: ActivityEventRo
         </div>
         <div className={styles.actions}>
           <span className={styles.statusPill} data-state={liveStatus}>
-            {liveStatus === 'live' ? 'Realtime connected' : liveStatus === 'connecting' ? 'Connecting...' : 'Realtime unavailable'}
+            {liveStatus === 'live' ? 'Live updates on' : liveStatus === 'connecting' ? 'Connecting...' : 'Live updates unavailable'}
           </span>
           <button type="button" onClick={togglePause} className={styles.pauseButton}>
             {paused ? `Resume (${queued.length} queued)` : 'Pause'}

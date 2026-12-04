@@ -73,11 +73,11 @@ export default async function PricingPage() {
             <h2>Fees &amp; limits</h2>
             <label className={styles.field}>
               <span>Shipping fee (₦)</span>
-              <input name="shipping_fee" type="number" min={0} step="1" defaultValue={shippingFee} required />
+              <input name="shipping_fee" type="number" min={0} max="999999999999.99" step="0.01" defaultValue={shippingFee} required />
             </label>
             <label className={styles.field}>
               <span>Minimum top-up (₦)</span>
-              <input name="minimum_topup" type="number" min={0} step="1" defaultValue={minimumTopup} required />
+              <input name="minimum_topup" type="number" min={0} max="999999999999.99" step="0.01" defaultValue={minimumTopup} required />
             </label>
             <button type="submit" className={styles.button}>Save pricing</button>
           </form>
