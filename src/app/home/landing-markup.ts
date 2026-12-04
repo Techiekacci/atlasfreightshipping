@@ -519,22 +519,28 @@ export const landingMarkup = String.raw`
         </header>
 
         <div class="reviews-layout">
-          <div>
-            <span aria-hidden="true" class="reviews-quote">&#8220;</span>
+          <div class="reviews-side">
+            <svg class="reviews-quote" width="32" height="26" viewBox="0 0 32 26" fill="currentColor" aria-hidden="true">
+              <path d="M12.6 14.4c0 4.3-3.1 7.6-7.2 7.6C2.3 22 0 19.6 0 16.1 0 9.6 4.7 3.7 11.4 0l1.5 2.5C8.5 4.8 6.1 8 5.6 11.1c.7-.3 1.5-.4 2.3-.4 2.7 0 4.7 1.6 4.7 3.7zm18.8 0c0 4.3-3.1 7.6-7.2 7.6-3.1 0-5.4-2.4-5.4-5.9 0-6.5 4.7-12.4 11.4-16.1l1.5 2.5c-4.4 2.3-6.8 5.5-7.3 8.6.7-.3 1.5-.4 2.3-.4 2.7 0 4.7 1.6 4.7 3.7z" />
+            </svg>
             <h3 class="reviews-intro">What our customers are saying</h3>
-            <div class="reviews-controls">
-              <button id="reviewsPrevious" type="button" data-home-action="page-reviews" data-home-value="previous" aria-label="Previous reviews" aria-controls="reviewCards" disabled>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
-              </button>
-              <span id="reviewsProgress" aria-live="polite"></span>
-              <button id="reviewsNext" type="button" data-home-action="page-reviews" data-home-value="next" aria-label="Next reviews" aria-controls="reviewCards" disabled>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-              </button>
-            </div>
           </div>
 
           <ul id="reviewCards" class="reviews-track" aria-label="Sample reviews" aria-describedby="reviews-note">${sampleReviewCards}
           </ul>
+
+          <div class="reviews-controls">
+            <button id="reviewsPrevious" type="button" data-home-action="page-reviews" data-home-value="previous" aria-label="Previous reviews" aria-controls="reviewCards" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+            </button>
+            <div class="reviews-pagination">
+              <span id="reviewsProgress" aria-live="polite"></span>
+              <div id="reviewsDots" class="reviews-dots" aria-hidden="true">${sampleReviews.map(() => '<span hidden></span>').join('')}</div>
+            </div>
+            <button id="reviewsNext" type="button" data-home-action="page-reviews" data-home-value="next" aria-label="Next reviews" aria-controls="reviewCards" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>

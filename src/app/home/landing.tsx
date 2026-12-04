@@ -18,6 +18,7 @@ export function Landing() {
     const reviewsPrevious = find<HTMLButtonElement>('reviewsPrevious')
     const reviewsNext = find<HTMLButtonElement>('reviewsNext')
     const reviewsProgress = find('reviewsProgress')
+    const reviewDots = Array.from(find('reviewsDots').querySelectorAll('span'))
     const wideReviews = window.matchMedia('(min-width: 768px)')
     let firstReview = 0
 
@@ -30,7 +31,13 @@ export function Landing() {
       })
       reviewsPrevious.disabled = firstReview === 0
       reviewsNext.disabled = end >= reviewCards.length
-      reviewsProgress.textContent = 'Page ' + (firstReview / pageSize + 1) + ' of ' + Math.ceil(reviewCards.length / pageSize)
+      const currentPage = firstReview / pageSize
+      const pageCount = Math.ceil(reviewCards.length / pageSize)
+      reviewsProgress.textContent = 'Page ' + (currentPage + 1) + ' of ' + pageCount
+      reviewDots.forEach((dot, index) => {
+        dot.hidden = index >= pageCount
+        dot.classList.toggle('is-current', index === currentPage)
+      })
     }
 
     function closeDropdowns(openId?: string) {

@@ -2735,10 +2735,10 @@ video {
     .reviews-quote {
       display: block;
       color: #154273;
-      font-family: Georgia, serif;
-      font-size: 4.5rem;
-      font-weight: 900;
-      line-height: .72;
+      width: 46px;
+      height: auto;
+      margin-bottom: .75rem;
+      flex-shrink: 0;
     }
 
     .reviews-intro {
@@ -2751,7 +2751,6 @@ video {
       display: flex;
       align-items: center;
       gap: .75rem;
-      margin-top: 1rem;
     }
 
     .reviews-controls button {
@@ -2782,6 +2781,30 @@ video {
       color: #475569;
       font-size: .75rem;
       text-align: center;
+    }
+
+    .reviews-pagination {
+      display: grid;
+      justify-items: center;
+      gap: .375rem;
+      min-width: 0;
+    }
+
+    .reviews-dots {
+      display: flex;
+      gap: 3px;
+    }
+
+    .reviews-dots span {
+      width: 3px;
+      height: 4px;
+      border-radius: 999px;
+      background: #cbd5e1;
+    }
+
+    .reviews-dots .is-current {
+      width: 13px;
+      background: #154273;
     }
 
     .reviews-track {
@@ -2842,13 +2865,30 @@ video {
     @media (min-width: 768px) {
       .reviews-layout {
         grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
-        gap: 2rem;
+        grid-template-rows: auto 1fr;
+        column-gap: 2rem;
       }
 
-      .reviews-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reviews-track {
+        grid-area: 1 / 2 / span 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 767px) {
+      .reviews-heading { margin-bottom: 1.75rem; }
+      .reviews-heading h2 { font-size: 1.75rem; line-height: 1.18; }
+      .reviews-heading p { max-width: 290px; margin: .625rem auto 0; font-size: .8125rem; }
+      .reviews-layout { gap: 1rem; }
+      .reviews-side { display: flex; align-items: center; gap: .75rem; }
+      .reviews-quote { width: 28px; margin-bottom: 0; }
+      .reviews-intro { font-size: 1.0625rem; line-height: 1.35; }
+      .reviews-card { min-height: 196px; padding: 1.5rem 1.5rem 1.25rem; border: 1px solid #e2e8f0; border-radius: 1rem; }
+      .reviews-card p { font-size: .9375rem; line-height: 1.58; }
+      .reviews-profile { margin: 1rem .5rem 0; }
+      .reviews-controls { justify-content: space-between; margin-top: .75rem; }
+      #reviewsProgress { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+
       header:has(#heroWidget) h1 {
         font-size: clamp(2.75rem, 10.5vw, 4.75rem);
         line-height: 1.02;
