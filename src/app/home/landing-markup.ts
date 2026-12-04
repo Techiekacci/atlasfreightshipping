@@ -519,10 +519,9 @@ export const landingMarkup = String.raw`
           <h2 id="testimonials-title">Customer Reviews <strong>from Pickup to Delivery</strong></h2>
           <div class="reviews-summary">
             <span>${sampleRating}/5</span>
-            <strong><span aria-hidden="true">&#9733;</span> Sample rating</strong>
+            <strong><span class="text-uthao-gold" aria-hidden="true">&#9733;</span> Sample rating</strong>
             <span>${sampleReviews.length} sample reviews</span>
           </div>
-          <p id="reviews-note">Preview only. Reviews, ratings, and portraits are fictional.</p>
         </header>
 
         <div class="reviews-layout">
@@ -533,7 +532,7 @@ export const landingMarkup = String.raw`
             <h3 class="reviews-intro">What our customers are saying</h3>
           </div>
 
-          <ul id="reviewCards" class="reviews-track" aria-label="Sample reviews" aria-describedby="reviews-note">${sampleReviewCards}
+          <ul id="reviewCards" class="reviews-track" aria-label="Sample reviews">${sampleReviewCards}
           </ul>
 
           <div class="reviews-controls">
