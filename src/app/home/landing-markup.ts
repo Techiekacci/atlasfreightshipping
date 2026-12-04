@@ -1,5 +1,5 @@
 // Fictional review content for previewing the review layout.
-const sampleReviews = [
+const demoReviews = [
   [5, 'I sent a birthday gift to my sister. When it went out for delivery, I texted her to keep an eye out.'],
   [4, 'I have a small online shop. When a customer asked about her order, I could give her the pickup time straight from the tracking page.'],
   [5, 'We sent three boxes to our other office. I forwarded the tracking number so the team there could check the shipment themselves.'],
@@ -18,24 +18,24 @@ const sampleReviews = [
   [4, 'When someone at work asked when we sent the box, I could look up the pickup date in the timeline.'],
   [5, 'I checked the freight status before telling the receiving team what to expect. We could all refer to the same update.'],
   [4, 'I checked the location and timestamp before passing an update to my customer. It was clear how recent the information was.'],
-  [5, 'I sent samples to a colleague. Sharing the tracking number saved us a string of messages asking where the box was.'],
+  [5, 'I sent product swatches to a colleague. Sharing the tracking number saved us a string of messages asking where the box was.'],
   [4, 'I still had the printed ticket when I was out. Scanning it was easier than typing the number from my phone.'],
   [5, 'This was my first parcel shipment. The stage labels made it easy to tell the difference between picked up and out for delivery.'],
   [5, 'I sent a spare part to a branch office. I could see the delivery update before the team there got back to me.'],
   [4, 'We needed the delivery date for an order record. I went back to the timeline and found it without having to ask around.'],
 ] as const
 
-const sampleRating = (sampleReviews.reduce((sum, [rating]) => sum + rating, 0) / sampleReviews.length).toFixed(1)
+const demoRating = (demoReviews.reduce((sum, [rating]) => sum + rating, 0) / demoReviews.length).toFixed(1)
 
-const sampleReviewCards = sampleReviews.map(([rating, quote], index) => `
+const demoReviewCards = demoReviews.map(([rating, quote], index) => `
             <li class="reviews-item"${index === 0 ? '' : ' hidden'}>
               <div class="reviews-card">
                 <p>${quote}</p>
-                <span class="reviews-rating" role="img" aria-label="Sample rating: ${rating} out of 5 stars">${'&#9733;'.repeat(rating)}${'&#9734;'.repeat(5 - rating)}</span>
+                <span class="reviews-rating" role="img" aria-label="Demo rating: ${rating} out of 5 stars">${'&#9733;'.repeat(rating)}${'&#9734;'.repeat(5 - rating)}</span>
               </div>
               <div class="reviews-profile">
                 <span class="reviews-avatar" aria-hidden="true" style="background-position: ${(index % 6) * 20}% ${Math.floor(index / 6) * 100 / 3}%"></span>
-                <span>Sample reviewer ${index + 1}</span>
+                <span>Demo reviewer ${index + 1}</span>
               </div>
             </li>`).join('')
 
@@ -518,9 +518,9 @@ export const landingMarkup = String.raw`
         <header class="reviews-heading">
           <h2 id="testimonials-title">Customer Reviews <strong>from Pickup to Delivery</strong></h2>
           <div class="reviews-summary">
-            <span>${sampleRating}/5</span>
-            <strong><span class="text-uthao-gold" aria-hidden="true">&#9733;</span> Sample rating</strong>
-            <span>${sampleReviews.length} sample reviews</span>
+            <span>${demoRating}/5</span>
+            <strong><span class="text-uthao-gold" aria-hidden="true">&#9733;</span> Demo rating</strong>
+            <span>${demoReviews.length} demo reviews</span>
           </div>
         </header>
 
@@ -532,7 +532,7 @@ export const landingMarkup = String.raw`
             <h3 class="reviews-intro">What our customers are saying</h3>
           </div>
 
-          <ul id="reviewCards" class="reviews-track" aria-label="Sample reviews">${sampleReviewCards}
+          <ul id="reviewCards" class="reviews-track" aria-label="Demo reviews">${demoReviewCards}
           </ul>
 
           <div class="reviews-controls">
@@ -541,7 +541,7 @@ export const landingMarkup = String.raw`
             </button>
             <div class="reviews-pagination">
               <span id="reviewsProgress" aria-live="polite"></span>
-              <div id="reviewsDots" class="reviews-dots" aria-hidden="true">${sampleReviews.map(() => '<span hidden></span>').join('')}</div>
+              <div id="reviewsDots" class="reviews-dots" aria-hidden="true">${demoReviews.map(() => '<span hidden></span>').join('')}</div>
             </div>
             <button id="reviewsNext" type="button" data-home-action="page-reviews" data-home-value="next" aria-label="Next reviews" aria-controls="reviewCards" disabled>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
