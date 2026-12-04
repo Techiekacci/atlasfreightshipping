@@ -128,7 +128,7 @@ export const landingMarkup = String.raw`
 
           <!-- Right CTA + Mobile Menu Button -->
           <div class="flex items-center gap-2.5">
-            <a href="/signup" class="group inline-flex items-center gap-2.5 bg-uthao-orange hover:bg-uthao-orangeHover text-white text-sm font-medium pl-4 pr-1.5 py-1.5 rounded-full shadow-lg shadow-orange-950/30 transition-all duration-200 cursor-pointer"><span>Get Started</span>
+            <a href="/signup" class="group inline-flex items-center gap-2.5 glass-nav hover:bg-white/20 text-white text-sm font-medium pl-4 pr-1.5 py-1.5 rounded-full transition-colors duration-200 cursor-pointer"><span>Get Started</span>
               <span class="w-7 h-7 rounded-full bg-black/25 group-hover:bg-black/40 flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H8M17 7V16" />
@@ -160,12 +160,12 @@ export const landingMarkup = String.raw`
         </div>
 
         <!-- HERO BOTTOM CONTENT: HEADLINE (LEFT) + INTERACTIVE WIDGET (RIGHT) -->
-        <div class="relative z-20 px-5 pb-6 pt-16 sm:px-8 sm:pb-9 lg:pt-28 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="hero-content relative z-20 px-5 pb-6 sm:px-8 sm:pb-9 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
 
           <!-- Left Headline Block -->
           <div class="max-w-xl text-white">
             <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-light tracking-[-0.025em] leading-[1.1] text-white drop-shadow-sm">
-              Reliable, trusted parcel delivery and freight services
+              Reliable, Trusted Parcel Delivery and Freight Services
             </h1>
           </div>
 

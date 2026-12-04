@@ -2626,6 +2626,17 @@ video {
       border-top-right-radius: 0;
     }
 
+    .hero-content {
+      flex: 1;
+      padding-top: clamp(2rem, 7vw, 6rem);
+    }
+
+    @media (min-width: 1024px) {
+      .hero-content > div:first-child {
+        align-self: center;
+      }
+    }
+
     .hero-gradient {
       background:
         linear-gradient(90deg, rgb(8 22 44 / 40%), transparent 80%),
