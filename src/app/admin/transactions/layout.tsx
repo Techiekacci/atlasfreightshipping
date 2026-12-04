@@ -16,6 +16,7 @@ export default function TransactionsLayout({ children }: { children: ReactNode }
           <Link href="/admin/shipments">Shipments</Link>
           <Link href="/admin/receipts">Receipts</Link>
           <Link href="/admin/transactions" aria-current="page" className={styles.selected}>Transactions</Link>
+          <Link href="/admin/signup-requests">Signup requests</Link>
           <Link href="/admin/create-account">Create account</Link>
         </nav>
       </aside>
