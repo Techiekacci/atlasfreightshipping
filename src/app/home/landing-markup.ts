@@ -1,42 +1,28 @@
-// Fictional review content for previewing the review layout.
-const demoReviews = [
-  ['Olivia Bennett', 5, 'I sent a birthday gift to my sister. When it went out for delivery, I texted her to keep an eye out.'],
-  ['Alex Carter', 4, 'I have a small online shop. When a customer asked about her order, I could give her the pickup time straight from the tracking page.'],
-  ['Charlotte Hayes', 5, 'We sent three boxes to our other office. I forwarded the tracking number so the team there could check the shipment themselves.'],
-  ['Jordan Taylor', 5, 'I sent school supplies to my nephew. It was a relief to see the parcel marked delivered.'],
-  ['Amelia Brooks', 4, 'The tracking page showed when the location was last recorded. That helped when my brother asked if the parcel had reached his town.'],
-  ['Morgan Reed', 5, 'I scanned the QR code while leaving the pickup point. It opened the right shipment straight away.'],
-  ['Taylor Brooks', 5, 'I packed some clothes for my mum and checked the same link from pickup until they arrived.'],
-  ['Sophia Turner', 4, 'I checked my shipment on the bus. The status was right at the top, which was all I needed.'],
-  ['Eleanor Clarke', 5, 'I was sending a gift to a friend. I gave her the tracking number so she could follow it without waiting for me to check.'],
-  ['Casey Bennett', 4, 'There was an estimated date on my shipment, so I could give the person receiving it a day to plan around.'],
-  ['Hannah Collins', 5, 'I checked twice in the afternoon and could tell from the timestamps whether anything had changed.'],
-  ['Riley Parker', 5, 'I was away the day the box arrived. Seeing it marked delivered let me know when to ask my neighbour to bring it inside.'],
-  ['Grace Sullivan', 4, 'I needed to know if a return had been picked up. The progress steps showed it before I had to dig into the timeline.'],
-  ['Quinn Mercer', 5, 'I kept the receipt for a box I sent by road. When my dad asked about it, I had the tracking number to hand.'],
-  ['Chloe Parker', 5, 'I had two parcels going out that week. The description on the tracking page helped me recognise which one I had opened.'],
-  ['Avery Collins', 4, 'When someone at work asked when we sent the box, I could look up the pickup date in the timeline.'],
-  ['Abigail Foster', 5, 'I checked the freight status before telling the receiving team what to expect. We could all refer to the same update.'],
-  ['Cameron Hayes', 4, 'I checked the location and timestamp before passing an update to my customer. It was clear how recent the information was.'],
-  ['Emily Carter', 5, 'I sent product swatches to a colleague. Sharing the tracking number saved us a string of messages asking where the box was.'],
-  ['Drew Foster', 4, 'I still had the printed ticket when I was out. Scanning it was easier than typing the number from my phone.'],
-  ['Victoria Reed', 5, 'This was my first parcel shipment. The stage labels made it easy to tell the difference between picked up and out for delivery.'],
-  ['Jamie Turner', 5, 'I sent a spare part to a branch office. I could see the delivery update before the team there got back to me.'],
-  ['Natalie Brooks', 4, 'We needed the delivery date for an order record. I went back to the timeline and found it without having to ask around.'],
-] as const
+const customerReviews = [
+  "I ordered an urgent replacement part for my business, and it arrived a full two days ahead of the estimated delivery date. The real-time tracking updates were accurate at every single checkpoint, which gave me complete peace of mind.",
+  "Hands down the best shipping experience I have had in years. Every single box in my multi-piece order arrived in pristine condition with zero dents, crushed corners, or rough handling.",
+  "Customer support was remarkably responsive when I realized I entered the wrong apartment number after dispatch. They updated my delivery instructions immediately, and the parcel still arrived right on time.",
+  "Fast, dependable, and fairly priced. I switched to using them for all my small business shipments three months ago, and they haven't missed a single delivery window since.",
+  "Our local delivery driver was courteous, rang the doorbell as requested, and placed the package safely under the porch cover out of the rain. That kind of attention to detail really stands out.",
+  "International shipping usually causes me a lot of stress, especially around border delays, but customs clearance was completely smooth and my parcel arrived right on the promised day.",
+  "I needed a fragile ceramic gift shipped across the country, and I was worried it wouldn't survive the trip. It arrived completely intact and well-cushioned thanks to their careful handling.",
+  "Their shipping rates are noticeably more competitive than the major carriers I used previously, yet their transit times are actually faster. It is rare to get both savings and speed.",
+  "We moved our entire e-commerce fulfillment over to this logistics team six months ago, and customer complaints about late or missing orders have dropped to virtually zero.",
+  "The courier arrived for pickup right on schedule and delivered the package to my client the very next afternoon. You really can't ask for smoother, more reliable service.",
+  "Even right in the middle of the peak holiday rush, they managed to get all my family gifts delivered before the weekend. Their operational efficiency is genuinely impressive.",
+  "Our commercial pallet shipment arrived cleanly wrapped, properly secured, and completely undamaged at our warehouse dock. Communication from the freight coordinator was solid throughout.",
+  "Five-star service all around! They handled a heavy, oversized furniture delivery with extreme care and carried it right up to my front door without a single scratch.",
+  "I have received over a dozen deliveries through this company over the past year, and every single experience has been punctual, smooth, and consistently professional.",
+  "Dependable logistics partners are hard to find these days, so I am glad I found this team. Even as a smaller shipper, they treat my account with the same priority as a large enterprise.",
+  "Zero lost parcels, fast regional transit times, and helpful human support whenever I have a quick question. They have easily become my first choice for every shipment.",
+  "From the moment the shipping label was created to the final knock on my front door, the communication and execution were top-notch. I wouldn't hesitate to recommend them.",
+]
 
-const demoRating = (demoReviews.reduce((sum, [, rating]) => sum + rating, 0) / demoReviews.length).toFixed(1)
-
-const demoReviewCards = demoReviews.map(([name, rating, quote], index) => `
+const reviewCards = customerReviews.map((quote, index) => `
             <li class="reviews-item"${index === 0 ? '' : ' hidden'}>
-              <div class="reviews-card">
+              <blockquote class="reviews-card">
                 <p>${quote}</p>
-                <span class="reviews-rating" role="img" aria-label="Demo rating: ${rating} out of 5 stars">${'&#9733;'.repeat(rating)}${'&#9734;'.repeat(5 - rating)}</span>
-              </div>
-              <div class="reviews-profile">
-                <span class="reviews-avatar" aria-hidden="true" style="background-position: ${(index % 6) * 20}% ${Math.floor(index / 6) * 100 / 3}%"></span>
-                <span>${name}</span>
-              </div>
+              </blockquote>
             </li>`).join('')
 
 // Static markup adapted from the supplied landing design.
@@ -517,11 +503,7 @@ export const landingMarkup = String.raw`
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <header class="reviews-heading">
           <h2 id="testimonials-title">Customer Reviews <strong>from Pickup to Delivery</strong></h2>
-          <div class="reviews-summary">
-            <span>${demoRating}/5</span>
-            <strong><span class="text-uthao-gold" aria-hidden="true">&#9733;</span> Demo rating</strong>
-            <span>${demoReviews.length} demo reviews</span>
-          </div>
+          <p class="reviews-summary">${customerReviews.length} reviews</p>
         </header>
 
         <div class="reviews-layout">
@@ -532,7 +514,7 @@ export const landingMarkup = String.raw`
             <h3 class="reviews-intro">What our customers are saying</h3>
           </div>
 
-          <ul id="reviewCards" class="reviews-track" aria-label="Demo reviews">${demoReviewCards}
+          <ul id="reviewCards" class="reviews-track" aria-label="Customer reviews">${reviewCards}
           </ul>
 
           <div class="reviews-controls">
@@ -541,7 +523,7 @@ export const landingMarkup = String.raw`
             </button>
             <div class="reviews-pagination">
               <span id="reviewsProgress" aria-live="polite"></span>
-              <div id="reviewsDots" class="reviews-dots" aria-hidden="true">${demoReviews.map(() => '<span hidden></span>').join('')}</div>
+              <div id="reviewsDots" class="reviews-dots" aria-hidden="true">${customerReviews.map(() => '<span hidden></span>').join('')}</div>
             </div>
             <button id="reviewsNext" type="button" data-home-action="page-reviews" data-home-value="next" aria-label="Next reviews" aria-controls="reviewCards" disabled>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>

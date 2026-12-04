@@ -2725,24 +2725,10 @@ video {
     .reviews-heading h2 strong { display: block; }
 
     .reviews-summary {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: .25rem .75rem;
       margin-top: 1rem;
       color: #475569;
       font-size: .8125rem;
     }
-
-    .reviews-summary strong {
-      display: inline-flex;
-      align-items: center;
-      gap: .3rem;
-      color: #0b1f3a;
-    }
-
-    .reviews-summary strong span { font-size: 1.4rem; line-height: 1; }
 
     .reviews-layout {
       display: grid;
@@ -2838,10 +2824,7 @@ video {
     }
 
     .reviews-card {
-      position: relative;
-      display: grid;
-      align-content: space-between;
-      gap: 1rem;
+      height: 100%;
       min-height: 10rem;
       padding: 1.25rem;
       border-radius: 1.25rem;
@@ -2849,37 +2832,7 @@ video {
       box-shadow: 0 4px 14px rgb(11 31 58 / 8%);
     }
 
-    .reviews-card::after {
-      content: '';
-      position: absolute;
-      top: calc(100% - 2px);
-      left: 1.25rem;
-      border-top: 12px solid #fff;
-      border-right: 14px solid transparent;
-    }
-
     .reviews-card p { color: #475569; font-size: .875rem; }
-    .reviews-rating { color: #154273; letter-spacing: .12em; }
-
-    .reviews-profile {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      margin: 1rem .75rem 0;
-      font-size: .875rem;
-      font-weight: 600;
-    }
-
-    .reviews-avatar {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background-color: #dbe6f3;
-      background-image: url('/review-portraits.webp');
-      background-size: 600% 400%;
-      background-repeat: no-repeat;
-    }
 
     @media (min-width: 768px) {
       .reviews-layout {
@@ -2897,14 +2850,13 @@ video {
     @media (max-width: 767px) {
       .reviews-heading { margin-bottom: 1.75rem; }
       .reviews-heading h2 { font-size: 1.75rem; line-height: 1.18; }
-      .reviews-summary { gap: .25rem .5rem; font-size: .75rem; }
+      .reviews-summary { font-size: .75rem; }
       .reviews-layout { gap: 1rem; }
       .reviews-side { display: flex; align-items: center; justify-content: center; gap: .75rem; }
       .reviews-quote { width: 28px; margin-bottom: 0; }
       .reviews-intro { font-size: 1.0625rem; line-height: 1.35; }
       .reviews-card { min-height: 196px; padding: 1.5rem 1.5rem 1.25rem; border: 1px solid #e2e8f0; border-radius: 1rem; }
       .reviews-card p { font-size: .9375rem; line-height: 1.58; }
-      .reviews-profile { margin: 1rem .5rem 0; }
       .reviews-controls { justify-content: space-between; margin-top: .75rem; }
       #reviewsProgress { font-size: .8125rem; font-variant-numeric: tabular-nums; }
 
