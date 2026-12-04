@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { requireSuperAdmin } from '../../../lib/auth/account'
+import { requireAdminOrSupport } from '../../../lib/auth/account'
 import { AlertsNavLink } from '../alerts/nav-link'
 import shell from '../overview/overview.module.css'
 import { loadActivityData } from './data'
@@ -10,7 +10,7 @@ import styles from './activity.module.css'
 export const metadata: Metadata = { title: 'Admin Live Activity', robots: { index: false, follow: false } }
 
 export default async function ActivityPage() {
-  await requireSuperAdmin()
+  await requireAdminOrSupport()
   const { events, rightNow } = await loadActivityData()
 
   return (

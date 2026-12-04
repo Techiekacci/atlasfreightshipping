@@ -40,6 +40,14 @@ export async function requireSuperAdmin(writable = false) {
   return account
 }
 
+export async function requireAdminOrSupport(writable = false) {
+  const account = await getActiveAccount(writable, '/admin/create-account')
+  if (!account || (account.role !== 'super_admin' && account.role !== 'support')) notFound()
+  if (account.must_change_password) redirect('/change-password')
+  if (account.role === 'super_admin') await requireAdminMfa(writable)
+  return account
+}
+
 export async function hasAdminMfa(writable = false) {
   const client = await createSupabaseSessionClient(writable)
   const { data, error } = await client.auth.getClaims()

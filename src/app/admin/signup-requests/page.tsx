@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AlertsNavLink } from '../alerts/nav-link'
-import { requireSuperAdmin } from '../../../lib/auth/account'
+import { requireAdminOrSupport } from '../../../lib/auth/account'
 import { shipmentDate } from '../../../lib/shipments/stages'
 import shell from '../overview/overview.module.css'
 import controls from '../users/users.module.css'
@@ -11,7 +11,7 @@ import styles from './requests.module.css'
 export const metadata: Metadata = { title: 'Admin Signup Requests', robots: { index: false, follow: false } }
 
 export default async function SignupRequestsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  await requireSuperAdmin()
+  await requireAdminOrSupport()
   const params = await searchParams
   const q = typeof params.q === 'string' ? params.q.trim().slice(0, 120) : ''
   const status = typeof params.status === 'string' && Object.hasOwn(labels, params.status) ? params.status as RequestFilter : 'pending'
