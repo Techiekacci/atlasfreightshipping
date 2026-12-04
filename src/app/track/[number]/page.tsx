@@ -10,6 +10,14 @@ import styles from '../tracking.module.css'
 
 export const metadata: Metadata = { robots: { index: false } }
 
+const stageDescriptions = {
+  pending: 'The shipment has been registered for pickup.',
+  picked_up: 'The carrier collects the package from the sender.',
+  in_transit: 'The package travels toward its destination.',
+  out_for_delivery: 'The carrier takes the package on its final delivery route.',
+  delivered: 'The carrier hands the package over at its destination.',
+} satisfies Record<(typeof stages)[number], string>
+
 export default async function TrackingPage({ params }: { params: Promise<{ number: string }> }) {
   const { number } = await params
   const trackingNumber = number.toUpperCase()
@@ -19,7 +27,7 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
   if (!shipment) notFound()
 
   const stageIndex = stages.indexOf(shipment.status)
-  const eta = shipment.eta ? shipmentDate(shipment.eta) : 'To be confirmed'
+  const eta = shipment.eta
   const lastUpdate = shipment.updates[0]?.created_at
   // The timeline is newest first, so a later location edit won't replace the stage's first date.
   const stageDates = new Map(shipment.updates.map(update => [update.stage, update.created_at]))
@@ -43,7 +51,12 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
       </section>
       <section className={styles.card}>
         <h2>Delivery progress</h2>
-        <p className={styles.muted}>Estimated delivery {eta}</p>
+        {eta && (
+          <dl className={styles.eta}>
+            <dt>Estimated delivery</dt>
+            <dd><time dateTime={eta}>{shipmentDate(eta)}</time></dd>
+          </dl>
+        )}
         <ol className={styles.steps} aria-label="Delivery stages">
           {stages.map((stage, index) => {
             const date = stageDates.get(stage)
@@ -65,12 +78,18 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
             <li key={`${update.created_at}-${index}`}>
               <strong>{stageLabels[update.stage]}</strong>
               {index === 0 && <span className={`${styles.tag} ${styles.picked_up}`}>Current</span>}
+              <p className={styles.stageDescription}>{stageDescriptions[update.stage]}</p>
               <div className={styles.muted}>{update.location} · <time dateTime={update.created_at}>{shipmentDate(update.created_at, true)}</time></div>
             </li>
           ))}
-          {shipment.eta && shipment.status !== 'delivered' && (
-            <li className={styles.expected}><strong>Delivered</strong><div className={styles.muted}>Expected {eta}</div></li>
-          )}
+          {stages.slice(stageIndex + 1).map(stage => (
+            <li key={stage} className={styles.expected}>
+              <strong>{stageLabels[stage]}</strong>
+              <span className={`${styles.tag} ${styles.pending}`}>Expected</span>
+              <p className={styles.stageDescription}>{stageDescriptions[stage]}</p>
+              {stage === 'delivered' && eta && <time dateTime={eta}>{shipmentDate(eta)}</time>}
+            </li>
+          ))}
         </ol>
       </section>
       <section className={styles.card}>
@@ -79,7 +98,7 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
           <div><dt>Current location</dt><dd>{shipment.current_location}</dd></div>
           <div><dt>Status</dt><dd>{stageLabels[shipment.status]}</dd></div>
           <div><dt>Last update</dt><dd>{lastUpdate ? shipmentDate(lastUpdate, true) : '—'}</dd></div>
-          <div><dt>Estimated delivery</dt><dd>{eta}</dd></div>
+          {eta && <div><dt>Estimated delivery</dt><dd><time dateTime={eta}>{shipmentDate(eta)}</time></dd></div>}
         </dl>
       </section>
       <section className={styles.card}>
