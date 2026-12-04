@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { getPublicTracking } from '../../../lib/shipments/data'
 import { shipmentDate, stageLabels, stages, trackingPattern } from '../../../lib/shipments/stages'
+import { PrintButton } from '../../ticket/[id]/print-button'
 import { TrackingSearch } from '../search'
 import styles from '../tracking.module.css'
 
@@ -20,31 +21,41 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
   const stageIndex = stages.indexOf(shipment.status)
   const eta = shipment.eta ? shipmentDate(shipment.eta) : 'To be confirmed'
   const lastUpdate = shipment.updates[0]?.created_at
+  // The timeline is newest first, so a later location edit won't replace the stage's first date.
+  const stageDates = new Map(shipment.updates.map(update => [update.stage, update.created_at]))
 
   return (
-    <main className={styles.screen}>
+    <main className={`${styles.screen} ${styles.trackingScreen}`}>
       <header className={`${styles.center} ${styles.noPrint}`}>
         <h1>Track your shipment</h1>
         <p>Enter a tracking number or scan the QR code on your ticket.</p>
       </header>
       <TrackingSearch number={trackingNumber} />
-      <section className={styles.card} aria-label="Shipment summary">
-        <div className={styles.actions}>
-          <h2>{shipment.tracking_number}</h2>
-          <span className={`${styles.tag} ${styles[shipment.status]}`}>{stageLabels[shipment.status]}</span>
+      <section className={`${styles.card} ${styles.row} ${styles.summary}`} aria-label="Shipment summary">
+        <div>
+          <div className={styles.actions}>
+            <h2>{shipment.tracking_number}</h2>
+            <span className={`${styles.tag} ${styles[shipment.status]}`}>{stageLabels[shipment.status]}</span>
+          </div>
+          <span className={styles.muted}>Shipment created {shipmentDate(shipment.created_at)}</span>
         </div>
-        <span className={styles.muted}>Shipment created {shipmentDate(shipment.created_at)}</span>
+        <div className={styles.noPrint}><PrintButton /></div>
       </section>
       <section className={styles.card}>
         <h2>Delivery progress</h2>
         <p className={styles.muted}>Estimated delivery {eta}</p>
-        <progress className={styles.progress} max={stages.length - 1} value={stageIndex} aria-label="Delivery progress" />
-        <ol className={styles.steps}>
-          {stages.map((stage, index) => (
-            <li key={stage} aria-current={index === stageIndex ? 'step' : undefined} className={index > stageIndex ? styles.muted : undefined}>
-              <span aria-hidden="true">{index <= stageIndex ? '✓' : '•'}</span>{stageLabels[stage]}
-            </li>
-          ))}
+        <ol className={styles.steps} aria-label="Delivery stages">
+          {stages.map((stage, index) => {
+            const date = stageDates.get(stage)
+            return (
+              <li key={stage} aria-current={index === stageIndex ? 'step' : undefined}
+                data-reached={index <= stageIndex} data-connected={index < stageIndex}>
+                <span aria-hidden="true">{index <= stageIndex ? '✓' : '•'}</span>
+                {stageLabels[stage]}
+                {date && <time dateTime={date}>{shipmentDate(date)}</time>}
+              </li>
+            )
+          })}
         </ol>
       </section>
       <section className={styles.card}>
@@ -52,11 +63,14 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
         <ol className={styles.timeline}>
           {shipment.updates.map((update, index) => (
             <li key={`${update.created_at}-${index}`}>
-              <strong>{stageLabels[update.stage]}</strong>{index === 0 && <small> · Current</small>}
-              <div>{update.location}</div>
-              <time dateTime={update.created_at}>{shipmentDate(update.created_at, true)}</time>
+              <strong>{stageLabels[update.stage]}</strong>
+              {index === 0 && <span className={`${styles.tag} ${styles.picked_up}`}>Current</span>}
+              <div className={styles.muted}>{update.location} · <time dateTime={update.created_at}>{shipmentDate(update.created_at, true)}</time></div>
             </li>
           ))}
+          {shipment.eta && shipment.status !== 'delivered' && (
+            <li className={styles.expected}><strong>Delivered</strong><div className={styles.muted}>Expected {eta}</div></li>
+          )}
         </ol>
       </section>
       <section className={styles.card}>
