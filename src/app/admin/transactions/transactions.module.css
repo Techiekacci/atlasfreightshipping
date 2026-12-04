@@ -1,0 +1,12 @@
+.ledger { border-collapse: collapse; width: 100%; text-align: left; }
+.ledger th, .ledger td { padding: 10px 8px; vertical-align: top; overflow-wrap: anywhere; }
+.ledger th { color: #555; font-weight: 700; }
+.ledger tbody tr { border-top: 1px solid #e8e8e8; }
+.ledger th:last-child, .ledger td:last-child { text-align: right; white-space: nowrap; }
+.credit { color: #14572a; }
+.debit { color: #9b2317; }
+
+@media (max-width: 720px) {
+  .ledger th, .ledger td { padding: 8px 4px; font-size: 12px; }
+  .ledger th:last-child, .ledger td:last-child { white-space: normal; }
+}
