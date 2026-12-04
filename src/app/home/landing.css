@@ -2673,6 +2673,14 @@ video {
       animation: floatSlow 5s ease-in-out infinite;
     }
 
+    @media (max-width: 767px) {
+      header:has(#heroWidget) h1 {
+        font-size: clamp(2.75rem, 10.5vw, 4.75rem);
+        line-height: 1.02;
+        text-wrap: balance;
+      }
+    }
+
     @media (max-width: 639px) {
       header nav {
         flex-wrap: nowrap;
