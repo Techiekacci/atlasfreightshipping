@@ -2,6 +2,7 @@ import type { NextRequest } from 'next/server'
 import { getActiveAccount, hasAdminMfa } from '../../../lib/auth/account'
 import { field } from '../../../lib/auth/fields'
 import { maxPhotoBytes, moneyPattern, receiptIdPattern, receiptTextLimits, weightPattern } from '../../../lib/receipts/fields'
+import { readReceiptForm } from '../../../lib/receipts/form-data'
 import { checkPhoto, removeReceiptPhoto, uploadReceiptPhoto } from '../../../lib/receipts/photo'
 import { createSupabaseServiceClient } from '../../../lib/supabase/server'
 
@@ -9,32 +10,6 @@ const maxBodyBytes = maxPhotoBytes + 64 * 1024
 
 function failure(error: string, status: number) {
   return Response.json({ error }, { status })
-}
-
-async function readReceiptForm(request: Request) {
-  const contentType = request.headers.get('content-type')
-  if (!request.body || !contentType?.startsWith('multipart/form-data;')) return null
-  const stream = request.body.getReader()
-  const parts: Uint8Array<ArrayBuffer>[] = []
-  let size = 0
-
-  try {
-    for (;;) {
-      const { value, done } = await stream.read()
-      if (done) break
-      size += value.byteLength
-      if (size > maxBodyBytes) {
-        await stream.cancel()
-        return null
-      }
-      parts.push(new Uint8Array(value))
-    }
-    return await new Response(new Blob(parts, { type: contentType })).formData()
-  } catch {
-    return null
-  } finally {
-    stream.releaseLock()
-  }
 }
 
 export async function POST(request: NextRequest) {
@@ -54,7 +29,7 @@ export async function POST(request: NextRequest) {
   if (Number(request.headers.get('content-length')) > maxBodyBytes) {
     return failure('The package photo must be 3 MB or smaller.', 413)
   }
-  const form = await readReceiptForm(request)
+  const form = await readReceiptForm(request, maxBodyBytes)
   if (!form) return failure('The receipt form is invalid or the package photo exceeds 3 MB.', 400)
 
   const id = field(form, 'submissionId')
