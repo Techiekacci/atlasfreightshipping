@@ -165,9 +165,7 @@ export const landingMarkup = String.raw`
           <!-- Left Headline Block -->
           <div class="max-w-xl text-white">
             <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-light tracking-[-0.025em] leading-[1.1] text-white drop-shadow-sm">
-              Global ocean cargo <br class="hidden sm:inline" />
-              – Efficient, on time <br class="hidden sm:inline" />
-              and trusted
+              Reliable, trusted parcel delivery and freight services
             </h1>
           </div>
 
