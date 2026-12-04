@@ -88,8 +88,11 @@
 .tracking img { display: block; margin: 6px auto; max-width: 100%; height: auto; }
 .tracking p { margin: 0; color: #555; font-size: 12px; }
 
-@media (max-width: 520px) {
-  .grid, .ticket { grid-template-columns: 1fr; }
+@media screen and (max-width: 520px) {
+  .screen { padding: 0 12px; }
+  .card { padding: 12px; }
+  .grid, .ticket { grid-template-columns: minmax(0, 1fr); }
+  .screen input, .screen textarea { min-width: 0; font-size: 16px; }
   .tracking { border-left: 0; border-top: 1px dashed #e8e8e8; padding: 16px 0 0; }
 }
 

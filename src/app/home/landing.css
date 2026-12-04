@@ -2660,4 +2660,33 @@ video {
       animation: floatSlow 5s ease-in-out infinite;
     }
 
+    @media (max-width: 639px) {
+      header nav {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-inline: 12px;
+      }
+
+      header nav > a:first-child {
+        min-width: 0;
+      }
+
+      header nav > a:first-child > div {
+        flex-shrink: 0;
+      }
+
+      header nav > a:first-child > span {
+        font-size: clamp(13px, 3.7vw, 18px);
+        overflow-wrap: anywhere;
+      }
+
+      #heroWidget input,
+      #heroWidget select,
+      #newsletterEmail,
+      #bookingForm input,
+      #bookingForm select {
+        min-width: 0;
+        font-size: 16px;
+      }
+    }
 }

@@ -97,7 +97,11 @@
 
 @media (max-width: 500px) {
   .screen { padding: 0 12px; }
-  .columns { grid-template-columns: 1fr; gap: 0; }
+  .columns, .trackingScreen .columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .trackingScreen { padding-bottom: 32px; }
+  .trackingScreen .card { padding: 14px; }
+  .screen input, .screen select, .screen textarea { min-width: 0; font-size: 16px; }
+  .steps li { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 720px) {
