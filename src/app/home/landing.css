@@ -2626,9 +2626,17 @@ video {
       border-top-right-radius: 0;
     }
 
+    header:has(#heroWidget) > div:first-child > div:first-child > img {
+      position: absolute;
+      inset: -8% 0 auto;
+      height: 108%;
+      object-position: center 60%;
+    }
+
     .hero-content {
       flex: 1;
       padding-top: clamp(2rem, 7vw, 6rem);
+      padding-bottom: clamp(2.25rem, 5vw, 3.5rem);
     }
 
     @media (min-width: 1024px) {
