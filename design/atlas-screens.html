@@ -52,10 +52,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);background:#
 .row{display:grid;grid-template-columns:200px 1fr auto;gap:18px;align-items:center;padding:16px 0}
 .row+.row{border-top:1px solid var(--ln)}
 .row>div:first-child b{display:block;font-size:15px}.row .tag{margin:6px 6px 0 0}
-.rt{display:flex;align-items:center;position:relative;margin:6px 0 8px}
+.rt{display:flex;justify-content:space-between;align-items:center;position:relative;margin:6px 0 8px}
 .rt:before{content:"";position:absolute;left:6px;right:6px;height:3px;background:var(--ln)}
 .rt i{position:absolute;left:6px;height:3px;background:var(--or)}
-.rt s{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ln);position:relative;flex:none}.rt s.d{border-color:var(--or)}.rt s:nth-child(2){margin:0 auto}
+.rt s{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ln);position:relative;flex:none}.rt s.d{border-color:var(--or)}
 .rl{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}.rl b{color:var(--ink);font-weight:600}
 .acts{display:flex;gap:6px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:14px;z-index:20}.modal.on{display:grid}
@@ -66,13 +66,38 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);background:#
 .tk>div{padding:22px}.tk .r{border-left:2px dashed var(--ln);text-align:center;background:var(--so)}
 .tk h2{margin:0 0 14px}#qr{display:inline-block;padding:10px;background:#fff;border-radius:10px;margin:10px 0}
 .tn{font-weight:700;letter-spacing:.04em}
+.nr{max-width:440px}
+.logo{font-weight:700;font-size:18px;letter-spacing:-.02em;text-align:center;margin-bottom:16px}.logo i{color:var(--or);font-style:normal}
+.err{display:none;background:#FFF1EA;color:#B3340B;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:13px}.err.on{display:block}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 4px}.meter i{height:5px;border-radius:3px;background:var(--ln)}.meter i.on{background:var(--or)}
+.code{text-align:center;font-size:26px;letter-spacing:.5em}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+.hero h1{font-size:44px;line-height:1.05;font-weight:500;letter-spacing:-.04em;margin:14px 0 12px}.hero h1+p{margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}.steps .c{margin:0}.steps p{margin:4px 0 0;color:var(--mu)}
+.steps em{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--or);color:#fff;font-style:normal;font-weight:700;margin-bottom:10px}
+.col{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:340px}.col .img{height:auto;border-radius:18px}.col .img:first-child{grid-row:span 2}
+.bk{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0}.bk+.bk{border-top:1px solid var(--ln)}.bk small{display:block;color:var(--mu);font-size:12px}
+.sm{border:1px solid var(--ln);background:#fff;border-radius:8px;padding:6px 12px;font:600 12px Manrope,sans-serif;cursor:pointer}
+.pn{display:none}.pn.on{display:block}
+.rc{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0}.rc+.rc{border-top:1px solid var(--ln)}.rc b{display:block}.rc small{color:var(--mu)}
+@media(max-width:720px){.hero,.steps{grid-template-columns:1fr}.hero h1{font-size:34px}.col{height:260px}}
+.hp{display:none}.hp.on{display:block}
+.s-fa{background:#FFE9E1;color:#B3340B}
+.big4{font-size:72px;font-weight:700;letter-spacing:-.05em;color:var(--or);text-align:center;margin:6px 0 0;line-height:1}
+.ctr{text-align:center}.ctr p{color:var(--mu);margin:6px 0 16px}
+.pwr{display:flex;gap:6px}.pwr input{flex:1}
+.err.info{background:#FFF8E5;color:#8A5E00}
+.fe{display:none;color:#B3340B;font-size:12px;margin-top:4px}.fe.on{display:block}input.bad{border-color:#B3340B}
+.sk{border-radius:6px;background:linear-gradient(90deg,var(--so) 25%,#ececec 50%,var(--so) 75%);background-size:200% 100%;animation:sh 1.4s infinite}@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.pos{color:var(--ok)}.neg{color:var(--or)}
 @media(max-width:720px){.g2,.f,.kv{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:10px}.tk{grid-template-columns:1fr}.tk .r{border-left:0;border-top:2px dashed var(--ln)}.prog small{display:none}.prog div{font-size:10px}}
 @media print{nav,.noprint{display:none!important}}
 </style>
 </head>
 <body>
 <nav><b>Atlas<i>Freight</i>Shipping</b>
-<a href="#track">Track</a><a href="#dashboard">Dashboard</a><a href="#new-receipt">New receipt</a><a href="#ticket">Ticket</a><a href="#create-account">Admin: create account</a><a href="#signup">Sign up</a></nav>
+<a href="#home">Home</a><a href="#login">Login</a><a href="#change-password">Change password</a><a href="#admin-login">Admin login</a><a href="#track">Track</a><a href="#dashboard">Dashboard</a><a href="#new-receipt">New receipt</a><a href="#ticket">Ticket</a><a href="#my-receipts">My receipts</a><a href="#topup-pay">Top-up payment</a><a href="#history">Balance history</a><a href="#account">Account</a><a href="#not-found">Page not found</a><a href="#no-tracking">Tracking not found</a><a href="#error">Error</a><a href="#support">Contact support</a><a href="#states">Empty states</a><a href="#create-account">Admin: create account</a><a href="#signup">Sign up</a></nav>
 
 <section class="v on" id="track">
 <h1 style="text-align:center">Track your shipment</h1><p style="text-align:center">Enter a tracking number or scan the QR code on your ticket.</p>
@@ -88,7 +113,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);background:#
 <div class="c"><h3>Tracking information</h3><div class="kv"><div><small>Current location</small><b>Ibadan, Oyo</b></div><div><small>Status</small><span class="tag s-it">In transit</span></div><div><small>Last update</small><b>Dec 3, 2026, 9:40 AM</b></div><div><small>Estimated delivery</small><b>December 8, 2026</b></div></div></div>
 <div class="c"><h3>Package</h3><div class="img">Package photo</div><div class="kv" style="margin-top:14px"><div><small>Description</small><b>2 boxes of printed fabric</b></div><div><small>Weight</small><b>12.5 kg</b></div></div></div>
 <div class="g2" style="margin-bottom:14px"><div class="c"><h3>Route</h3><b>Lagos</b> to <b>Abuja</b></div><div class="c"><h3>Receiver</h3><b>A. Okoro</b><br><span style="color:var(--mu)">Abuja, FCT</span></div></div>
-<div class="c" style="text-align:center"><h3>Need help with this shipment?</h3><a class="btn ln" href="#signup">Contact support</a></div>
+<div class="c" style="text-align:center"><h3>Need help with this shipment?</h3><a class="btn ln" href="#support">Contact support</a></div>
 </section>
 
 <section class="v w" id="dashboard">
@@ -103,12 +128,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);background:#
 </section>
 
 <section class="v" id="new-receipt">
-<h1>New receipt</h1><p>Fill in the receipt first. The tracking page is created from it.</p>
+<h1>New receipt</h1><p>Fill in the receipt first. The tracking page is created from it. <button class="sm" id="lbbtn" onclick="lb()">Preview low balance</button></p>
 <div class="c"><h3>Sender</h3><div class="f"><div><label>Full name</label><input placeholder="Sender name"></div><div><label>Phone</label><input placeholder="+234"></div></div><div class="f one" style="margin:0"><div><label>Address</label><input placeholder="Street, city, state"></div></div></div>
 <div class="c"><h3>Receiver</h3><div class="f"><div><label>Full name</label><input placeholder="Receiver name"></div><div><label>Phone</label><input placeholder="+234"></div></div><div class="f one" style="margin:0"><div><label>Address</label><input placeholder="Street, city, state"></div></div></div>
 <div class="c"><h3>Package</h3><div class="f one"><div><label>Items description</label><textarea rows="2" placeholder="What is inside?"></textarea></div></div><div class="f"><div><label>Weight (kg)</label><input type="number" value="12.5"></div><div><label>Declared value (₦)</label><input type="number" placeholder="0"></div><div><label>Origin</label><input placeholder="Lagos"></div><div><label>Destination</label><input placeholder="Abuja"></div></div><label>Package photo</label><div class="img">Tap to upload a photo</div></div>
-<div class="c"><h3>Fee</h3><div class="kv"><div><small>Shipping fee</small><b>₦10,000</b></div><div><small>Your balance</small><b>₦185,000</b></div><div><small>Balance after</small><b>₦175,000</b></div></div></div>
-<a class="btn or bl" href="#ticket">Submit and pay ₦10,000 from balance</a>
+<div class="c"><h3>Fee</h3><div class="kv"><div><small>Shipping fee</small><b>₦10,000</b></div><div><small>Your balance</small><b id="fb">₦185,000</b></div><div><small>Balance after</small><b id="fa">₦175,000</b></div></div></div>
+<a class="btn or bl" id="fsub" href="#ticket">Submit and pay ₦10,000 from balance</a>
+<div class="c ctr" id="fblk" style="display:none;border-color:var(--or)"><h3 style="font-size:18px">Your balance is too low</h3><p>You need ₦10,000 to create a shipment. Top up to continue.</p><button class="btn or" onclick="mo('m-top')">Top up</button></div>
 </section>
 
 <section class="v w" id="ticket">
@@ -127,12 +153,121 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);background:#
 
 <section class="v" id="signup">
 <h1>Sign up</h1><p>Tell us about yourself and our support team will reach out.</p>
-<div class="c"><div class="f"><div><label>Full name</label><input placeholder="Full name"></div><div><label>Phone</label><input placeholder="+234"></div></div><div class="f one"><div><label>Email</label><input type="email" placeholder="you@email.com"></div><div><label>Message (optional)</label><textarea rows="2"></textarea></div></div><button class="btn or bl" onclick="mo('m-sup')">Sign up</button></div>
+<div class="c"><div class="err" id="serr" role="alert">Too many requests. Please wait a few minutes and try again.</div><div class="f"><div><label>Full name</label><input id="sn" placeholder="Full name"><small class="fe" id="e-n">Enter your full name.</small></div><div><label>Phone</label><input id="sp" placeholder="+234"><small class="fe" id="e-p">Enter a valid phone number.</small></div></div><div class="f one"><div><label>Email</label><input id="se" type="email" placeholder="you@email.com"><small class="fe" id="e-e">Enter a valid email address.</small></div><div><label>Message (optional)</label><textarea rows="2"></textarea></div></div><button class="btn or bl" onclick="sup()">Sign up</button></div>
 </section>
 
-<div class="modal" id="m-top"><div><h3 style="font-size:18px">Top up balance</h3><div class="seg"><button class="on" onclick="sg(this)">Local</button><button onclick="sg(this)">Crypto</button></div><label>Amount (₦)</label><div class="f one"><input type="number" value="50000"></div><p style="color:var(--mu);font-size:12px;margin:0 0 12px">The balance updates after your payment is confirmed.</p><button class="btn or bl" onclick="mo()">Continue to payment</button></div></div>
-<div class="modal" id="m-up"><div><h3 style="font-size:18px">Update shipment</h3><div class="f one"><div><label>Current location (editable while in transit)</label><input value="Ibadan, Oyo"></div><div><label>Move to stage</label><select><option selected>In transit (current)</option><option>Out for delivery</option><option>Delivered</option></select></div><div><label>Note (optional)</label><input placeholder="Add a note"></div></div><button class="btn or bl" onclick="mo()">Save update</button></div></div>
-<div class="modal" id="m-sup"><div style="text-align:center"><h3 style="font-size:18px">Request received</h3><p style="color:var(--mu)">Contact support for further account creation process.</p><button class="btn bl" onclick="mo()">Okay</button></div></div>
+<section class="v w" id="home">
+<div class="hero"><div><span class="tag s-pu">Reliable freight, tracked end to end</span><h1>Ship with confidence. Track every step.</h1><p style="color:var(--mu)">Enter your tracking number or scan the QR code on your ticket.</p>
+<div class="c" style="margin:0"><label>Tracking number</label><div class="f one" style="margin:0 0 12px"><input placeholder="AFS-XXXXXXXX"></div><a class="btn bl" href="#track">Track shipment</a></div></div>
+<div class="img" style="height:340px;border-radius:20px">Hero photo</div></div>
+<div class="steps"><div class="c"><em>1</em><b>Get an account</b><p>Our team sets up your account and starting balance.</p></div><div class="c"><em>2</em><b>Create a receipt</b><p>Fill in the details and pay from your balance.</p></div><div class="c"><em>3</em><b>Track with the QR code</b><p>Anyone can follow the shipment from your ticket.</p></div></div>
+<div class="col"><div class="img">Photo</div><div class="img">Photo</div><div class="img">Photo</div></div>
+<p style="text-align:center;color:var(--mu);margin-top:26px">Need an account? <a href="#signup" style="color:var(--or);font-weight:600">Request access</a> · <a href="#support" style="color:var(--or);font-weight:600">Contact support</a></p>
+</section>
+
+<section class="v nr" id="login">
+<div class="logo">Atlas<i>Freight</i>Shipping</div>
+<div class="c"><h3 style="font-size:20px">Welcome back</h3><label>Preview a state (prototype only)</label><select id="lps" onchange="lshow()" style="margin-bottom:12px"><option value="wrong">Wrong password</option><option value="disabled">Account disabled</option><option value="limit">Too many attempts</option><option value="expired">Session expired</option></select>
+<div class="err" id="lerr" role="alert"></div>
+<div class="f one"><div><label>Email</label><input type="email" placeholder="you@email.com"></div><div><label>Password</label><div class="pwr"><input type="password" id="lp" placeholder="Your password"><button class="sm" type="button" onclick="var p=document.getElementById('lp');p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?'Show':'Hide'">Show</button></div></div></div>
+<button class="btn or bl" id="lbt" onclick="lg()">Log in</button>
+<p style="text-align:center;color:var(--mu);margin:14px 0 0">Forgot your password? <a href="#support" style="color:var(--or);font-weight:600">Contact support</a></p></div>
+<p style="text-align:center;color:var(--mu)">Don’t have an account? <a href="#signup" style="color:var(--or);font-weight:600">Request access</a></p>
+</section>
+
+<section class="v nr" id="change-password">
+<div class="logo">Atlas<i>Freight</i>Shipping</div>
+<div class="c"><h3 style="font-size:20px">Set a new password</h3><p style="color:var(--mu);margin:0 0 14px">You need to replace your temporary password before you continue.</p>
+<div class="f one"><div><label>New password</label><input type="password" id="np" oninput="pw(this.value)" placeholder="At least 8 characters"><div class="meter" id="mt"><i></i><i></i><i></i><i></i></div><small id="mtx" style="color:var(--mu)">Use 8 or more characters, with a number and a capital letter.</small></div><div><label>Confirm new password</label><input type="password" placeholder="Type it again"></div></div>
+<a class="btn or bl" href="#dashboard">Save and continue</a></div>
+</section>
+
+<section class="v nr" id="admin-login">
+<div class="logo">Atlas<i>Freight</i>Shipping <span class="tag s-pu">Admin</span></div>
+<div class="c" id="as1"><h3 style="font-size:20px">Admin sign in</h3>
+<div class="f one"><div><label>Email</label><input type="email" placeholder="admin@atlasfreightshipping.com"></div><div><label>Password</label><input type="password" placeholder="Your password"></div></div>
+<button class="btn or bl" onclick="adm(2)">Continue</button></div>
+<div class="c" id="as2" style="display:none"><h3 style="font-size:20px">Enter your code</h3><p style="color:var(--mu);margin:0 0 14px">Open your authenticator app and enter the 6-digit code.</p>
+<div class="f one"><input class="code" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="6-digit code"></div>
+<a class="btn or bl" href="#dashboard">Verify and sign in</a><p style="text-align:center;margin:14px 0 0"><a href="#admin-login" onclick="adm(1)" style="color:var(--mu)">Back</a></p></div>
+</section>
+
+<section class="v" id="my-receipts">
+<div class="top" style="margin-bottom:14px"><h1 style="margin:0">My receipts</h1><a class="btn or" href="#new-receipt">New receipt</a></div>
+<div class="c"><input placeholder="Search by receipt number or receiver" aria-label="Search receipts" style="margin-bottom:6px">
+<div class="rc"><div><b>RCP-20261203-0147</b><small>Dec 3, 2026 · A. Okoro, Abuja</small></div><span class="tag s-it">In transit</span><b>₦10,000</b><a class="btn ln" href="#ticket">View ticket</a></div>
+<div class="rc"><div><b>RCP-20261201-0132</b><small>Dec 1, 2026 · T. Bello, Lagos</small></div><span class="tag s-pe">Pending</span><b>₦10,000</b><a class="btn ln" href="#ticket">View ticket</a></div>
+<div class="rc"><div><b>RCP-20261128-0119</b><small>Nov 28, 2026 · N. Musa, Kano</small></div><span class="tag s-de">Delivered</span><b>₦10,000</b><a class="btn ln" href="#ticket">View ticket</a></div></div>
+</section>
+
+<section class="v" id="topup-pay">
+<h1>Pay for your top-up</h1><p>Amount: ₦50,000 · Reference: TPU-90425</p>
+<div class="seg" id="pseg"><button class="on" onclick="pm(this,'pl')">Local transfer</button><button onclick="pm(this,'pc')">Crypto</button></div>
+<div class="c pn on" id="pl"><h3>Send to this account</h3>
+<div class="bk"><div><small>Bank</small><b>Example Bank</b></div></div>
+<div class="bk"><div><small>Account name</small><b>AtlasFreightShipping Ltd</b></div></div>
+<div class="bk"><div><small>Account number</small><b>0123456789</b></div><button class="sm" onclick="cp(this,'0123456789')">Copy</button></div>
+<div class="bk"><div><small>Use this as the payment narration</small><b>TPU-90425</b></div><button class="sm" onclick="cp(this,'TPU-90425')">Copy</button></div></div>
+<div class="c pn" id="pc"><h3>Send to this wallet</h3>
+<div class="bk"><div><small>Coin and network</small><b>USDT (TRC20)</b></div></div>
+<div class="bk"><div><small>Wallet address</small><b style="word-break:break-all">TXyz1234ExampleWalletAddress5678</b></div><button class="sm" onclick="cp(this,'TXyz1234ExampleWalletAddress5678')">Copy</button></div>
+<p style="color:var(--mu);margin:8px 0 0;font-size:12px">Send only USDT on the TRC20 network. Other coins or networks can be lost.</p></div>
+<div class="c" id="pform"><h3>Confirm your payment</h3><div class="f one"><div><label>Transfer reference or transaction hash</label><input placeholder="Paste it here"></div></div><label>Proof of payment (optional)</label><div class="img" style="height:90px;margin-bottom:14px">Tap to upload a screenshot</div><button class="btn or bl" onclick="document.getElementById('pform').style.display='none';document.getElementById('pdone').style.display='block'">I have paid</button></div>
+<div class="c" id="pdone" style="display:none;text-align:center"><span class="tag s-pu">Pending approval</span><h3 style="font-size:18px;margin-top:12px">We received your payment details</h3><p style="color:var(--mu)">Your balance updates once we confirm the payment. You can leave this page.</p><a class="btn bl" href="#dashboard">Back to dashboard</a></div>
+</section>
+
+<section class="v" id="history">
+<div class="bal"><div><small>Available balance</small><b>₦185,000</b></div><div class="acts"><button class="btn" onclick="mo('m-top')">Top up</button></div></div>
+<div class="seg" id="hseg"><button class="on" onclick="hm(this,'h1')">Top-ups</button><button onclick="hm(this,'h2')">Ledger</button></div>
+<div class="c hp on" id="h1"><h3>Top-up history</h3>
+<div class="rc"><div><b>₦50,000 · Crypto (USDT)</b><small>Dec 3 · TPU-90425</small></div><span class="tag s-pu">Pending approval</span></div>
+<div class="rc"><div><b>₦100,000 · Local transfer</b><small>Dec 1 · TPU-90409</small></div><span class="tag s-de">Completed</span></div>
+<div class="rc"><div><b>₦20,000 · Local card</b><small>Nov 29 · TPU-90391</small></div><span class="tag s-fa">Failed</span></div>
+<div class="rc"><div><b>₦50,000 · Crypto (USDT)</b><small>Nov 27 · TPU-90377</small></div><span class="tag s-pe">Expired</span></div></div>
+<div class="c hp" id="h2"><h3>Ledger</h3>
+<div class="rc"><div><b>Shipment fee</b><small>Dec 3 · AFS-8K2M4Q9X</small></div><b class="neg">−₦10,000</b><small>Balance ₦185,000</small></div>
+<div class="rc"><div><b>Top-up</b><small>Dec 1 · TPU-90409</small></div><b class="pos">+₦100,000</b><small>Balance ₦195,000</small></div>
+<div class="rc"><div><b>Refund</b><small>Nov 30 · AFS-5N8C2WQE</small></div><b class="pos">+₦10,000</b><small>Balance ₦95,000</small></div>
+<div class="rc"><div><b>Starting balance</b><small>Nov 28 · ADM-00231</small></div><b class="pos">+₦85,000</b><small>Balance ₦85,000</small></div></div>
+</section>
+
+<section class="v" id="account">
+<h1>Account</h1><p>Your details and password.</p>
+<div class="g2"><div class="c"><h3>Your details</h3><div class="f one"><div><label>Name</label><input value="C. Eze"></div><div><label>Email</label><input value="c.eze@email.com" disabled></div></div><small style="color:var(--mu)">Your account was created by our team. To change your email, contact support.</small></div>
+<div class="c"><h3>Change password</h3><div class="err" id="perr">Use at least 8 characters, and make sure both new passwords match.</div><div class="f one"><div><label>Current password</label><input type="password"></div><div><label>New password</label><input type="password" id="pn1"></div><div><label>Confirm new password</label><input type="password" id="pn2"></div></div><button class="btn bl" onclick="upw()">Update password</button></div></div>
+<div class="c ctr" style="margin-top:14px"><h3>Need help with your account?</h3><a class="btn ln" href="#support">Contact support</a> <a class="btn ln" href="#login">Log out</a></div>
+</section>
+
+<section class="v nr" id="not-found"><div class="c ctr"><div class="big4">404</div><h3 style="font-size:20px;margin-top:10px">We can’t find that page</h3><p>The link may be broken, or the page may have moved.</p><a class="btn or" href="#home">Go to the home page</a></div></section>
+
+<section class="v nr" id="no-tracking"><div class="c ctr"><h3 style="font-size:20px">We couldn’t find that tracking number</h3><p>Check it for typos. Tracking numbers look like AFS-8K2M4Q9X.</p><div class="f one"><input value="AFS-8K2M4Q9" aria-label="Tracking number"></div><a class="btn or bl" href="#track">Track again</a><p style="margin:14px 0 0">Still stuck? <a href="#support" style="color:var(--or);font-weight:600">Contact support</a></p></div></section>
+
+<section class="v nr" id="error"><div class="c ctr"><h3 style="font-size:20px">Something went wrong</h3><p>It’s on our side, and nothing you did. Your balance and shipments are safe. Try again in a moment.</p><button class="btn or" onclick="location.reload()">Try again</button> <a class="btn ln" href="#support">Contact support</a></div></section>
+
+<section class="v" id="support">
+<h1>Contact support</h1><p>We’re here to help with your account, your balance and your shipments.</p>
+<div class="g2"><div class="c"><h3>Reach us directly</h3>
+<div class="bk"><div><small>Email</small><b>support@atlasfreightshipping.com</b></div><button class="sm" onclick="cp(this,'support@atlasfreightshipping.com')">Copy</button></div>
+<div class="bk"><div><small>WhatsApp</small><b>+234 800 000 0000</b></div><button class="sm" onclick="cp(this,'+234 800 000 0000')">Copy</button></div>
+<div class="bk"><div><small>Phone</small><b>+234 800 000 0001</b></div><button class="sm" onclick="cp(this,'+234 800 000 0001')">Copy</button></div>
+<div class="bk"><div><small>Hours</small><b>Monday to Saturday, 8am to 6pm</b></div></div></div>
+<div class="c" id="mf"><h3>Send a message</h3><div class="f one"><div><label>Name</label><input id="mn"></div><div><label>Email</label><input id="me" type="email"></div><div><label>Tracking number (optional)</label><input placeholder="AFS-XXXXXXXX"></div><div><label>Message</label><textarea id="mm" rows="3"></textarea><small class="fe" id="e-m">Tell us a little more, at least 10 characters.</small></div></div><button class="btn or bl" onclick="sendmsg()">Send message</button></div>
+<div class="c ctr" id="mok" style="display:none"><span class="tag s-de">Message sent</span><h3 style="margin-top:12px">Thanks, we’ll be in touch</h3><p>We usually reply within 1 business day.</p><a class="btn ln" href="#home">Back to home</a></div></div>
+</section>
+
+<section class="v" id="states">
+<h1>Empty and loading states</h1><p>What a new user sees before there is any data.</p>
+<div class="bal"><div><small>Available balance</small><b>₦50,000</b></div><div class="acts"><button class="btn" onclick="mo('m-top')">Top up</button></div></div>
+<div class="c ctr"><h3>No shipments yet</h3><p>Create your first receipt to get a tracking number and a QR code.</p><a class="btn or" href="#new-receipt">Create your first receipt</a></div>
+<div class="c ctr"><h3>No top-ups yet</h3><p>Top up your balance to start shipping.</p><button class="btn ln" onclick="mo('m-top')">Top up</button></div>
+<div class="c ctr"><h3>No receipts yet</h3><p>Your receipts and tickets will show up here once you create one.</p></div>
+<div class="c"><h3>Loading</h3><div class="sk" style="height:18px;width:40%"></div><div class="sk" style="height:14px;width:80%;margin-top:12px"></div><div class="sk" style="height:14px;width:65%;margin-top:8px"></div></div>
+</section>
+
+<div class="modal" id="m-pw"><div style="text-align:center"><h3 style="font-size:18px">Password updated</h3><p style="color:var(--mu)">Use your new password the next time you log in.</p><button class="btn bl" onclick="mo()">Done</button></div></div>
+<div class="modal" id="m-top"><div><h3 style="font-size:18px">Top up balance</h3><div class="seg"><button class="on" onclick="sg(this)">Local</button><button onclick="sg(this)">Crypto</button></div><label>Amount (₦)</label><div class="f one"><input type="number" value="50000"></div><p style="color:var(--mu);font-size:12px;margin:0 0 12px">The balance updates after your payment is confirmed.</p><button class="btn or bl" onclick="mo();location.hash='topup-pay'">Continue to payment</button></div></div>
+<div class="modal" id="m-up"><div><h3 style="font-size:18px" id="umt">Update shipment</h3><label>Preview a stage (prototype only)</label><select id="ums" onchange="um(this.value)" style="margin-bottom:12px"><option value="pending">Pending</option><option value="picked">Picked up</option><option value="transit">In transit</option><option value="out">Out for delivery</option><option value="delivered">Delivered</option></select><div class="f one"><div><label id="uml">Current location</label><input id="umi" value="Ibadan, Oyo"><small id="umh" style="color:var(--mu)"></small></div><div><label>Move to stage</label><select id="umst"></select></div><div><label>Note (optional)</label><input placeholder="Add a note"></div></div><button class="btn or bl" id="umb" onclick="mo()">Save update</button></div></div>
+<div class="modal" id="m-sup"><div style="text-align:center"><h3 style="font-size:18px">Request received</h3><p style="color:var(--mu)">Contact support for further account creation process.</p><p style="color:var(--mu);font-size:13px">We usually reply within 1 business day.</p><a class="btn ln bl" href="#support" onclick="mo()" style="margin-bottom:8px">See how to reach support</a><button class="btn bl" onclick="mo()">Okay</button></div></div>
 <div class="modal" id="m-ok"><div style="text-align:center"><h3 style="font-size:18px">Account created</h3><p style="color:var(--mu)">The user can now log in with the email and password you set.</p><button class="btn bl" onclick="mo()">Done</button></div></div>
 
 <script>
@@ -145,6 +280,23 @@ window.scrollTo(0,0)}
 function mo(id){document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('on')});if(id)document.getElementById(id).classList.add('on')}
 function sg(b){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}
 document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)mo()})});
+function pw(v){var s=(v.length>=8)+(/\d/.test(v))+(/[A-Z]/.test(v))+(/[^A-Za-z0-9]/.test(v)||v.length>=12);document.querySelectorAll('#mt i').forEach(function(i,k){i.classList.toggle('on',k<s)});document.getElementById('mtx').textContent=['Use 8 or more characters, with a number and a capital letter.','Weak','Fair','Good','Strong'][s]}
+function adm(n){document.getElementById('as1').style.display=n===1?'block':'none';document.getElementById('as2').style.display=n===2?'block':'none'}
+function pm(b,id){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('.pn').forEach(function(p){p.classList.toggle('on',p.id===id)})}
+function cp(b,t){try{navigator.clipboard.writeText(t)}catch(e){}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}
+var low=false;
+function lb(){low=!low;document.getElementById('fb').textContent=low?'\u20a66,000':'\u20a6185,000';document.getElementById('fa').textContent=low?'Not enough':'\u20a6175,000';document.getElementById('fsub').style.display=low?'none':'inline-flex';document.getElementById('fblk').style.display=low?'block':'none';document.getElementById('lbbtn').textContent=low?'Preview normal balance':'Preview low balance'}
+function hm(b,id){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('.hp').forEach(function(p){p.classList.toggle('on',p.id===id)})}
+function upw(){var a=document.getElementById('pn1').value,b=document.getElementById('pn2').value,e=document.getElementById('perr');if(a.length<8||a!==b){e.classList.add('on');return}e.classList.remove('on');mo('m-pw')}
+function lshow(){var e=document.getElementById('lerr'),k=document.getElementById('lps').value,M={wrong:'Email or password is incorrect. Check them and try again.',disabled:'This account is disabled. <a href="#support" style="font-weight:700;text-decoration:underline">Contact support</a> to reopen it.',limit:'Too many attempts. Try again in 15 minutes.',expired:'Your session expired. Log in again to continue.'};e.innerHTML=M[k];e.className='err on'+(k==='expired'?' info':'')}
+function lg(){var b=document.getElementById('lbt');b.disabled=true;b.textContent='Checking\u2026';setTimeout(function(){b.disabled=false;b.textContent='Log in';lshow()},900)}
+var sN=0;
+function bad(i,e,t){document.getElementById(i).classList.toggle('bad',t);document.getElementById(e).classList.toggle('on',t);return t}
+function sup(){var n=document.getElementById('sn').value.trim(),p=document.getElementById('sp').value.trim(),m=document.getElementById('se').value.trim();var b1=bad('sn','e-n',n.length<2),b2=bad('sp','e-p',!/^\+?[\d\s-]{7,15}$/.test(p)),b3=bad('se','e-e',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m));if(b1||b2||b3)return;if(++sN>3){document.getElementById('serr').classList.add('on');return}document.getElementById('serr').classList.remove('on');mo('m-sup')}
+function sendmsg(){var m=document.getElementById('mm').value.trim();if(bad('mm','e-m',m.length<10))return;document.getElementById('mf').style.display='none';document.getElementById('mok').style.display='block'}
+var UM={pending:{l:'Port Harcourt',n:['Picked up']},picked:{l:'Port Harcourt',n:['In transit']},transit:{l:'Ibadan, Oyo',n:['Stay in transit','Out for delivery']},out:{l:'Abuja',n:['Delivered']},delivered:{l:'Abuja',n:[]}};
+function um(st){var u=UM[st],ed=st==='transit',i=document.getElementById('umi'),s=document.getElementById('umst');document.getElementById('ums').value=st;i.value=u.l;i.disabled=!ed;document.getElementById('umh').textContent=ed?'You can update this as often as you need while the shipment is in transit.':(st==='delivered'?'This shipment is delivered. It can no longer be changed.':'Locked. Only the In transit location can be edited.');s.innerHTML=u.n.map(function(x){return'<option>'+x+'</option>'}).join('');s.disabled=!u.n.length;document.getElementById('umb').disabled=!u.n.length;mo('m-up')}
+document.querySelectorAll('#dashboard .row').forEach(function(r){var b=r.querySelector('button.btn.ln:not([disabled])'),t=r.querySelector('b').textContent;if(b)b.onclick=function(){um(t==='AFS-5N8C2WQE'?'pending':'transit')}});
 addEventListener('hashchange',route);route();
 </script>
 </body>

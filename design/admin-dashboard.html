@@ -90,8 +90,52 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-
 .promo .btn{width:100%;justify-content:center;position:relative}
 .scrim{display:none}
 .pg{display:none;grid-column:1/-1;padding:18px 20px;min-width:0}
-.main[data-v=alerts] #alerts,.main[data-v=live] #live{display:block}
-.main[data-v=alerts] #overview,.main[data-v=live] #overview,.main[data-v=alerts] .side2,.main[data-v=live] .side2{display:none}
+.pg.on{display:block}
+.main:not([data-v=overview]) #overview,.main:not([data-v=overview]) .side2{display:none}
+.tg{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.tg.pe{background:#FFF3D3;color:#8A5E00}.tg.ok{background:#E3F6EA;color:var(--ok)}.tg.rj{background:#FFE9E1;color:#B3340B}.tg.gr{background:var(--soft);color:var(--muted)}
+.tq,.lr{display:grid;gap:12px;align-items:center;padding:13px 0}
+.tq{grid-template-columns:36px 1.3fr .8fr .8fr .8fr auto;cursor:pointer}
+.tq+.tq,.lr+.lr{border-top:1px solid var(--line)}.tq:hover{background:var(--soft)}
+.tq small,.lr small{color:var(--muted);font-size:12px}.tq b,.lr b{display:block;font-weight:600}
+.lr{grid-template-columns:80px 1.1fr 120px 1.5fr 110px 110px}
+.lr.hd{padding:0 0 8px;color:var(--muted);font-size:12px;font-weight:600}
+.pos{color:var(--ok)}.neg{color:var(--orange)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.flt input{flex:1;min-width:180px}.flt select{width:auto}
+.flt input,.flt select,.fm input,.fm select,.fm textarea{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:10px 12px;font:inherit;color:var(--text);width:100%}
+.fm label{display:block;font-weight:600;font-size:12px;margin:10px 0 5px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:10px;padding:4px;gap:4px;margin:10px 0 12px}
+.seg button{border:0;background:none;padding:8px;border-radius:8px;font:600 13px Manrope,sans-serif;cursor:pointer;color:var(--text)}.seg .on{background:var(--yellow)}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:14px;z-index:50}.mod.on{display:grid}
+.mod>div{background:var(--card);border-radius:20px;padding:22px;width:100%;max-width:440px}
+.ac2{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.wn{background:#FFF1EA;color:#B3340B;border-radius:8px;padding:10px;font-size:13px;margin:10px 0}
+.drw{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:100%;background:var(--card);border-left:1px solid var(--line);z-index:40;padding:22px;transform:translateX(100%);transition:transform .2s;overflow-y:auto}.drw.on{transform:none}
+.dl div{padding:9px 0;border-bottom:1px solid var(--line)}.dl small{display:block;color:var(--muted);font-size:12px}
+.pf{height:150px;border:1px dashed #cfcfcf;border-radius:10px;display:grid;place-items:center;color:var(--muted);background:var(--soft);margin:12px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#fff;padding:11px 16px;border-radius:10px;opacity:0;pointer-events:none;z-index:60;transition:opacity .2s;max-width:90%}#toast.on{opacity:1}
+@media (max-width:860px){.tq{grid-template-columns:36px 1fr auto auto}.tq>:nth-child(4),.tq>:nth-child(5){display:none}.lr{grid-template-columns:1fr auto auto}.lr.hd{display:none}.lr>:nth-child(1),.lr>:nth-child(4),.lr>:nth-child(6){display:none}}
+@media (prefers-reduced-motion:reduce){.drw,#toast{transition:none}}
+.sr{display:grid;grid-template-columns:190px 1fr auto;gap:18px;align-items:center;padding:16px 0;cursor:pointer}.sr+.sr{border-top:1px solid var(--line)}.sr:hover{background:var(--soft)}
+.sr b{display:block;font-size:15px}.sr .tg{margin:6px 6px 0 0}.sr small{color:var(--muted);font-size:12px}
+.rt{display:flex;justify-content:space-between;align-items:center;position:relative;margin:6px 0 8px}.rt:before{content:"";position:absolute;left:6px;right:6px;height:3px;background:var(--line)}.rt i{position:absolute;left:6px;height:3px;background:var(--orange)}
+.rt s{width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--line);position:relative;flex:none}.rt s.d{border-color:var(--orange)}
+.rl{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.rl b{display:inline;font-size:12px;color:var(--text)}
+.tq.rq,.tq.rq:hover{cursor:default;background:none}.tg.bl{background:#E8F0FF;color:#1E5BD6}
+.tq .ac{justify-content:flex-end;flex-wrap:wrap}.sm.pr{background:var(--text);color:#fff;border-color:var(--text)}
+@media (max-width:860px){.sr{grid-template-columns:1fr}}
+.g2c{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g2c .card h3{margin-bottom:4px}
+.hl div{padding:8px 0 8px 14px;border-left:2px solid var(--orange);margin-left:4px}.hl b{display:block;font-size:13px}.hl small{color:var(--muted);font-size:12px}
+.app:not(.sup) [data-su]{display:none}
+.app.sup [data-sa],.app.sup [data-a=cr],.app.sup [data-a=db],.app.sup [data-a=pw],.app.sup [data-a=lo],.app.sup [data-a=tg],.app.sup [data-a=sv],.app.sup [data-a=cn],.app.sup [data-a=dl],.app.sup #d2c .fm,.app.sup [data-k=reissue],.app.sup [data-k=void],.app.sup #qlist [data-k=create]{display:none}
+.hn{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+.au{display:grid;grid-template-columns:120px 1fr 1.1fr 1.1fr 1.7fr;gap:12px;align-items:center;padding:13px 0;cursor:pointer}.au+.au{border-top:1px solid var(--line)}.au:not(.hd):hover{background:var(--soft)}
+.au.hd{padding:0 0 8px;color:var(--muted);font-size:12px;font-weight:600;cursor:default}.au small{color:var(--muted);font-size:12px}.au b{display:block;font-weight:600}
+.au .dt{display:none;grid-column:1/-1;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--muted)}.au.open .dt{display:block}
+.lk{background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:13px;margin-bottom:14px}
+.sx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0}.sx+.sx{border-top:1px solid var(--line)}.sx small{display:block;color:var(--muted);font-size:12px}
+.pwr{display:flex;gap:6px}.pwr input{flex:1}
+@media (max-width:860px){.g2c{grid-template-columns:1fr}.au{grid-template-columns:1fr 1fr}.au.hd{display:none}}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
 .stats b{display:block;font-size:30px;letter-spacing:-.03em;margin-top:6px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -141,13 +185,14 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-
 <a href="#receipts"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Receipts</a>
 <a href="#topups"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Top-ups<span class="badge">6</span></a>
 <a href="#transactions"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>Transactions</a>
-<div class="grp" style="margin-top:18px">Control</div>
-<a href="#pricing"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"/></svg>Pricing and rules</a>
-<a href="#team"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>Admin team</a>
-<a href="#audit"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 12h6M9 16h6"/></svg>Audit log</a>
+<div class="grp" data-sa style="margin-top:18px">Control</div>
+<a href="#pricing" data-sa><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"/></svg>Pricing and rules</a>
+<a href="#team" data-sa><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>Admin team</a>
+<a href="#audit" data-sa><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 12h6M9 16h6"/></svg>Audit log</a>
 <div class="grp" style="margin-top:18px">System</div>
-<a href="#settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</a>
-<a href="#security"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Security</a>
+<a href="#my-settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</a>
+<a href="#security" data-sa><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Security</a>
+<div class="grp" style="margin:18px 8px 6px">Preview as (prototype)</div><div class="seg" id="roleseg" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><button class="on" data-r="sa">Super admin</button><button data-r="su">Support</button></div>
 <div class="me"><div class="av">A</div><div>Admin<small>admin@atlasfreightshipping.com</small></div></div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -158,7 +203,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-
 <button class="menu" id="menu" aria-label="Open menu">☰</button>
 <h2>Admin</h2>
 <input class="search" placeholder="Search tracking number, email or receipt" aria-label="Search">
-<button class="btn"><span>Create account</span><i>+</i></button>
+<button class="btn" data-sa onclick="location.hash='create-account'"><span>Create account</span><i>+</i></button>
 </div>
 <div class="head">
 <div><h1>Dashboard</h1><p>Accounts, balances and shipments in one view.</p></div>
@@ -248,6 +293,169 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-
 </div>
 </main>
 
+<main class="pg" id="topups">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2><input class="search" placeholder="Search by user or reference" aria-label="Search"></div>
+<div class="head"><div><h1>Top-ups</h1><p>Check the payment proof, then approve or reject.</p></div></div>
+<section class="stats"><div class="card">Waiting for approval<b id="tpc">4</b></div><div class="card">Approved today<b>₦120,000</b></div><div class="card">Rejected this week<b>1</b></div></section>
+<div class="tabs" id="ttabs"><button class="tab on" data-f="pending">Pending</button><button class="tab" data-f="completed">Completed</button><button class="tab" data-f="rejected">Rejected</button><button class="tab" data-f="expired">Expired</button><button class="tab" data-f="all">All</button></div>
+<div class="card" id="tlist">
+<div class="tq" data-s="pending" data-n="E. Bello" data-a="₦20,000" data-m="Local transfer" data-r="TPU-90421" data-t="2 minutes ago" data-x="Bank reference 4471923"><span class="ico">E</span><div><b>E. Bello</b><small>TPU-90421</small></div><b>₦20,000</b><span>Local</span><small>2 min ago</small><span class="tg pe">Pending</span></div>
+<div class="tq" data-s="pending" data-n="A. Okoro" data-a="₦50,000" data-m="Crypto (USDT TRC20)" data-r="TPU-90425" data-t="1 hour ago" data-x="Hash 9f3a...c21d"><span class="ico">A</span><div><b>A. Okoro</b><small>TPU-90425</small></div><b>₦50,000</b><span>Crypto</span><small>1 hr ago</small><span class="tg pe">Pending</span></div>
+<div class="tq" data-s="pending" data-n="N. Musa" data-a="₦100,000" data-m="Local transfer" data-r="TPU-90417" data-t="2 days ago" data-x="Bank reference 4466120"><span class="ico">N</span><div><b>N. Musa</b><small>TPU-90417</small></div><b>₦100,000</b><span>Local</span><small>2 days ago</small><span class="tg pe">Pending</span></div>
+<div class="tq" data-s="pending" data-n="C. Eze" data-a="₦30,000" data-m="Local transfer" data-r="TPU-90402" data-t="3 hours ago" data-x="Bank reference 4470518" data-w="Amount mismatch: ₦25,000 was received for a ₦30,000 top-up."><span class="ico">C</span><div><b>C. Eze</b><small>TPU-90402</small></div><b>₦30,000</b><span>Local</span><small>3 hrs ago</small><span class="tg rj">Mismatch</span></div>
+<div class="tq" data-s="completed" data-n="N. Musa" data-a="₦100,000" data-m="Local card" data-r="TPU-90409" data-t="Yesterday" data-x="Card payment"><span class="ico">N</span><div><b>N. Musa</b><small>TPU-90409</small></div><b>₦100,000</b><span>Local</span><small>Yesterday</small><span class="tg ok">Completed</span></div>
+<div class="tq" data-s="rejected" data-n="T. Bello" data-a="₦15,000" data-m="Local transfer" data-r="TPU-90388" data-t="3 days ago" data-x="Proof did not match"><span class="ico">T</span><div><b>T. Bello</b><small>TPU-90388</small></div><b>₦15,000</b><span>Local</span><small>3 days ago</small><span class="tg rj">Rejected</span></div>
+<div class="tq" data-s="expired" data-n="T. Bello" data-a="₦50,000" data-m="Crypto (USDT TRC20)" data-r="TPU-90398" data-t="4 hours ago" data-x="Invoice expired after 60 minutes"><span class="ico">T</span><div><b>T. Bello</b><small>TPU-90398</small></div><b>₦50,000</b><span>Crypto</span><small>4 hrs ago</small><span class="tg gr">Expired</span></div>
+</div>
+</main>
+
+<main class="pg" id="transactions">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2><input class="search" placeholder="Search by user or reference" aria-label="Search"></div>
+<div class="head"><div><h1>Transactions</h1><p>Every balance change, in one ledger.</p></div><button class="btn" id="copen" data-sa>Credit, debit or refund <i>+</i></button></div>
+<div class="flt"><input id="lsq" placeholder="Filter by user or reference" aria-label="Filter transactions"><select id="lst" aria-label="Type"><option value="all">All types</option><option value="topup">Top-up</option><option value="fee">Shipment fee</option><option value="credit">Admin credit</option><option value="debit">Admin debit</option><option value="refund">Refund</option></select></div>
+<div class="card" id="llist">
+<div class="lr hd"><span>Date</span><span>User</span><span>Type</span><span>Details</span><span>Amount</span><span>Balance after</span></div>
+<div class="lr" data-t="topup"><small>Dec 3</small><b>E. Bello</b><span><span class="tg ok">Top-up</span></span><span>TPU-90421 · Local</span><b class="pos">+₦20,000</b><span>₦30,000</span></div>
+<div class="lr" data-t="fee"><small>Dec 3</small><b>A. Okoro</b><span><span class="tg gr">Shipment fee</span></span><span>AFS-8K2M4Q9X</span><b class="neg">−₦10,000</b><span>₦40,000</span></div>
+<div class="lr" data-t="credit"><small>Dec 2</small><b>N. Musa</b><span><span class="tg ok">Admin credit</span></span><span>Starting balance · ADM-00231</span><b class="pos">+₦50,000</b><span>₦150,000</span></div>
+<div class="lr" data-t="fee"><small>Dec 2</small><b>C. Eze</b><span><span class="tg gr">Shipment fee</span></span><span>AFS-3D7R1LPA</span><b class="neg">−₦10,000</b><span>₦15,000</span></div>
+<div class="lr" data-t="topup"><small>Dec 1</small><b>N. Musa</b><span><span class="tg ok">Top-up</span></span><span>TPU-90409 · Local card</span><b class="pos">+₦100,000</b><span>₦100,000</span></div>
+<div class="lr" data-t="debit"><small>Dec 1</small><b>T. Bello</b><span><span class="tg rj">Admin debit</span></span><span>Correction: duplicate credit</span><b class="neg">−₦20,000</b><span>₦30,000</span></div>
+<div class="lr" data-t="refund"><small>Nov 30</small><b>E. Bello</b><span><span class="tg pe">Refund</span></span><span>Cancelled shipment AFS-5N8C2WQE</span><b class="pos">+₦10,000</b><span>₦10,000</span></div>
+<div class="lr" data-t="topup"><small>Nov 30</small><b>A. Okoro</b><span><span class="tg ok">Top-up</span></span><span>TPU-90377 · Crypto</span><b class="pos">+₦50,000</b><span>₦50,000</span></div>
+</div>
+</main>
+
+<main class="pg" id="users">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<div class="head"><div><h1>Users</h1><p>Open a user to manage their balance and access.</p></div><a class="btn" data-sa href="#create-account">Create account <i>+</i></a></div>
+<div class="flt"><input id="uq" placeholder="Search by name or email" aria-label="Search users"><select id="us" aria-label="Status"><option value="all">All statuses</option><option value="active">Active</option><option value="disabled">Disabled</option></select></div>
+<div class="card" id="ulist">
+<div class="tq" data-s="active" data-n="E. Bello" data-e="e.bello@email.com" data-b="₦30,000" data-sh="4" data-rc="4" data-l="2 minutes ago"><span class="ico">E</span><div><b>E. Bello</b><small>e.bello@email.com</small></div><b>₦30,000</b><span>User</span><small>2 min ago</small><span class="tg ok">Active</span></div>
+<div class="tq" data-s="active" data-n="A. Okoro" data-e="a.okoro@email.com" data-b="₦40,000" data-sh="7" data-rc="7" data-l="14 minutes ago"><span class="ico">A</span><div><b>A. Okoro</b><small>a.okoro@email.com</small></div><b>₦40,000</b><span>User</span><small>14 min ago</small><span class="tg ok">Active</span></div>
+<div class="tq" data-s="active" data-n="N. Musa" data-e="n.musa@email.com" data-b="₦150,000" data-sh="12" data-rc="12" data-l="Yesterday"><span class="ico">N</span><div><b>N. Musa</b><small>n.musa@email.com</small></div><b>₦150,000</b><span>User</span><small>Yesterday</small><span class="tg ok">Active</span></div>
+<div class="tq" data-s="active" data-n="C. Eze" data-e="c.eze@email.com" data-b="₦15,000" data-sh="3" data-rc="3" data-l="25 minutes ago"><span class="ico">C</span><div><b>C. Eze</b><small>c.eze@email.com</small></div><b>₦15,000</b><span>User</span><small>25 min ago</small><span class="tg ok">Active</span></div>
+<div class="tq" data-s="disabled" data-n="T. Bello" data-e="t.bello@email.com" data-b="₦30,000" data-sh="2" data-rc="2" data-l="3 weeks ago"><span class="ico">T</span><div><b>T. Bello</b><small>t.bello@email.com</small></div><b>₦30,000</b><span>User</span><small>3 weeks ago</small><span class="tg rj">Disabled</span></div>
+</div>
+</main>
+
+<main class="pg" id="shipments">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<div class="head"><div><h1>Shipments</h1><p>Open a shipment to correct it or change its stage.</p></div></div>
+<div class="flt"><input id="sq" placeholder="Search by tracking number or owner" aria-label="Search shipments"><select id="ss" aria-label="Status"><option value="all">All statuses</option><option value="pending">Pending</option><option value="picked">Picked up</option><option value="transit">In transit</option><option value="out">Out for delivery</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
+<div class="card" id="slist"></div>
+</main>
+
+<main class="pg" id="receipts">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<div class="head"><div><h1>Receipts</h1><p>View, void or reissue any receipt.</p></div></div>
+<div class="flt"><input id="rq2" placeholder="Search by receipt number or name" aria-label="Search receipts"></div>
+<div class="card" id="rlist">
+<div class="tq" data-s="valid"><span class="ico">R</span><div><b>RCP-20261203-0147</b><small>C. Eze · ₦10,000</small></div><span>To A. Okoro, Abuja</span><small>Dec 3</small><span class="tg ok">Valid</span><span class="ac"><button class="sm" data-k="ticket">Ticket</button><button class="sm" data-k="reissue">Reissue</button><button class="sm" data-k="void">Void</button></span></div>
+<div class="tq" data-s="valid"><span class="ico">R</span><div><b>RCP-20261201-0132</b><small>E. Bello · ₦10,000</small></div><span>To T. Bello, Lagos</span><small>Dec 1</small><span class="tg ok">Valid</span><span class="ac"><button class="sm" data-k="ticket">Ticket</button><button class="sm" data-k="reissue">Reissue</button><button class="sm" data-k="void">Void</button></span></div>
+<div class="tq" data-s="valid"><span class="ico">R</span><div><b>RCP-20261128-0119</b><small>N. Musa · ₦10,000</small></div><span>To I. Garba, Kano</span><small>Nov 28</small><span class="tg ok">Valid</span><span class="ac"><button class="sm" data-k="ticket">Ticket</button><button class="sm" data-k="reissue">Reissue</button><button class="sm" data-k="void">Void</button></span></div>
+<div class="tq" data-s="voided"><span class="ico">R</span><div><b>RCP-20261125-0104</b><small>A. Okoro · ₦10,000</small></div><span>To B. Yusuf, Jos</span><small>Nov 25</small><span class="tg rj">Voided</span><span class="ac"><button class="sm" data-k="ticket">Ticket</button></span></div>
+</div>
+</main>
+
+<main class="pg" id="requests">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<div class="head"><div><h1>Signup requests</h1><p>People who asked for access. Create their account once you have spoken to them.</p></div></div>
+<div class="tabs" id="qtabs"><button class="tab on" data-f="new">New</button><button class="tab" data-f="contacted">Contacted</button><button class="tab" data-f="created">Account created</button><button class="tab" data-f="all">All</button></div>
+<div class="card" id="qlist">
+<div class="tq rq" data-s="new" data-n="Ngozi Adeyemi" data-e="ngozi@email.com"><span class="ico">N</span><div><b>Ngozi Adeyemi</b><small>ngozi@email.com</small><small style="display:block">I need to ship fabric every week.</small></div><span>+234 803 000 0001</span><span class="tg pe">New</span><small>Today</small><span class="ac"><button class="sm" data-k="contacted">Mark contacted</button><button class="sm pr" data-k="create">Create account</button></span></div>
+<div class="tq rq" data-s="new" data-n="Samuel Okafor" data-e="samuel@email.com"><span class="ico">S</span><div><b>Samuel Okafor</b><small>samuel@email.com</small><small style="display:block">Small business, about 10 parcels a month.</small></div><span>+234 802 000 0002</span><span class="tg pe">New</span><small>Today</small><span class="ac"><button class="sm" data-k="contacted">Mark contacted</button><button class="sm pr" data-k="create">Create account</button></span></div>
+<div class="tq rq" data-s="new" data-n="Kunle Balogun" data-e="kunle@email.com"><span class="ico">K</span><div><b>Kunle Balogun</b><small>kunle@email.com</small><small style="display:block">Referred by N. Musa.</small></div><span>+234 805 000 0003</span><span class="tg pe">New</span><small>Yesterday</small><span class="ac"><button class="sm" data-k="contacted">Mark contacted</button><button class="sm pr" data-k="create">Create account</button></span></div>
+<div class="tq rq" data-s="contacted" data-n="Hauwa Ibrahim" data-e="hauwa@email.com"><span class="ico">H</span><div><b>Hauwa Ibrahim</b><small>hauwa@email.com</small><small style="display:block">Wants a quote for bulk shipping.</small></div><span>+234 806 000 0004</span><span class="tg bl">Contacted</span><small>2 days ago</small><span class="ac"><button class="sm pr" data-k="create">Create account</button></span></div>
+</div>
+</main>
+
+<main class="pg" id="pricing">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<div class="head"><div><h1>Pricing and rules</h1><p>Changes apply from the next action and are logged.</p></div><button class="btn or" id="psave">Save changes</button></div>
+<div class="g2c fm">
+<div class="card"><h3>Shipping fee</h3><label>Fee per shipment (₦)</label><input id="pfee" type="number" value="10000"><small class="hn">Applies to new shipments only.</small></div>
+<div class="card"><h3>Top-ups</h3><label>Minimum top-up (₦)</label><input type="number" value="5000"><label>Crypto invoice expires after (minutes)</label><input type="number" value="60"></div>
+<div class="card"><h3>Local payment details</h3><label>Bank</label><input value="Example Bank"><label>Account name</label><input value="AtlasFreightShipping Ltd"><label>Account number</label><input value="0123456789"></div>
+<div class="card"><h3>Crypto payment details</h3><label>Coin and network</label><input value="USDT (TRC20)"><label>Wallet address</label><input value="TXyz1234ExampleWalletAddress5678"><small class="hn">Double-check the address. Users send real money to it.</small></div>
+<div class="card" style="grid-column:1/-1"><h3>Alert thresholds</h3><div class="g2c"><div><label>Top-up waiting (hours)</label><input type="number" value="24"></div><div><label>Shipment stuck in Pending or Picked up (days)</label><input type="number" value="3"></div><div><label>No location update while In transit (days)</label><input type="number" value="3"></div><div><label>Failed logins before alert (in 10 minutes)</label><input type="number" value="5"></div></div></div>
+</div>
+</main>
+
+<main class="pg" id="team">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<div class="head"><div><h1>Admin team</h1><p>People who can sign in to this area.</p></div><button class="btn" id="tmopen">Add admin <i>+</i></button></div>
+<div class="card" id="tmlist">
+<div class="tq rq"><span class="ico">Y</span><div><b>You</b><small>admin@atlasfreightshipping.com</small></div><span class="tg pe">Super admin</span><small>Active now</small><span class="tg ok">Active</span><span class="ac"><small>Owner</small></span></div>
+<div class="tq rq" data-s="active" data-n="Amaka Obi"><span class="ico">A</span><div><b>Amaka Obi</b><small>amaka@atlasfreightshipping.com</small></div><span class="tg bl">Support</span><small>2 hours ago</small><span class="tg ok">Active</span><span class="ac"><button class="sm" data-k="role">Change role</button><button class="sm" data-k="off">Deactivate</button></span></div>
+</div>
+<div class="card"><h3>What each role can do</h3>
+<div class="sx"><div><b>Super admin</b><small>Everything: money, pricing, admin team, audit log, all overrides.</small></div></div>
+<div class="sx"><div><b>Support</b><small>View users, shipments and receipts. Handle signup requests. Approve or reject top-ups. Cannot credit or debit balances, change pricing, manage admins or read security settings.</small></div></div></div>
+</main>
+
+<main class="pg" id="audit">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<div class="head"><div><h1>Audit log</h1><p>Every admin action, with what changed.</p></div></div>
+<div class="lk">This log is permanent. Entries can’t be edited or deleted by anyone, including you.</div>
+<div class="flt"><input id="aq" placeholder="Search the log" aria-label="Search the log"><select id="at" aria-label="Action type"><option value="all">All actions</option><option value="balance">Balance</option><option value="topup">Top-ups</option><option value="shipment">Shipments</option><option value="user">Users</option><option value="settings">Settings</option><option value="security">Security</option></select><select id="aw" aria-label="Admin"><option value="all">All admins</option><option>You</option><option>Amaka Obi</option></select></div>
+<div class="card" id="alist">
+<div class="au hd"><span>When</span><span>Who</span><span>Action</span><span>Target</span><span>Change</span></div>
+<div class="au" data-t="balance" data-w="You"><small>Dec 4, 9:12 AM</small><b>You</b><span>Credit</span><span>N. Musa</span><span>₦150,000 → ₦200,000</span><div class="dt">Note: referral bonus. Ledger entry ADM-00240. IP 102.89.x.x · Chrome on Windows.</div></div>
+<div class="au" data-t="topup" data-w="You"><small>Dec 4, 8:40 AM</small><b>You</b><span>Approved top-up</span><span>TPU-90421 · E. Bello</span><span>Pending → Completed (₦20,000)</span><div class="dt">Balance credited once. IP 102.89.x.x · Chrome on Windows.</div></div>
+<div class="au" data-t="topup" data-w="Amaka Obi"><small>Dec 3, 5:55 PM</small><b>Amaka Obi</b><span>Rejected top-up</span><span>TPU-90388 · T. Bello</span><span>Pending → Rejected</span><div class="dt">Reason: proof did not match the amount. IP 105.112.x.x · Safari on iPhone.</div></div>
+<div class="au" data-t="shipment" data-w="You"><small>Dec 3, 3:10 PM</small><b>You</b><span>Edited shipment</span><span>AFS-5N8C2WQE</span><span>Stage: Pending → Picked up</span><div class="dt">Note: owner confirmed pickup by phone. IP 102.89.x.x · Chrome on Windows.</div></div>
+<div class="au" data-t="user" data-w="You"><small>Dec 3, 11:02 AM</small><b>You</b><span>Created account</span><span>K. Adebayo</span><span>Starting balance ₦50,000</span><div class="dt">Ledger entry ADM-00239. Password change required at first login.</div></div>
+<div class="au" data-t="settings" data-w="You"><small>Dec 2, 4:30 PM</small><b>You</b><span>Changed setting</span><span>Minimum top-up</span><span>₦5,000 → ₦10,000</span><div class="dt">IP 102.89.x.x · Chrome on Windows.</div></div>
+<div class="au" data-t="user" data-w="You"><small>Dec 2, 10:15 AM</small><b>You</b><span>Deactivated user</span><span>T. Bello</span><span>Active → Disabled</span><div class="dt">Reason: requested by the user. Data kept.</div></div>
+<div class="au" data-t="security" data-w="You"><small>Dec 1, 8:00 AM</small><b>You</b><span>Enabled two-factor</span><span>Admin account</span><span>Off → On</span><div class="dt">Authenticator app. IP 102.89.x.x · Chrome on Windows.</div></div>
+</div>
+</main>
+
+<main class="pg" id="security">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<div class="head"><div><h1>Security</h1><p>Protect the admin account.</p></div></div>
+<div class="card"><h3>Two-factor authentication <span class="tg ok">On</span></h3><p style="color:var(--muted);margin:6px 0 12px">You sign in with a code from your authenticator app.</p><button class="sm pr" id="tfopen">Set up again</button></div>
+<div class="card" id="sess"><h3>Active sessions <button class="sm" id="soall">Sign out all others</button></h3>
+<div class="sx" data-cur="1"><div><b>This device</b><small>Chrome on Windows · Port Harcourt · Active now</small></div><span class="tg ok">Current</span></div>
+<div class="sx"><div><b>iPhone</b><small>Safari · Lagos · 2 hours ago</small></div><button class="sm" data-k="so">Sign out</button></div>
+<div class="sx"><div><b>Android</b><small>Chrome · Abuja · Yesterday</small></div><button class="sm" data-k="so">Sign out</button></div></div>
+<div class="card"><h3>Recent failed logins</h3>
+<div class="sx"><div><b>c.eze@email.com</b><small>Wrong password · Abuja · 25 minutes ago</small></div><span class="tg rj">Failed</span></div>
+<div class="sx"><div><b>admin@atlasfreightshipping.com</b><small>Wrong code · Unknown location · Yesterday</small></div><span class="tg rj">Failed</span></div>
+<div class="sx"><div><b>c.eze@email.com</b><small>Wrong password · Lagos · 25 minutes ago</small></div><span class="tg rj">Failed</span></div></div>
+</main>
+
+<main class="pg" id="my-settings">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<div class="head"><div><h1>Settings</h1><p>Your own account.</p></div></div>
+<div class="g2c fm"><div class="card"><h3>Account details <span class="tg pe">Super admin</span></h3><label>Name</label><input value="Admin"><label>Email</label><input value="admin@atlasfreightshipping.com" disabled><div class="ac2"><button class="btn" onclick="toast('Details saved.')">Save</button></div></div>
+<div class="card"><h3>Change password</h3><label>Current password</label><input type="password" id="sp0"><label>New password</label><input type="password" id="sp1"><label>Confirm new password</label><input type="password" id="sp2"><div class="ac2"><button class="btn" id="spsave">Update password</button></div></div></div>
+</main>
+
+<main class="pg" id="create-account">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<div class="head"><div><h1>Create account</h1><p>Set the user’s login details and starting balance.</p></div></div>
+<div class="card fm" id="caf" style="max-width:640px"><div class="g2c"><div><label>Full name</label><input id="can"></div><div><label>Email</label><input id="cae" type="email"></div><div><label>Temporary password</label><div class="pwr"><input id="cap" type="password"><button class="sm" id="cash">Show</button><button class="sm" id="cagen">Generate</button></div></div><div><label>Starting balance (₦)</label><input id="cab" type="number" value="50000"></div></div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:500;margin-top:14px"><input type="checkbox" checked style="width:auto"> Ask the user to change the password on first login</label>
+<small class="hn">The starting balance is recorded as an admin credit in the ledger.</small><div class="ac2"><button class="btn or" id="cacr">Create account</button></div></div>
+<div class="card" id="cad" style="display:none;max-width:640px;text-align:center"><span class="tg ok">Account created</span><h3 style="justify-content:center;margin-top:12px" id="cadn"></h3><p style="color:var(--muted)">Share the email and temporary password with the user in a safe way. You can’t see the password again.</p><button class="btn" id="caag">Create another</button></div>
+</main>
+
+<main class="pg" id="user-detail">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<a href="#users" style="color:var(--muted);text-decoration:none;font-weight:600">‹ Back to users</a>
+<div class="head" style="margin-top:8px"><div><h1 id="udn"></h1><p id="ude"></p></div><button class="btn" id="udm">Manage user</button></div>
+<section class="stats"><div class="card">Balance<b id="udb"></b></div><div class="card">Shipments<b id="uds"></b></div><div class="card">Last login<b id="udl" style="font-size:20px"></b></div></section>
+<div class="tabs" id="udt"><button class="tab on" data-f="ship">Shipments</button><button class="tab" data-f="rec">Receipts</button><button class="tab" data-f="led">Ledger</button><button class="tab" data-f="act">Activity</button></div>
+<div class="card" id="udbody"></div>
+</main>
+
+<main class="pg" id="noaccess">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2></div>
+<div class="card" style="max-width:520px;margin:30px auto;text-align:center"><h3 style="justify-content:center;font-size:18px">You don’t have access to this page</h3><p style="color:var(--muted)">This area is only for Super admins. Ask the owner if you need access.</p><a class="btn" href="#overview">Back to overview</a></div>
+</main>
+
 <aside class="side2">
 <div>
 <h3>Top-ups by method</h3>
@@ -259,16 +467,33 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-
 <div class="promo">
 <h4>Open an account for a new user</h4>
 <p>Set their email, password and starting balance.</p>
-<button class="btn">Create account</button>
+<button class="btn" data-sa onclick="location.hash='create-account'">Create account</button>
 </div>
 </aside>
 </div>
 </div>
+<aside class="drw" id="drw" aria-label="Top-up details"><div class="top"><h3 style="margin:0;font-size:17px">Top-up details</h3><button class="sm" onclick="document.getElementById('drw').classList.remove('on')">Close</button></div>
+<div class="dl"><div><small>User</small><b id="dn"></b></div><div><small>Amount</small><b id="da"></b></div><div><small>Method</small><b id="dm"></b></div><div><small>Reference</small><b id="dr"></b></div><div><small>Payment detail</small><b id="dx"></b></div><div><small>Submitted</small><b id="dt"></b></div><div><small>Status</small><b id="dst"></b></div></div>
+<div class="wn" id="dwarn" style="display:none"></div><div class="pf">Proof of payment</div>
+<div class="fm" id="dact"><label for="drs">Reason (required to reject)</label><input id="drs" placeholder="e.g. Proof does not match the amount"><div class="wn" id="derr" style="display:none">Add a reason to reject this top-up.</div><div class="ac2"><button class="sm" onclick="tact('rejected')">Reject</button><button class="btn or" onclick="tact('completed')">Approve and credit</button></div></div></aside>
+<div class="mod" id="cm"><div class="fm"><h3 style="font-size:18px;margin:0 0 4px">Credit, debit or refund</h3>
+<div id="cs1"><label>User</label><select id="cu"><option>E. Bello</option><option>A. Okoro</option><option>N. Musa</option><option>C. Eze</option><option>T. Bello</option></select>
+<div class="seg" id="cseg"><button class="on" data-k="Credit">Credit</button><button data-k="Debit">Debit</button><button data-k="Refund">Refund</button></div>
+<label>Amount (₦)</label><input type="number" id="ca" min="1" placeholder="0"><label>Note (required)</label><textarea id="cn" rows="2" placeholder="Why are you making this change?"></textarea>
+<div class="wn" id="cerr" style="display:none"></div><div class="ac2"><button class="sm" onclick="cclose()">Cancel</button><button class="btn" onclick="cnext()">Continue</button></div></div>
+<div id="cs2" style="display:none"><p id="csum" style="margin:10px 0"></p><div id="cpw" style="display:none"><label>Re-enter your password (large change)</label><input type="password" id="cpwi"></div>
+<div class="wn" id="cerr2" style="display:none"></div><div class="ac2"><button class="sm" onclick="cshow(1)">Back</button><button class="btn or" onclick="cdone()">Confirm</button></div></div></div></div>
+<aside class="drw" id="drw2" aria-label="Details"><div id="d2c"></div></aside>
+<div class="mod" id="cfm"><div class="fm"><h3 id="cft" style="font-size:18px;margin:0 0 6px"></h3><p id="cfb" style="margin:0 0 8px;color:var(--muted)"></p><textarea id="cfr" rows="2" placeholder="Reason (required)"></textarea><div class="wn" id="cfe" style="display:none">A reason is required.</div><div class="ac2"><button class="sm" onclick="document.getElementById('cfm').classList.remove('on')">Cancel</button><button class="btn or" onclick="cfmOk()">Confirm</button></div></div></div>
+<div class="mod" id="am"><div class="fm"><h3 style="font-size:18px;margin:0 0 4px">Create account</h3><label>Full name</label><input id="amn"><label>Email</label><input id="ame" type="email"><label>Temporary password</label><input id="amp" type="password" value="changeme123"><label>Starting balance (₦)</label><input id="amb" type="number" value="50000"><div class="ac2"><button class="sm" onclick="document.getElementById('am').classList.remove('on')">Cancel</button><button class="btn or" onclick="amok()">Create account</button></div></div></div>
+<div class="mod" id="tm"><div class="fm"><h3 style="font-size:18px;margin:0 0 4px">Add admin</h3><label>Full name</label><input id="tmn"><label>Email</label><input id="tme" type="email"><label>Temporary password</label><input id="tmp" type="password"><label>Role</label><select id="tmr"><option>Support</option><option>Super admin</option></select><small class="hn">Super admin has full control. Use it sparingly.</small><div class="ac2"><button class="sm" onclick="document.getElementById('tm').classList.remove('on')">Cancel</button><button class="btn or" onclick="tmok()">Add admin</button></div></div></div>
+<div class="mod" id="tf"><div class="fm"><h3 style="font-size:18px;margin:0 0 4px">Set up two-factor</h3><p style="color:var(--muted);margin:0">Scan this code with your authenticator app, then enter the 6-digit code.</p><div class="pf">QR code</div><input id="tfc" inputmode="numeric" maxlength="6" placeholder="000000" style="text-align:center;font-size:20px;letter-spacing:.4em"><div class="wn" id="tfe" style="display:none">Enter the 6-digit code from your app.</div><div class="ac2"><button class="sm" onclick="document.getElementById('tf').classList.remove('on')">Cancel</button><button class="btn or" onclick="tfok()">Verify</button></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 var app=document.getElementById('app');
 document.querySelectorAll('.menu').forEach(function(b){b.onclick=function(){app.classList.add('open')}});
 var main=document.querySelector('.main');
-function route(){var h=location.hash.slice(1);var v=(h==='alerts'||h==='live')?h:'overview';main.dataset.v=v;document.querySelectorAll('.side a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+v)});app.classList.remove('open');window.scrollTo(0,0)}
+function route(){var h=location.hash.slice(1);var v=['alerts','live','topups','transactions','users','shipments','receipts','requests','pricing','team','audit','security','my-settings','create-account','user-detail','noaccess'].indexOf(h)>-1?h:'overview';if(app.classList.contains('sup')&&['pricing','team','audit','security','create-account'].indexOf(v)>-1)v='noaccess';if(v==='user-detail'&&!uc)v='users';main.dataset.v=v;document.querySelectorAll('.pg').forEach(function(p){p.classList.toggle('on',p.id===v)});document.querySelectorAll('.side a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+v)});app.classList.remove('open');window.scrollTo(0,0)}
 function upd(){var l=document.querySelectorAll('#alist .al');document.getElementById('cnt').textContent=l.length;document.getElementById('hcnt').textContent=document.querySelectorAll('#alist .sev.h').length;document.querySelector('a[href="#alerts"] .badge').textContent=l.length}
 document.getElementById('alist').addEventListener('click',function(e){if(e.target.classList.contains('res')){e.target.closest('.al').remove();upd()}});
 document.getElementById('atabs').addEventListener('click',function(e){var f=e.target.dataset.f;if(!f)return;document.querySelectorAll('#atabs .tab').forEach(function(t){t.classList.toggle('on',t===e.target)});document.querySelectorAll('#alist .al').forEach(function(a){a.style.display=(f==='all'||a.dataset.t===f)?'':'none'})});
@@ -279,6 +504,99 @@ document.getElementById('lq').addEventListener('input',function(e){lq=e.target.v
 document.getElementById('pause').onclick=function(){paused=!paused;this.textContent=paused?'Resume feed':'Pause feed';document.getElementById('lstate').textContent=paused?'Paused':'Live'};
 var ev=[['login','L','a.okoro@email.com logged in','Abuja, NG \u00b7 Safari on iPhone'],['receipt','R','New receipt RCP-20261203-0151','N. Musa \u00b7 \u20a610,000 fee deducted'],['shipment','S','AFS-5N8C2WQE moved to Picked up','By E. Bello \u00b7 Port Harcourt'],['topup','T','Top-up submitted by A. Okoro','\u20a650,000 via Crypto (USDT) \u00b7 TPU-90425'],['admin','A','Admin approved top-up TPU-90421','\u20a620,000 credited to E. Bello']],ei=0;
 setInterval(function(){if(paused)return;var e=ev[ei++%ev.length],d=document.createElement('div');d.className='row';d.dataset.t=e[0];d.innerHTML='<span class="ico">'+e[1]+'</span><div><b>'+e[2]+'</b><small>'+e[3]+'</small></div><span class="st">just now</span>';feed.insertBefore(d,feed.firstChild);if(feed.children.length>14)feed.lastChild.remove();applyLive()},7000);
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(window.tt);window.tt=setTimeout(function(){e.classList.remove('on')},3500)}
+function dw(i,t){document.getElementById(i).textContent=t}
+var tl=document.getElementById('tlist'),cur=null,tf='pending',SL={pending:'Pending',completed:'Completed',rejected:'Rejected',expired:'Expired'},SC={pending:'pe',completed:'ok',rejected:'rj',expired:'gr'};
+function tapply(){tl.querySelectorAll('.tq').forEach(function(r){r.style.display=(tf==='all'||r.dataset.s===tf)?'':'none'});dw('tpc',tl.querySelectorAll('.tq[data-s=pending]').length)}
+document.getElementById('ttabs').addEventListener('click',function(e){if(!e.target.dataset.f)return;tf=e.target.dataset.f;document.querySelectorAll('#ttabs .tab').forEach(function(t){t.classList.toggle('on',t===e.target)});tapply()});
+tl.addEventListener('click',function(e){var r=e.target.closest('.tq');if(!r)return;cur=r;var d=r.dataset;dw('dn',d.n);dw('da',d.a);dw('dm',d.m);dw('dr',d.r);dw('dx',d.x||'None');dw('dt',d.t);dw('dst',SL[d.s]);var w=document.getElementById('dwarn');w.textContent=d.w||'';w.style.display=d.w?'block':'none';document.getElementById('dact').style.display=d.s==='pending'?'block':'none';document.getElementById('drs').value='';document.getElementById('derr').style.display='none';document.getElementById('drw').classList.add('on')});
+function tact(s){var rs=document.getElementById('drs').value.trim();if(s==='rejected'&&!rs){document.getElementById('derr').style.display='block';return}if(cur.dataset.s!=='pending')return;cur.dataset.s=s;var g=cur.querySelector('.tg');g.className='tg '+SC[s];g.textContent=SL[s];document.getElementById('drw').classList.remove('on');toast(s==='completed'?'Credited '+cur.dataset.a+' to '+cur.dataset.n+'. Added to the ledger and audit log.':'Top-up rejected. The reason was saved to the audit log.');tapply()}
+tapply();
+function lapply(){var t=document.getElementById('lst').value,q=document.getElementById('lsq').value.toLowerCase();document.querySelectorAll('#llist .lr:not(.hd)').forEach(function(r){r.style.display=((t==='all'||r.dataset.t===t)&&r.textContent.toLowerCase().indexOf(q)>-1)?'':'none'})}
+document.getElementById('lst').onchange=lapply;document.getElementById('lsq').oninput=lapply;
+var ck='Credit';
+function cclose(){document.getElementById('cm').classList.remove('on')}
+function cshow(n){document.getElementById('cs1').style.display=n===1?'block':'none';document.getElementById('cs2').style.display=n===2?'block':'none'}
+document.getElementById('copen').onclick=function(){cshow(1);document.getElementById('cm').classList.add('on')};
+document.getElementById('cseg').addEventListener('click',function(e){if(!e.target.dataset.k)return;ck=e.target.dataset.k;this.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===e.target)})});
+function cerr(id,m){var e=document.getElementById(id);e.textContent=m;e.style.display='block'}
+function cnext(){var a=+document.getElementById('ca').value,n=document.getElementById('cn').value.trim();if(!(a>0))return cerr('cerr','Enter an amount above zero.');if(!n)return cerr('cerr','A note is required for every balance change.');document.getElementById('cerr').style.display='none';document.getElementById('cerr2').style.display='none';document.getElementById('csum').textContent=ck+' \u20a6'+a.toLocaleString()+(ck==='Debit'?' from ':' to ')+document.getElementById('cu').value+'. This is recorded in the ledger and the audit log.';document.getElementById('cpw').style.display=a>=100000?'block':'none';cshow(2)}
+function cdone(){var a=+document.getElementById('ca').value;if(a>=100000&&!document.getElementById('cpwi').value)return cerr('cerr2','Enter your password to confirm a large change.');cclose();toast(ck+' of \u20a6'+a.toLocaleString()+' recorded for '+document.getElementById('cu').value+'.');document.getElementById('ca').value='';document.getElementById('cn').value='';document.getElementById('cpwi').value=''}
+addEventListener('keydown',function(e){if(e.key==='Escape'){cclose();document.getElementById('drw').classList.remove('on')}});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function d2(h){document.getElementById('d2c').innerHTML=h+'<p class="wn" data-su>View only. Your role can\u2019t change this.</p>';document.getElementById('drw2').classList.add('on')}
+function d2x(){document.getElementById('drw2').classList.remove('on')}
+var cfmOk=null;
+function ask(t,b,nr,ok){dw('cft',t);dw('cfb',b);var r=document.getElementById('cfr');r.style.display=nr?'block':'none';r.value='';document.getElementById('cfe').style.display='none';cfmOk=function(){if(nr&&!r.value.trim()){document.getElementById('cfe').style.display='block';return}document.getElementById('cfm').classList.remove('on');ok(r.value.trim())};document.getElementById('cfm').classList.add('on')}
+function fl(box,q,s){var qq=q?document.getElementById(q).value.toLowerCase():'',ss=s?document.getElementById(s).value:'all';[].forEach.call(document.getElementById(box).children,function(r){r.style.display=((ss==='all'||r.dataset.s===ss)&&r.textContent.toLowerCase().indexOf(qq)>-1)?'':'none'})}
+document.getElementById('uq').oninput=document.getElementById('us').onchange=function(){fl('ulist','uq','us')};
+document.getElementById('rq2').oninput=function(){fl('rlist','rq2')};
+var ul=document.getElementById('ulist'),uc=null;
+function ushow(){var d=uc.dataset,on=d.s==='active';d2('<div class="top"><h3 style="margin:0;font-size:17px">User</h3><span><button class="sm" data-a="fp">Full profile</button> <button class="sm" data-a="x">Close</button></span></div><div style="margin-bottom:12px"><b style="font-size:18px;display:block">'+d.n+'</b><small style="color:var(--muted)">'+d.e+'</small> <span class="tg '+(on?'ok':'rj')+'">'+(on?'Active':'Disabled')+'</span></div><div class="dl"><div><small>Balance</small><b>'+d.b+'</b></div><div><small>Shipments</small><b>'+d.sh+'</b></div><div><small>Receipts</small><b>'+d.rc+'</b></div><div><small>Last login</small><b>'+d.l+'</b></div></div><div class="ac2" style="flex-wrap:wrap;justify-content:flex-start;margin-top:16px"><button class="sm pr" data-a="cr">Credit</button><button class="sm" data-a="db">Debit</button><button class="sm" data-a="pw">Reset password</button><button class="sm" data-a="lo">Force logout</button><button class="sm" data-a="tg">'+(on?'Deactivate':'Reactivate')+'</button></div>')}
+ul.addEventListener('click',function(e){var r=e.target.closest('.tq');if(!r)return;uc=r;sc=null;ushow()});
+function copenFor(n,k){document.getElementById('cu').value=n;ck=k;document.querySelectorAll('#cseg button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});cshow(1);document.getElementById('cm').classList.add('on')}
+var SH=[{id:'AFS-8K2M4Q9X',o:'A. Okoro',s:'transit',f:'Lagos',c:'Ibadan',d:'Abuja',e:'Dec 8'},{id:'AFS-5N8C2WQE',o:'E. Bello',s:'pending',f:'Port Harcourt',c:'Port Harcourt',d:'Lagos',e:'Dec 10'},{id:'AFS-3D7R1LPA',o:'C. Eze',s:'delivered',f:'Abuja',c:'Kano',d:'Kano',e:'Nov 28'},{id:'AFS-2B9X4TKM',o:'N. Musa',s:'transit',f:'Kano',c:'Jos',d:'Kaduna',e:'Dec 6'},{id:'AFS-7Q1L5ZPD',o:'T. Bello',s:'out',f:'Enugu',c:'Port Harcourt',d:'Port Harcourt',e:'Dec 4'}];
+var SS={pending:'Pending',picked:'Picked up',transit:'In transit',out:'Out for delivery',delivered:'Delivered',cancelled:'Cancelled'},SK={pending:'gr',picked:'pe',transit:'bl',out:'rj',delivered:'ok',cancelled:'gr'},PG={pending:0,picked:15,transit:50,out:85,delivered:100,cancelled:0},sc=null;
+function srender(){var q=document.getElementById('sq').value.toLowerCase(),s=document.getElementById('ss').value;document.getElementById('slist').innerHTML=SH.map(function(x,i){if((s!=='all'&&x.s!==s)||(x.id+' '+x.o).toLowerCase().indexOf(q)<0)return'';return'<div class="sr" data-i="'+i+'"><div><b>'+x.id+'</b><span class="tg '+SK[x.s]+'">'+SS[x.s]+'</span><small>'+x.o+' \u00b7 ETA '+x.e+'</small></div><div><div class="rt"><i style="width:calc('+PG[x.s]+'% - 12px)"></i><s class="d"></s><s class="'+(PG[x.s]>0&&PG[x.s]<100?'d':'')+'"></s><s class="'+(x.s==='delivered'?'d':'')+'"></s></div><div class="rl"><span><b>'+esc(x.f)+'</b></span><span><b>'+esc(x.c)+'</b> now</span><span><b>'+esc(x.d)+'</b></span></div></div><span class="sm">Open</span></div>'}).join('')||'<p style="color:var(--muted)">No shipments match.</p>'}
+document.getElementById('sq').oninput=document.getElementById('ss').onchange=srender;srender();
+document.getElementById('slist').addEventListener('click',function(e){var r=e.target.closest('.sr');if(!r)return;sc=SH[+r.dataset.i];uc=null;sshow()});
+function sshow(){var x=sc;d2('<div class="top"><h3 style="margin:0;font-size:17px">Shipment</h3><button class="sm" data-a="x">Close</button></div><b style="font-size:18px;display:block">'+x.id+'</b><small style="color:var(--muted)">Owner: '+x.o+'</small><div class="fm"><label>Stage</label><select id="sf-s">'+Object.keys(SS).map(function(k){return'<option value="'+k+'"'+(k===x.s?' selected':'')+'>'+SS[k]+'</option>'}).join('')+'</select><label>Current location</label><input id="sf-c" value="'+esc(x.c)+'"><label>Origin</label><input id="sf-f" value="'+esc(x.f)+'"><label>Destination</label><input id="sf-d" value="'+esc(x.d)+'"><label>Note (required)</label><input id="sf-n" placeholder="Why are you changing this?"><div class="wn" id="sf-e" style="display:none">A note is required for every admin change.</div></div><div class="ac2" style="flex-wrap:wrap"><button class="sm" data-a="dl">Delete</button><button class="sm" data-a="cn">Cancel shipment</button><button class="btn or" data-a="sv">Save changes</button></div>'+tlh(x)+'<p style="color:var(--muted);font-size:12px">As admin you can edit locked fields and move the stage back. Every change is audited.</p>')}
+document.getElementById('d2c').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;if(a==='x')return d2x();
+if(uc){var d=uc.dataset,on=d.s==='active';
+if(a==='cr'||a==='db'){d2x();copenFor(d.n,a==='cr'?'Credit':'Debit')}
+if(a==='pw')ask('Reset password for '+d.n+'?','A new temporary password is generated. They must change it at next login.',false,function(){toast('Temporary password generated for '+d.n+'. Share it safely.')});
+if(a==='lo')ask('Force logout for '+d.n+'?','All their active sessions end now.',false,function(){toast(d.n+' was signed out everywhere.')});
+if(a==='tg')ask((on?'Deactivate ':'Reactivate ')+d.n+'?',on?'They will not be able to log in. Their data is kept.':'They will be able to log in again.',on,function(){d.s=on?'disabled':'active';var g=uc.querySelector('.tg');g.className='tg '+(on?'rj':'ok');g.textContent=on?'Disabled':'Active';ushow();toast(d.n+(on?' was deactivated.':' was reactivated.'))})}
+else if(sc){
+if(a==='sv'){var n=document.getElementById('sf-n').value.trim();if(!n){document.getElementById('sf-e').style.display='block';return}ask('Save changes to '+sc.id+'?','This is recorded in the audit log with your note.',false,function(){sc.s=document.getElementById('sf-s').value;sc.c=document.getElementById('sf-c').value;sc.f=document.getElementById('sf-f').value;sc.d=document.getElementById('sf-d').value;srender();sshow();toast(sc.id+' updated and logged.')})}
+if(a==='cn')ask('Cancel '+sc.id+'?','The shipment is marked Cancelled. Refund the fee from Transactions if needed.',true,function(){sc.s='cancelled';srender();sshow();toast(sc.id+' cancelled.')});
+if(a==='dl')ask('Delete '+sc.id+'?','It is hidden from lists but kept in the database, so it can be restored.',true,function(){SH.splice(SH.indexOf(sc),1);srender();d2x();toast('Shipment hidden. It can be restored.')})}});
+document.getElementById('rlist').addEventListener('click',function(e){var k=e.target.dataset.k,r=e.target.closest('.tq');if(!k)return;var n=r.querySelector('b').textContent;
+if(k==='ticket')toast('Ticket for '+n+' is ready to download.');
+if(k==='reissue')ask('Reissue '+n+'?','A new ticket is generated with the same tracking number.',false,function(){toast('New ticket issued for '+n+'.')});
+if(k==='void')ask('Void '+n+'?','The receipt is marked Voided. This is recorded in the audit log.',true,function(){r.dataset.s='voided';var g=r.querySelector('.tg');g.className='tg rj';g.textContent='Voided';r.querySelector('.ac').innerHTML='<button class="sm" data-k="ticket">Ticket</button>';toast(n+' voided.')})});
+var qf='new',rqc=null,ql=document.getElementById('qlist');
+function qapply(){ql.querySelectorAll('.tq').forEach(function(r){r.style.display=(qf==='all'||r.dataset.s===qf)?'':'none'});document.querySelector('a[href="#requests"] .badge').textContent=ql.querySelectorAll('.tq[data-s=new]').length}
+document.getElementById('qtabs').addEventListener('click',function(e){if(!e.target.dataset.f)return;qf=e.target.dataset.f;document.querySelectorAll('#qtabs .tab').forEach(function(t){t.classList.toggle('on',t===e.target)});qapply()});
+ql.addEventListener('click',function(e){var k=e.target.dataset.k,r=e.target.closest('.tq');if(!k)return;rqc=r;if(k==='contacted'){r.dataset.s='contacted';var g=r.querySelector('.tg');g.className='tg bl';g.textContent='Contacted';toast(r.dataset.n+' marked as contacted.');qapply()}if(k==='create'){document.getElementById('amn').value=r.dataset.n;document.getElementById('ame').value=r.dataset.e;document.getElementById('am').classList.add('on')}});
+function amok(){if(!document.getElementById('amn').value.trim()||!document.getElementById('ame').value.trim())return toast('Enter a name and an email.');document.getElementById('am').classList.remove('on');rqc.dataset.s='created';var g=rqc.querySelector('.tg');g.className='tg ok';g.textContent='Account created';rqc.querySelector('.ac').innerHTML='';toast('Account created for '+rqc.dataset.n+'. Share the temporary password safely.');qapply()}
+qapply();
+addEventListener('keydown',function(e){if(e.key==='Escape'){d2x();document.getElementById('cfm').classList.remove('on');document.getElementById('am').classList.remove('on')}});
+document.getElementById('psave').onclick=function(){if(!(+document.getElementById('pfee').value>0))return toast('Enter a shipping fee above zero.');ask('Save pricing and rules?','This is recorded in the audit log. A new shipping fee only applies to new shipments.',false,function(){toast('Settings saved and logged.')})};
+function afl(){var q=document.getElementById('aq').value.toLowerCase(),t=document.getElementById('at').value,w=document.getElementById('aw').value;document.querySelectorAll('#alist .au:not(.hd)').forEach(function(r){r.style.display=((t==='all'||r.dataset.t===t)&&(w==='all'||r.dataset.w===w)&&r.textContent.toLowerCase().indexOf(q)>-1)?'':'none'})}
+document.getElementById('aq').oninput=document.getElementById('at').onchange=document.getElementById('aw').onchange=afl;
+document.getElementById('alist').addEventListener('click',function(e){var r=e.target.closest('.au');if(r&&!r.classList.contains('hd'))r.classList.toggle('open')});
+document.getElementById('tmopen').onclick=function(){document.getElementById('tm').classList.add('on')};
+function tmok(){var n=document.getElementById('tmn').value.trim(),m=document.getElementById('tme').value.trim(),r=document.getElementById('tmr').value;if(!n||!m)return toast('Enter a name and an email.');var d=document.createElement('div');d.className='tq rq';d.dataset.s='active';d.dataset.n=n;d.innerHTML='<span class="ico">'+esc(n.charAt(0).toUpperCase())+'</span><div><b>'+esc(n)+'</b><small>'+esc(m)+'</small></div><span class="tg '+(r==='Support'?'bl':'pe')+'">'+r+'</span><small>Never</small><span class="tg ok">Active</span><span class="ac"><button class="sm" data-k="role">Change role</button><button class="sm" data-k="off">Deactivate</button></span>';document.getElementById('tmlist').appendChild(d);document.getElementById('tm').classList.remove('on');['tmn','tme','tmp'].forEach(function(i){document.getElementById(i).value=''});toast(n+' added as '+r+'. Logged in the audit log.')}
+document.getElementById('tmlist').addEventListener('click',function(e){var k=e.target.dataset.k,r=e.target.closest('.tq');if(!k)return;var n=r.dataset.n,rt=r.children[2];
+if(k==='role'){var to=rt.textContent==='Support'?'Super admin':'Support';ask('Change '+n+' to '+to+'?',to==='Support'?'They lose access to money, pricing and security settings.':'They get full control, including money and pricing.',false,function(){rt.textContent=to;rt.className='tg '+(to==='Support'?'bl':'pe');toast(n+' is now '+to+'.')})}
+if(k==='off'){var on=r.dataset.s==='active',st=r.children[4];ask((on?'Deactivate ':'Reactivate ')+n+'?',on?'They can no longer sign in to the admin area.':'They can sign in again.',on,function(){r.dataset.s=on?'off':'active';st.className='tg '+(on?'rj':'ok');st.textContent=on?'Deactivated':'Active';e.target.textContent=on?'Reactivate':'Deactivate';toast(n+(on?' was deactivated.':' was reactivated.'))})}});
+document.getElementById('tfopen').onclick=function(){document.getElementById('tfe').style.display='none';document.getElementById('tfc').value='';document.getElementById('tf').classList.add('on')};
+function tfok(){if(!/^\d{6}$/.test(document.getElementById('tfc').value)){document.getElementById('tfe').style.display='block';return}document.getElementById('tf').classList.remove('on');toast('Two-factor set up again. Logged in the audit log.')}
+document.getElementById('sess').addEventListener('click',function(e){var k=e.target.dataset.k;if(k==='so'){var r=e.target.closest('.sx');ask('Sign out this session?','That device will need to sign in again.',false,function(){r.remove();toast('Session signed out.')})}});
+document.getElementById('soall').onclick=function(){ask('Sign out all other sessions?','Every device except this one will be signed out.',false,function(){document.querySelectorAll('#sess .sx:not([data-cur])').forEach(function(r){r.remove()});toast('All other sessions signed out.')})};
+document.getElementById('spsave').onclick=function(){var a=document.getElementById('sp0').value,b=document.getElementById('sp1').value,c=document.getElementById('sp2').value;if(!a)return toast('Enter your current password.');if(b.length<8)return toast('Use at least 8 characters for the new password.');if(b!==c)return toast('The new passwords don\u2019t match.');['sp0','sp1','sp2'].forEach(function(i){document.getElementById(i).value=''});toast('Password updated. Logged in the audit log.')};
+document.getElementById('cagen').onclick=function(){var s='abcdefghjkmnpqrstuvwxyz23456789',o='';crypto.getRandomValues(new Uint8Array(12)).forEach(function(b){o+=s[b%s.length]});var p=document.getElementById('cap');p.value=o;p.type='text';document.getElementById('cash').textContent='Hide'};
+document.getElementById('cash').onclick=function(){var p=document.getElementById('cap'),h=p.type==='password';p.type=h?'text':'password';this.textContent=h?'Hide':'Show'};
+document.getElementById('cacr').onclick=function(){var n=document.getElementById('can').value.trim(),m=document.getElementById('cae').value.trim();if(!n||!m||!document.getElementById('cap').value)return toast('Enter a name, an email and a temporary password.');document.getElementById('cadn').textContent=n+' \u00b7 '+m;document.getElementById('caf').style.display='none';document.getElementById('cad').style.display='block'};
+document.getElementById('caag').onclick=function(){['can','cae','cap'].forEach(function(i){document.getElementById(i).value=''});document.getElementById('cap').type='password';document.getElementById('cash').textContent='Show';document.getElementById('cad').style.display='none';document.getElementById('caf').style.display='block'};
+addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('tm').classList.remove('on');document.getElementById('tf').classList.remove('on')}});
+function tlh(x){var o=['pending','picked','transit','out','delivered'],i=o.indexOf(x.s),E=[['Pending','Created at '+x.f,'Dec 1, 11:25 AM'],['Picked up','Collected at '+x.f,'Dec 1, 4:10 PM'],['In transit','Now at '+x.c,'Dec 3, 9:40 AM'],['Out for delivery','Arrived in '+x.d,'Dec 4, 8:05 AM'],['Delivered','Delivered in '+x.d,'Dec 4, 2:30 PM']];if(x.s==='cancelled')i=0;var h='<h3 style="margin:16px 0 6px;font-size:14px">History</h3><div class="hl">';for(var k=0;k<=i;k++)h+='<div><b>'+E[k][0]+'</b><small>'+esc(E[k][1])+' \u00b7 '+E[k][2]+'</small></div>';return h+(x.s==='cancelled'?'<div><b>Cancelled</b><small>By admin</small></div>':'')+'</div>'}
+var RC={'RCP-20261203-0147':{sn:'C. Eze',sp:'+234 801 000 0000',sa:'12 Marina, Lagos',rn:'A. Okoro',rp:'+234 802 000 0000',ra:'8 Wuse Zone 5, Abuja',it:'2 boxes of printed fabric',w:'12.5 kg',v:'\u20a6240,000',t:'AFS-8K2M4Q9X'},'RCP-20261201-0132':{sn:'E. Bello',sp:'+234 803 000 0000',sa:'4 Aba Road, Port Harcourt',rn:'T. Bello',rp:'+234 804 000 0000',ra:'20 Allen Avenue, Lagos',it:'1 carton of books',w:'8 kg',v:'\u20a690,000',t:'AFS-5N8C2WQE'}},rcRow=null;
+function rshow(r){rcRow=r;var n=r.querySelector('b').textContent,u=r.querySelector('small').textContent.split(' \u00b7 ')[0],c=RC[n]||{},v=r.dataset.s==='voided';d2('<div class="top"><h3 style="margin:0;font-size:17px">Receipt</h3><button class="sm" data-a="x">Close</button></div><b style="font-size:18px;display:block">'+n+'</b><span class="tg '+(v?'rj':'ok')+'">'+(v?'Voided':'Valid')+'</span><div class="dl" style="margin-top:10px"><div><small>Account</small><b>'+esc(u)+'</b></div><div><small>Tracking number</small><b>'+(c.t||'AFS-3D7R1LPA')+'</b></div><div><small>Sender</small><b>'+esc(c.sn||u)+'</b><small>'+(c.sp||'+234 800 000 0000')+' \u00b7 '+esc(c.sa||'Address on file')+'</small></div><div><small>Receiver</small><b>'+esc(c.rn||'On file')+'</b><small>'+(c.rp||'+234 800 000 0002')+' \u00b7 '+esc(c.ra||'Address on file')+'</small></div><div><small>Items</small><b>'+esc(c.it||'On file')+'</b></div><div><small>Weight and declared value</small><b>'+(c.w||'10 kg')+' \u00b7 '+(c.v||'\u20a6100,000')+'</b></div><div><small>Fee</small><b>\u20a610,000 (paid from balance)</b></div></div><div class="pf">Package photo</div><div class="ac2" style="justify-content:flex-start;flex-wrap:wrap"><button class="sm" data-k="ticket">Ticket</button>'+(v?'':'<button class="sm" data-k="reissue">Reissue</button><button class="sm" data-k="void">Void</button>')+'</div>')}
+document.getElementById('rlist').addEventListener('click',function(e){if(e.target.dataset.k)return;var r=e.target.closest('.tq');if(r)rshow(r)});
+document.getElementById('d2c').addEventListener('click',function(e){var a=e.target.dataset.a,k=e.target.dataset.k;if(a==='fp'){d2x();udfull()}if(k&&rcRow){var b=rcRow.querySelector('[data-k='+k+']');if(b){d2x();b.click()}}});
+function udr(t){var n=uc.dataset.n,l=uc.dataset.l,h='';
+if(t==='ship'){var L=SH.filter(function(x){return x.o===n});h=L.length?L.map(function(x){return'<div class="sx"><div><b>'+x.id+'</b><small>'+esc(x.f)+' to '+esc(x.d)+' \u00b7 ETA '+x.e+'</small></div><span class="tg '+SK[x.s]+'">'+SS[x.s]+'</span></div>'}).join(''):'<p style="color:var(--muted)">No shipments yet.</p>'}
+if(t==='rec')h='<div class="sx"><div><b>RCP-20261203-0147</b><small>Dec 3 \u00b7 \u20a610,000</small></div><span class="tg ok">Valid</span></div><div class="sx"><div><b>RCP-20261125-0104</b><small>Nov 25 \u00b7 \u20a610,000</small></div><span class="tg rj">Voided</span></div>';
+if(t==='led')h='<div class="sx"><div><b>Shipment fee</b><small>Dec 3 \u00b7 AFS-8K2M4Q9X</small></div><b class="neg">\u2212\u20a610,000</b></div><div class="sx"><div><b>Top-up</b><small>Dec 1 \u00b7 TPU-90409</small></div><b class="pos">+\u20a6100,000</b></div><div class="sx"><div><b>Starting balance</b><small>Nov 28 \u00b7 ADM-00231</small></div><b class="pos">+\u20a650,000</b></div>';
+if(t==='act')h='<div class="sx"><div><b>Logged in</b><small>Lagos \u00b7 '+esc(l)+'</small></div></div><div class="sx"><div><b>Created receipt RCP-20261203-0147</b><small>Dec 3</small></div></div><div class="sx"><div><b>Submitted a top-up</b><small>Dec 1 \u00b7 TPU-90409</small></div></div><div class="sx"><div><b>Changed password</b><small>Nov 28</small></div></div>';
+return h}
+function udtab(t){document.querySelectorAll('#udt .tab').forEach(function(b){b.classList.toggle('on',b.dataset.f===t)});document.getElementById('udbody').innerHTML=udr(t)}
+function udfull(){var d=uc.dataset;dw('udn',d.n);dw('ude',d.e);dw('udb',d.b);dw('uds',d.sh);dw('udl',d.l);udtab('ship');location.hash='user-detail'}
+document.getElementById('udt').addEventListener('click',function(e){if(e.target.dataset.f)udtab(e.target.dataset.f)});
+document.getElementById('udm').onclick=function(){ushow()};
+document.getElementById('roleseg').addEventListener('click',function(e){var r=e.target.dataset.r;if(!r)return;this.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===e.target)});app.classList.toggle('sup',r==='su');document.querySelector('.me > div:last-child').firstChild.textContent=r==='su'?'Amaka Obi (Support)':'Admin';d2x();route()});
 addEventListener('hashchange',route);route();upd();
 document.getElementById('scrim').onclick=function(){app.classList.remove('open')};
 </script>
