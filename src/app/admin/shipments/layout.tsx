@@ -14,6 +14,7 @@ export default function ShipmentsLayout({ children }: { children: ReactNode }) {
           <Link href="/admin/overview">Overview</Link>
           <Link href="/admin/users">Users</Link>
           <Link href="/admin/shipments" aria-current="page" className={styles.selected}>Shipments</Link>
+          <Link href="/admin/receipts">Receipts</Link>
           <Link href="/admin/create-account">Create account</Link>
         </nav>
       </aside>

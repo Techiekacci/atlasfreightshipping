@@ -1,0 +1,24 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import type { ReactNode } from 'react'
+import styles from '../overview/overview.module.css'
+
+export const metadata: Metadata = { title: 'Admin Receipts', robots: { index: false, follow: false } }
+
+export default function ReceiptsLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className={styles.shell}>
+      <aside className={styles.sidebar}>
+        <Link href="/admin/overview" className={styles.brand}>Atlas<b>Freight</b>Shipping</Link>
+        <nav aria-label="Admin navigation">
+          <Link href="/admin/overview">Overview</Link>
+          <Link href="/admin/users">Users</Link>
+          <Link href="/admin/shipments">Shipments</Link>
+          <Link href="/admin/receipts" aria-current="page" className={styles.selected}>Receipts</Link>
+          <Link href="/admin/create-account">Create account</Link>
+        </nav>
+      </aside>
+      <main className={styles.main}>{children}</main>
+    </div>
+  )
+}
