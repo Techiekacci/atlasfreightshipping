@@ -2672,8 +2672,8 @@ video {
 
     @media (max-width: 639px) {
       header nav {
-        flex-wrap: wrap;
-        gap: 10px;
+        flex-wrap: nowrap;
+        gap: 8px;
         padding-inline: 12px;
       }
 
@@ -2687,7 +2687,13 @@ video {
 
       header nav > a:first-child > span {
         font-size: clamp(13px, 3.7vw, 18px);
-        overflow-wrap: anywhere;
+        white-space: nowrap;
+      }
+
+      header nav > div:last-child {
+        flex-shrink: 0;
+        gap: 6px;
+        white-space: nowrap;
       }
 
       #heroWidget input,
@@ -2697,6 +2703,27 @@ video {
       #bookingForm select {
         min-width: 0;
         font-size: 16px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      header nav > a:first-child {
+        gap: 5px;
+      }
+
+      header nav > a:first-child > div {
+        width: 28px;
+        height: 28px;
+      }
+
+      header nav > div:last-child > a {
+        padding-inline: 8px;
+        min-height: 40px;
+        font-size: 12px;
+      }
+
+      header nav > div:last-child > a > span:last-child {
+        display: none;
       }
     }
 }
