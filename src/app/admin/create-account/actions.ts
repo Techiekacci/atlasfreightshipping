@@ -18,7 +18,8 @@ export async function createAccount(_state: FormState, form: FormData): Promise<
     return { error: 'Enter a starting balance of zero or more, with up to two decimal places.' }
   }
 
-  const { error } = await createSupabaseServiceClient().auth.admin.createUser({
+  const client = createSupabaseServiceClient()
+  const { data, error } = await client.auth.admin.createUser({
     email,
     password,
     email_confirm: true,
@@ -27,5 +28,19 @@ export async function createAccount(_state: FormState, form: FormData): Promise<
     },
   })
 
-  return error ? { error: 'The account could not be created. Check whether the email is already in use.' } : { success: true }
+  if (error || !data.user) {
+    return { error: 'The account could not be created. Check whether the email is already in use.' }
+  }
+
+  const { data: profile, error: profileError } = await client
+    .from('users')
+    .select('id')
+    .eq('id', data.user.id)
+    .maybeSingle()
+
+  if (profileError || !profile) {
+    return { error: 'Supabase created the sign-in, but the account could not be verified. Contact support before trying again.' }
+  }
+
+  return { success: true }
 }
