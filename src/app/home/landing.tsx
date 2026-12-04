@@ -3,15 +3,6 @@
 import { useEffect, useRef } from 'react'
 import { landingMarkup } from './landing-markup'
 
-const activeCorridor = ['bg-slate-900', 'text-white']
-const inactiveCorridor = ['bg-slate-100', 'text-slate-700', 'hover:bg-slate-200']
-
-function setClasses(element: Element, active: boolean, selected: string[], unselected: string[]) {
-  element.classList.remove(...(active ? unselected : selected))
-  element.classList.add(...(active ? selected : unselected))
-  element.setAttribute('aria-pressed', String(active))
-}
-
 export function Landing() {
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -70,14 +61,6 @@ export function Landing() {
           closeDropdowns()
           find('heroWidget').scrollIntoView({ behavior: 'smooth' })
           find('trackingNumberInput').focus({ preventScroll: true })
-          break
-        case 'selectCorridor':
-          for (const button of root!.querySelectorAll<HTMLElement>('[data-corridor]')) {
-            setClasses(button, button.dataset.corridor === value, activeCorridor, inactiveCorridor)
-          }
-          for (const card of root!.querySelectorAll<HTMLElement>('[data-corridor-card]')) {
-            card.classList.toggle('hidden', card.dataset.corridorCard !== value)
-          }
           break
         case 'openBookingModal':
           find<HTMLFormElement>('bookingForm').reset()

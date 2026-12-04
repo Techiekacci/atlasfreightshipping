@@ -70,11 +70,11 @@ export const landingMarkup = String.raw`
                     <p class="text-xs text-slate-400">Guaranteed space & fixed rates</p>
                   </div>
                 </a>
-                <a href="#allocation-portal" data-home-action="closeAllDropdowns" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition">
+                <a href="#tracking-features" data-home-action="closeAllDropdowns" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition">
                   <span class="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">📊</span>
                   <div>
-                    <p class="text-sm font-medium text-white">Allocation Portal</p>
-                    <p class="text-xs text-slate-400">Real-time lane telemetry & slots</p>
+                    <p class="text-sm font-medium text-white">Shipment Tracking</p>
+                    <p class="text-xs text-slate-400">Shipment stages and delivery updates</p>
                   </div>
                 </a>
                 <a href="#services" data-home-action="closeAllDropdowns" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition">
@@ -107,17 +107,17 @@ export const landingMarkup = String.raw`
                 </svg>
               </button>
               <div id="resourcesMenu" class="hidden absolute left-0 mt-3 w-60 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/15 shadow-2xl p-2 text-left z-50">
-                <a href="#trade-lanes" data-home-action="closeAllDropdowns" class="block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition">
-                  <p class="text-sm font-medium text-white">Global Trade Lanes</p>
-                  <p class="text-xs text-slate-400">Live transit times across 140+ ports</p>
+                <a href="#tracking-features" data-home-action="closeAllDropdowns" class="block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition">
+                  <p class="text-sm font-medium text-white">Tracking Features</p>
+                  <p class="text-xs text-slate-400">Delivery stages, location, and timeline</p>
                 </a>
-                <a href="#allocation-portal" data-home-action="closeAllDropdowns" class="block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition">
-                  <p class="text-sm font-medium text-white">CO₂ Emissions Calculator</p>
-                  <p class="text-xs text-slate-400">Green corridor fuel analytics</p>
+                <a href="#testimonials" data-home-action="closeAllDropdowns" class="block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition">
+                  <p class="text-sm font-medium text-white">Customer Testimonials</p>
+                  <p class="text-xs text-slate-400">Read customer shipping experiences</p>
                 </a>
                 <button type="button" data-home-action="find-tracking" class="w-full text-left block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition">
-                  <p class="text-sm font-medium text-white">Live Vessel & Container Tracker</p>
-                  <p class="text-xs text-slate-400">AIS satellite container milestones</p>
+                  <p class="text-sm font-medium text-white">Track a Shipment</p>
+                  <p class="text-xs text-slate-400">Enter the tracking number on your receipt</p>
                 </button>
               </div>
             </div>
@@ -154,7 +154,7 @@ export const landingMarkup = String.raw`
         <div id="mobileMenu" class="hidden lg:hidden relative z-30 mx-5 mb-4 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/15 p-4 text-white space-y-2">
           <a href="#" data-home-action="toggleMobileMenu" class="block px-3 py-2 rounded-xl bg-white/10 font-medium">Home</a>
           <a href="#services" data-home-action="toggleMobileMenu" class="block px-3 py-2 rounded-xl hover:bg-white/10">Services</a>
-          <a href="#trade-lanes" data-home-action="toggleMobileMenu" class="block px-3 py-2 rounded-xl hover:bg-white/10">Trade Lanes & Resources</a>
+          <a href="#tracking-features" data-home-action="toggleMobileMenu" class="block px-3 py-2 rounded-xl hover:bg-white/10">Tracking Features</a>
           <a href="#service-overview" data-home-action="toggleMobileMenu" class="block px-3 py-2 rounded-xl hover:bg-white/10">About AtlasFreightShipping</a>
           <a href="#footer-careers" data-home-action="toggleMobileMenu" class="block px-3 py-2 rounded-xl hover:bg-white/10">Careers</a>
         </div>
@@ -372,13 +372,13 @@ export const landingMarkup = String.raw`
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
               </div>
-              <h3 class="text-lg font-semibold text-slate-900 mb-2">Allocation Portal</h3>
+              <h3 class="text-lg font-semibold text-slate-900 mb-2">Shipment Tracking</h3>
               <p class="text-sm text-slate-500 leading-relaxed">
-                Manage weekly TEU commitments, forecast port dwell times, and adjust vessel departures from one unified analytics command center.
+                Follow parcel and freight shipments with a tracking number or the QR code on your ticket.
               </p>
             </div>
-            <a href="#allocation-portal" class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 hover:text-uthao-orange transition">
-              <span>Explore Live Portal</span>
+            <a href="#tracking-features" class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 hover:text-uthao-orange transition">
+              <span>Explore tracking</span>
               <span>↗</span>
             </a>
           </div>
@@ -424,294 +424,45 @@ export const landingMarkup = String.raw`
       </div>
     </section>
 
-    <!-- ==================== GLOBAL FLEET METRICS & INTERACTIVE TRADE LANES ==================== -->
-    <section id="trade-lanes" class="py-16 sm:py-24 px-5 sm:px-8 max-w-6xl mx-auto">
-
-      <!-- Top Metrics Row -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 pb-14 border-b border-slate-200/80">
-        <div>
-          <p class="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">140<span class="text-uthao-orange">+</span></p>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Direct Global Ports Connected</p>
-        </div>
-        <div>
-          <p class="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">99.2<span class="text-uthao-orange">%</span></p>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Schedule Reliability Index</p>
-        </div>
-        <div>
-          <p class="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">2.4<span class="text-uthao-orange">M</span></p>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Annual TEU Vessel Capacity</p>
-        </div>
-        <div>
-          <p class="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">-28<span class="text-uthao-orange">%</span></p>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Lower CO₂ per Container-Mile</p>
-        </div>
-      </div>
-
-      <!-- Interactive Trade Corridor Explorer -->
-      <div class="pt-14">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-uthao-orange">Live Corridor Explorer</span>
-            <h3 class="text-2xl sm:text-3xl font-normal text-slate-900 mt-1">Explore primary ocean trade lanes</h3>
-          </div>
-
-          <!-- Corridor Filter Pills -->
-          <div class="flex flex-wrap gap-2" id="corridorTabs">
-            <button type="button" data-home-action="selectCorridor" data-home-value="transatlantic" data-corridor="transatlantic" class="corridor-btn px-4 py-2 rounded-full text-xs font-medium bg-slate-900 text-white transition cursor-pointer">
-              Trans-Atlantic & Asia
-            </button>
-            <button type="button" data-home-action="selectCorridor" data-home-value="asiaeurope" data-corridor="asiaeurope" class="corridor-btn px-4 py-2 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-              Asia – Northern Europe
-            </button>
-            <button type="button" data-home-action="selectCorridor" data-home-value="westafrica" data-corridor="westafrica" class="corridor-btn px-4 py-2 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-              Europe – West Africa
-            </button>
-          </div>
-        </div>
-
-        <!-- Corridor Visual Card -->
-        <div id="corridorDisplay" class="rounded-[24px] bg-gradient-to-br from-[#0B1F3A] via-[#112E54] to-[#173F73] text-white p-6 sm:p-8 shadow-xl">
-          <div data-corridor-card="transatlantic">
+    <!-- Shipment tracking features -->
+    <section id="tracking-features" aria-labelledby="tracking-features-title" class="py-16 sm:py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="rounded-[24px] bg-gradient-to-br from-[#0B1F3A] via-[#112E54] to-[#173F73] text-white p-6 sm:p-8 shadow-xl">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/15">
           <div>
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-uthao-orange text-white mb-2">
-              Sample flagship route
-            </span>
-            <h4 class="text-2xl sm:text-3xl font-medium text-white">Boston (BOCGP) ↔ Singapore (SGSIN)</h4>
+            <p class="text-xs font-semibold uppercase tracking-wider text-uthao-gold mb-2">Live Shipment Tracking</p>
+            <h2 id="tracking-features-title" class="text-2xl sm:text-3xl font-medium text-white">Follow your shipment from pickup to delivery</h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">Enter your tracking number or scan the QR code on your shipment ticket to see the latest update.</p>
           </div>
-          <button
-            type="button"
-            data-home-action="openBookingModal" data-home-value="Ocean Contract FCL/LCL"
-            class="self-start lg:self-auto bg-uthao-gold hover:bg-uthao-goldHover text-slate-950 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition cursor-pointer"
-          >
-            Lock Rate on This Lane ↗
-          </button>
+          <a href="/track" class="self-start lg:self-auto shrink-0 bg-uthao-gold hover:bg-uthao-goldHover text-slate-950 font-semibold text-sm px-5 py-2.5 rounded-full transition">Track a shipment</a>
         </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-6">
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Avg Transit Time</p>
-            <p class="text-lg font-semibold text-white mt-1">26 Days</p>
-          </div>
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Sailing Frequency</p>
-            <p class="text-lg font-semibold text-white mt-1">2x Weekly Sailings</p>
-          </div>
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Deployed Fleet</p>
-            <p class="text-sm font-semibold text-white mt-1.5">6 Ultra-Large Neo-Panamax Vessels</p>
-          </div>
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Schedule Reliability</p>
-            <p class="text-lg font-semibold text-emerald-400 mt-1">99.4% On-Time Arrival</p>
-          </div>
-        </div>
-
-        <div>
-          <p class="text-xs text-slate-300 mb-3">Port Rotation Sequence:</p>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Boston (BOCGP)</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">New York (USNYC)</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Rotterdam (NLRTM)</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Suez Transit</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Singapore (SGSIN)</span></div></div></div>
-<div data-corridor-card="asiaeurope" class="hidden">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/15">
-          <div>
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-uthao-orange text-white mb-2">
-              Sample Asia–Europe route
-            </span>
-            <h4 class="text-2xl sm:text-3xl font-medium text-white">Shanghai (CNSHA) ↔ Rotterdam (NLRTM)</h4>
-          </div>
-          <button
-            type="button"
-            data-home-action="openBookingModal" data-home-value="Ocean Contract FCL/LCL"
-            class="self-start lg:self-auto bg-uthao-gold hover:bg-uthao-goldHover text-slate-950 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition cursor-pointer"
-          >
-            Lock Rate on This Lane ↗
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-6">
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Avg Transit Time</p>
-            <p class="text-lg font-semibold text-white mt-1">28 Days</p>
-          </div>
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Sailing Frequency</p>
-            <p class="text-lg font-semibold text-white mt-1">3x Weekly Sailings</p>
-          </div>
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Deployed Fleet</p>
-            <p class="text-sm font-semibold text-white mt-1.5">9 Bio-LNG Dual-Fuel Vessels</p>
-          </div>
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Schedule Reliability</p>
-            <p class="text-lg font-semibold text-emerald-400 mt-1">99.1% On-Time Arrival</p>
-          </div>
-        </div>
-
-        <div>
-          <p class="text-xs text-slate-300 mb-3">Port Rotation Sequence:</p>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Shanghai (CNSHA)</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Ningbo (CNNGB)</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Singapore (SGSIN)</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Tangier Med (MAPTM)</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Rotterdam (NLRTM)</span></div></div></div>
-<div data-corridor-card="westafrica" class="hidden">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/15">
-          <div>
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-uthao-orange text-white mb-2">
-              Sample West Africa route
-            </span>
-            <h4 class="text-2xl sm:text-3xl font-medium text-white">Rotterdam (NLRTM) ↔ Lagos Apapa (NGAPP)</h4>
-          </div>
-          <button
-            type="button"
-            data-home-action="openBookingModal" data-home-value="Ocean Contract FCL/LCL"
-            class="self-start lg:self-auto bg-uthao-gold hover:bg-uthao-goldHover text-slate-950 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition cursor-pointer"
-          >
-            Lock Rate on This Lane ↗
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-6">
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Avg Transit Time</p>
-            <p class="text-lg font-semibold text-white mt-1">14 Days</p>
-          </div>
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Sailing Frequency</p>
-            <p class="text-lg font-semibold text-white mt-1">Weekly Fixed-Day</p>
-          </div>
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Deployed Fleet</p>
-            <p class="text-sm font-semibold text-white mt-1.5">4 High-Reefer Capacity Vessels</p>
-          </div>
-          <div class="bg-white/5 rounded-2xl p-4">
-            <p class="text-xs text-slate-300">Schedule Reliability</p>
-            <p class="text-lg font-semibold text-emerald-400 mt-1">98.9% On-Time Arrival</p>
-          </div>
-        </div>
-
-        <div>
-          <p class="text-xs text-slate-300 mb-3">Port Rotation Sequence:</p>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Rotterdam (NLRTM)</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Antwerp (BEANR)</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Algeciras (ESALG)</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Tema (GHTEM)</span><span class="text-uthao-gold font-bold">→</span><span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white border border-white/10">Lagos Apapa (NGAPP)</span></div></div></div>
-        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none pt-6">
+          <li class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <h3 class="text-base font-semibold text-white">Delivery progress</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">See the current stage and what comes next, from pickup to delivery.</p>
+          </li>
+          <li class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <h3 class="text-base font-semibold text-white">Last recorded location</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">Check where your parcel was last recorded and when it was updated.</p>
+          </li>
+          <li class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <h3 class="text-base font-semibold text-white">Shipment timeline</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">Review completed milestones with dates, times, and locations.</p>
+          </li>
+          <li class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <h3 class="text-base font-semibold text-white">Estimated delivery</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">See the expected delivery date when one is available.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- ==================== ALLOCATION PORTAL INTERACTIVE PREVIEW ==================== -->
-    <section id="allocation-portal" class="py-16 sm:py-20 bg-slate-950 text-white">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-
-          <div class="lg:col-span-5 space-y-5">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-uthao-gold text-xs font-medium">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              Allocation Portal v4.2
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-light tracking-tight leading-tight">
-              Real-time data on all your ocean lanes
-            </h2>
-            <p class="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-              Eliminate spreadsheet guesswork. Monitor contracted TEU utilization, lock spot surcharges, and receive automated ETA variance alerts directly from vessel AIS transponders.
-            </p>
-            <ul class="space-y-3 text-sm text-slate-300 pt-1">
-              <li class="flex items-center gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-uthao-orange/20 text-uthao-orange flex items-center justify-center text-xs">✓</span>
-                <span>Guaranteed weekly slot protection during peak season</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-uthao-orange/20 text-uthao-orange flex items-center justify-center text-xs">✓</span>
-                <span>Instant Bill of Lading & customs manifest downloads</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-uthao-orange/20 text-uthao-orange flex items-center justify-center text-xs">✓</span>
-                <span>Verified Scope 3 carbon ledger per shipment</span>
-              </li>
-            </ul>
-            <div class="pt-2">
-              <button
-                type="button"
-                data-home-action="openBookingModal" data-home-value="Allocation Portal Onboarding"
-                class="inline-flex items-center gap-2.5 bg-uthao-orange hover:bg-uthao-orangeHover text-white text-sm font-medium px-5 py-3 rounded-full transition cursor-pointer"
-              >
-                <span>Request Portal Demo</span>
-                <span>↗</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Interactive Mini-Dashboard UI -->
-          <div class="lg:col-span-7">
-            <div class="rounded-[24px] bg-slate-900 border border-white/10 p-5 sm:p-6 shadow-2xl">
-              <!-- Dashboard Top Bar -->
-              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-3 h-3 rounded-full bg-rose-500"></div>
-                  <div class="w-3 h-3 rounded-full bg-amber-400"></div>
-                  <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
-                  <span class="text-xs font-medium text-slate-400 ml-2">uthao.io / allocation-portal / Q3-lanes</span>
-                </div>
-                <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-medium">
-                  ● All Vessels On Schedule
-                </span>
-              </div>
-
-              <!-- KPI Mini Cards -->
-              <div class="grid grid-cols-3 gap-3 my-5">
-                <div class="rounded-2xl bg-white/5 p-3.5 border border-white/5">
-                  <p class="text-[11px] text-slate-400">Contracted Allocation</p>
-                  <p class="text-lg sm:text-xl font-semibold text-white mt-1">1,480 <span class="text-xs font-normal text-slate-400">TEU</span></p>
-                  <p class="text-[11px] text-emerald-400 mt-1">94% Utilized</p>
-                </div>
-                <div class="rounded-2xl bg-white/5 p-3.5 border border-white/5">
-                  <p class="text-[11px] text-slate-400">Active Voyages</p>
-                  <p class="text-lg sm:text-xl font-semibold text-white mt-1">18 <span class="text-xs font-normal text-slate-400">Ships</span></p>
-                  <p class="text-[11px] text-uthao-gold mt-1">3 Arriving in 48h</p>
-                </div>
-                <div class="rounded-2xl bg-white/5 p-3.5 border border-white/5">
-                  <p class="text-[11px] text-slate-400">Locked Rate Avg</p>
-                  <p class="text-lg sm:text-xl font-semibold text-white mt-1">$2,410 <span class="text-xs font-normal text-slate-400">/FEU</span></p>
-                  <p class="text-[11px] text-sky-400 mt-1">Protected thru Q4</p>
-                </div>
-              </div>
-
-              <!-- Interactive Lane Utilization Bars -->
-              <div class="space-y-3.5">
-                <div class="flex items-center justify-between text-xs text-slate-400">
-                  <span>Active Contract Lanes</span>
-                  <span>Weekly Slot Fill</span>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/5">
-                  <div class="flex justify-between text-xs font-medium mb-2">
-                    <span>BOCGP (Boston) → SGSIN (Singapore)</span>
-                    <span class="text-uthao-gold">420 / 450 TEU (93%)</span>
-                  </div>
-                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                    <div class="h-full bg-gradient-to-r from-uthao-orange to-uthao-gold rounded-full" style="width: 93%"></div>
-                  </div>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/5">
-                  <div class="flex justify-between text-xs font-medium mb-2">
-                    <span>CNSHA (Shanghai) → NLRTM (Rotterdam)</span>
-                    <span class="text-emerald-400">610 / 650 TEU (94%)</span>
-                  </div>
-                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                    <div class="h-full bg-emerald-400 rounded-full" style="width: 94%"></div>
-                  </div>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/5">
-                  <div class="flex justify-between text-xs font-medium mb-2">
-                    <span>NLRTM (Rotterdam) → NGAPP (Lagos Apapa)</span>
-                    <span class="text-sky-400">340 / 380 TEU (89%)</span>
-                  </div>
-                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                    <div class="h-full bg-sky-400 rounded-full" style="width: 89%"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
+    <!-- Customer testimonials -->
+    <section id="testimonials" aria-labelledby="testimonials-title" class="py-16 sm:py-20 bg-slate-950 text-white">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <h2 id="testimonials-title" class="lg:col-span-5 text-3xl sm:text-4xl font-light tracking-tight leading-tight">Customer Testimonials</h2>
+        <div class="lg:col-span-7 rounded-[24px] bg-white/5 border border-white/15 p-6 sm:p-8">
+          <span aria-hidden="true" class="block text-5xl font-semibold text-uthao-gold">&#8220;</span>
+          <p class="text-lg leading-relaxed text-slate-300">Customer stories will be shared here as they become available.</p>
         </div>
       </div>
     </section>
@@ -763,23 +514,21 @@ export const landingMarkup = String.raw`
           <div class="lg:col-span-2 space-y-2.5 text-sm">
             <p class="text-white font-semibold mb-3">Solutions</p>
             <a href="#services" class="block text-slate-400 hover:text-white transition">Ocean Contract</a>
-            <a href="#allocation-portal" class="block text-slate-400 hover:text-white transition">Allocation Portal</a>
+            <a href="#tracking-features" class="block text-slate-400 hover:text-white transition">Shipment Tracking</a>
             <a href="#services" class="block text-slate-400 hover:text-white transition">Road Transport</a>
             <a href="#services" class="block text-slate-400 hover:text-white transition">Customs Brokerage</a>
           </div>
 
           <div class="lg:col-span-2 space-y-2.5 text-sm">
-            <p class="text-white font-semibold mb-3">Major Hubs</p>
-            <a href="#trade-lanes" class="block text-slate-400 hover:text-white transition">Singapore (SGSIN)</a>
-            <a href="#trade-lanes" class="block text-slate-400 hover:text-white transition">Rotterdam (NLRTM)</a>
-            <a href="#trade-lanes" class="block text-slate-400 hover:text-white transition">Boston (BOCGP)</a>
-            <a href="#trade-lanes" class="block text-slate-400 hover:text-white transition">Lagos Apapa (NGAPP)</a>
+            <p class="text-white font-semibold mb-3">Shipment Tracking</p>
+            <a href="/track" class="block text-slate-400 hover:text-white transition">Track a shipment</a>
+            <a href="#tracking-features" class="block text-slate-400 hover:text-white transition">Tracking features</a>
           </div>
 
           <div class="lg:col-span-3 space-y-2.5 text-sm">
             <p class="text-white font-semibold mb-3">Company & Careers</p>
             <a href="#service-overview" class="block text-slate-400 hover:text-white transition">About AtlasFreightShipping</a>
-            <a href="#trade-lanes" class="block text-slate-400 hover:text-white transition">Green Fuel Initiative</a>
+            <a href="#testimonials" class="block text-slate-400 hover:text-white transition">Testimonials</a>
             <button type="button" data-home-action="openBookingModal" data-home-value="Maritime Careers Inquiry" class="text-left text-slate-400 hover:text-white transition flex items-center gap-2 cursor-pointer">
               <span>Careers at Sea & Shore</span>
               <span class="text-[10px] px-2 py-0.5 rounded-full bg-uthao-orange/20 text-uthao-orange font-semibold">Hiring</span>
@@ -837,7 +586,6 @@ export const landingMarkup = String.raw`
             <label class="block text-xs font-medium text-slate-700 mb-1">Service Type</label>
             <select id="bookingServiceType" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-uthao-orange">
               <option value="Ocean Contract FCL/LCL">Ocean Contract (FCL / LCL)</option>
-              <option value="Allocation Portal Onboarding">Allocation Portal Onboarding</option>
               <option value="Road Transport & Parcel Delivery">Road Transport & Parcel Delivery</option>
               <option value="Customs & Port Clearance">Customs & Port Clearance</option>
               <option value="Maritime Careers Inquiry">Maritime Careers Inquiry</option>
