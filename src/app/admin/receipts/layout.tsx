@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { AlertsNavLink } from '../alerts/nav-link'
 import type { ReactNode } from 'react'
 import styles from '../overview/overview.module.css'
 
@@ -14,6 +15,7 @@ export default function ReceiptsLayout({ children }: { children: ReactNode }) {
           <Link href="/admin/overview">Overview</Link>
           <Link href="/admin/users">Users</Link>
           <Link href="/admin/shipments">Shipments</Link>
+          <AlertsNavLink />
           <Link href="/admin/receipts" aria-current="page" className={styles.selected}>Receipts</Link>
           <Link href="/admin/transactions">Transactions</Link>
           <Link href="/admin/signup-requests">Signup requests</Link>

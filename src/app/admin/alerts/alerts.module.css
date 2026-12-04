@@ -1,0 +1,14 @@
+.badge { margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: #f5c04a; color: #111; font-size: 11px; font-weight: 700; }
+.alert { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 10px; padding: 12px 0; }
+.alert h2 { margin: 0 0 5px; }
+.alert small { margin-top: 4px; }
+.severity { font-size: 11px; padding: 2px 7px; border-radius: 999px; text-transform: capitalize; }
+.high { background: #ffe4d8; color: #842b09; }
+.medium { background: #fff3d3; color: #694600; }
+.low { background: #f6f6f6; color: #555; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.button { display: inline-block; border: 1px solid #e8e8e8; border-radius: 8px; padding: 7px 10px; background: white; color: #111; font: inherit; cursor: pointer; text-decoration: none; }
+.button:disabled { color: #555; cursor: wait; }
+.dialog { width: min(420px, calc(100% - 32px)); border: 1px solid #e8e8e8; border-radius: 16px; padding: 18px; }
+.dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.dialog form { margin-top: 14px; }

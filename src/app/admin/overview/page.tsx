@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { AlertsNavLink } from '../alerts/nav-link'
 import { requireSuperAdmin } from '../../../lib/auth/account'
 import { naira } from '../../../lib/receipts/fields'
 import { shipmentDate, stageLabels, isStage } from '../../../lib/shipments/stages'
@@ -35,6 +36,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
         <nav aria-label="Admin navigation">
           <Link href="/admin/overview" aria-current="page" className={styles.selected}>Overview</Link>
           <Link href="/admin/users">Users</Link>
+          <AlertsNavLink />
           <Link href="/admin/shipments">Shipments</Link>
           <Link href="/admin/receipts">Receipts</Link>
           <Link href="/admin/transactions">Transactions</Link>

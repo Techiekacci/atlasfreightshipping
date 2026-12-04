@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { AlertsNavLink } from '../alerts/nav-link'
 import { requireSuperAdmin } from '../../../lib/auth/account'
 import { shipmentDate } from '../../../lib/shipments/stages'
 import shell from '../overview/overview.module.css'
@@ -26,6 +27,7 @@ export default async function SignupRequestsPage({ searchParams }: { searchParam
           <Link href="/admin/overview">Overview</Link>
           <Link href="/admin/users">Users</Link>
           <Link href="/admin/shipments">Shipments</Link>
+          <AlertsNavLink />
           <Link href="/admin/receipts">Receipts</Link>
           <Link href="/admin/transactions">Transactions</Link>
           <Link href="/admin/signup-requests" aria-current="page" className={shell.selected}>Signup requests</Link>
