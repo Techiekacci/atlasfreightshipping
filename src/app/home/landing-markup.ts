@@ -172,8 +172,8 @@ export const landingMarkup = String.raw`
           <!-- Shipment tracking card -->
           <div id="heroWidget" class="w-full lg:w-[445px] glass-widget rounded-[22px] p-4 sm:p-5 text-white shrink-0">
 
-            <h2 class="text-lg font-semibold mb-4">Tracking</h2>
-                        <form method="get" action="/track" class="space-y-3">
+            <h2 class="text-lg font-semibold mb-4">Track your shipment</h2>
+            <form method="get" action="/track" class="space-y-3">
               <div class="glass-input rounded-xl px-3.5 py-3 flex items-center gap-3">
                 <svg class="w-4 h-4 text-uthao-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
