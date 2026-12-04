@@ -25,6 +25,7 @@ export default async function SignupRequestsPage({ searchParams }: { searchParam
         <Link href="/admin/overview" className={shell.brand}>Atlas<b>Freight</b>Shipping</Link>
         <nav aria-label="Admin navigation">
           <Link href="/admin/overview">Overview</Link>
+          <Link href="/admin/activity">Live activity</Link>
           <Link href="/admin/users">Users</Link>
           <Link href="/admin/shipments">Shipments</Link>
           <AlertsNavLink />

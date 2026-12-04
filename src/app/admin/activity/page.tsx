@@ -1,0 +1,64 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { requireSuperAdmin } from '../../../lib/auth/account'
+import { AlertsNavLink } from '../alerts/nav-link'
+import shell from '../overview/overview.module.css'
+import { loadActivityData } from './data'
+import { ActivityFeed } from './activity-feed'
+import styles from './activity.module.css'
+
+export const metadata: Metadata = { title: 'Admin Live Activity', robots: { index: false, follow: false } }
+
+export default async function ActivityPage() {
+  await requireSuperAdmin()
+  const { events, rightNow } = await loadActivityData()
+
+  return (
+    <div className={shell.shell}>
+      <aside className={shell.sidebar}>
+        <Link href="/admin/overview" className={shell.brand}>Atlas<b>Freight</b>Shipping</Link>
+        <nav aria-label="Admin navigation">
+          <Link href="/admin/overview">Overview</Link>
+          <Link href="/admin/activity" aria-current="page" className={shell.selected}>Live activity</Link>
+          <AlertsNavLink />
+          <Link href="/admin/users">Users</Link>
+          <Link href="/admin/shipments">Shipments</Link>
+          <Link href="/admin/receipts">Receipts</Link>
+          <Link href="/admin/transactions">Transactions</Link>
+          <Link href="/admin/signup-requests">Signup requests</Link>
+          <Link href="/admin/create-account">Create account</Link>
+        </nav>
+      </aside>
+
+      <main className={shell.main}>
+        <header className={shell.header}>
+          <div>
+            <h1>Live activity</h1>
+            <p className={styles.subtitle}>Real-time stream of logins, receipts, shipment updates, top-ups, and admin actions.</p>
+          </div>
+        </header>
+
+        <section className={styles.metrics} aria-label="Right now">
+          <div className={styles.metricCard}>
+            <span className={styles.metricLabel}>Users online (15m)</span>
+            <strong className={styles.metricValue}>{rightNow.usersOnline}</strong>
+          </div>
+          <div className={styles.metricCard}>
+            <span className={styles.metricLabel}>Receipts today</span>
+            <strong className={styles.metricValue}>{rightNow.receiptsToday}</strong>
+          </div>
+          <div className={styles.metricCard}>
+            <span className={styles.metricLabel}>Updates last hour</span>
+            <strong className={styles.metricValue}>{rightNow.updatesLastHour}</strong>
+          </div>
+          <div className={styles.metricCard}>
+            <span className={styles.metricLabel}>Pending top-ups</span>
+            <strong className={styles.metricValue}>{rightNow.pendingTopups}</strong>
+          </div>
+        </section>
+
+        <ActivityFeed initialEvents={events} />
+      </main>
+    </div>
+  )
+}

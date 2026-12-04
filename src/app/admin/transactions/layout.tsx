@@ -13,6 +13,7 @@ export default function TransactionsLayout({ children }: { children: ReactNode }
         <Link href="/admin/overview" className={styles.brand}>Atlas<b>Freight</b>Shipping</Link>
         <nav aria-label="Admin navigation">
           <Link href="/admin/overview">Overview</Link>
+          <Link href="/admin/activity">Live activity</Link>
           <Link href="/admin/users">Users</Link>
           <Link href="/admin/shipments">Shipments</Link>
           <AlertsNavLink />
