@@ -3,26 +3,13 @@
 import { redirect } from 'next/navigation'
 import { getActiveAccount } from '../../lib/auth/account'
 import { emailField, field, validEmail, validNewPassword, type FormState } from '../../lib/auth/fields'
+import { allowAuthAttempt, recordLoginActivity } from '../../lib/auth/security'
+import { signIn } from '../../lib/auth/sign-in'
 import { createSupabaseServiceClient } from '../../lib/supabase/server'
 import { createSupabaseSessionClient } from '../../lib/supabase/session'
 
 export async function login(_state: FormState, form: FormData): Promise<FormState> {
-  const email = emailField(form)
-  const password = field(form, 'password')
-  const invalid = { error: 'The email or password is incorrect, or the account is unavailable.' }
-  if (!validEmail(email) || !password || password.length > 1024) return invalid
-
-  const client = await createSupabaseSessionClient(true)
-  const { error } = await client.auth.signInWithPassword({ email, password })
-  if (error) return invalid
-
-  const account = await getActiveAccount(true)
-  if (!account) {
-    await client.auth.signOut({ scope: 'local' })
-    return invalid
-  }
-
-  redirect(account.must_change_password ? '/change-password' : '/account')
+  return signIn(form, false)
 }
 
 export async function changePassword(_state: FormState, form: FormData): Promise<FormState> {
@@ -52,6 +39,8 @@ export async function changePassword(_state: FormState, form: FormData): Promise
     return { error: 'Your password changed, but account activation must be retried. Use the new password as your current password.' }
   }
 
+  if (account.role === 'super_admin') redirect('/admin/access/verify')
+  await recordLoginActivity('login', account.email, account.id)
   redirect('/account')
 }
 
@@ -63,6 +52,7 @@ export async function submitSignup(_state: FormState, form: FormData): Promise<F
   if (!name || name.length > 120 || !phone || phone.length > 32 || !validEmail(email) || message.length > 2000) {
     return { error: 'Check your name, phone, email, and message.' }
   }
+  if (!await allowAuthAttempt('signup', email)) return { error: 'Too many signup requests. Try again later.' }
 
   const { error } = await createSupabaseServiceClient()
     .from('signup_requests')
@@ -71,7 +61,9 @@ export async function submitSignup(_state: FormState, form: FormData): Promise<F
 }
 
 export async function logout() {
+  const account = await getActiveAccount(true)
   const client = await createSupabaseSessionClient(true)
-  await client.auth.signOut({ scope: 'local' })
-  redirect('/login')
+  const { error } = await client.auth.signOut({ scope: 'local' })
+  if (!error && account) await recordLoginActivity('logout', account.email, account.id)
+  redirect(account?.role === 'super_admin' ? '/admin/access' : '/login')
 }

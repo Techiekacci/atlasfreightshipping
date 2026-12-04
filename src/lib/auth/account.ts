@@ -28,11 +28,26 @@ export async function requireAccount(writable = false, page: AccountPath = '/acc
   const account = await getActiveAccount(writable, page)
   if (!account) redirect('/login')
   if (account.must_change_password) redirect('/change-password')
+  if (account.role === 'super_admin') await requireAdminMfa(writable)
   return account
 }
 
 export async function requireSuperAdmin(writable = false) {
-  const account = await requireAccount(writable, '/admin/create-account')
-  if (account.role !== 'super_admin') notFound()
+  const account = await getActiveAccount(writable, '/admin/create-account')
+  if (!account || account.role !== 'super_admin') notFound()
+  if (account.must_change_password) redirect('/change-password')
+  await requireAdminMfa(writable)
   return account
+}
+
+export async function hasAdminMfa(writable = false) {
+  const client = await createSupabaseSessionClient(writable)
+  const { data, error } = await client.auth.getClaims()
+  if (error || data?.claims.aal !== 'aal2') return false
+  const assurance = await client.auth.mfa.getAuthenticatorAssuranceLevel()
+  return !assurance.error && assurance.data.nextLevel === 'aal2'
+}
+
+async function requireAdminMfa(writable: boolean) {
+  if (!await hasAdminMfa(writable)) redirect('/admin/access/verify')
 }
