@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+.screen {
+  background: white;
+  color: #111;
+  font-family: Manrope, Arial, sans-serif;
+  margin: 24px auto;
+  max-width: 720px;
+  padding: 0 16px;
+}
+
+.screen * { box-sizing: border-box; }
+.screen h1 { margin-bottom: 8px; }
+.screen h1 + p { color: #555; margin-top: 0; }
+
+.card {
+  background: white;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.wide { grid-column: 1 / -1; }
+
+.card label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  gap: 6px;
+}
+
+.screen input, .screen textarea, .button {
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  font: inherit;
+  padding: 10px 12px;
+}
+
+.screen input, .screen textarea { width: 100%; }
+.screen textarea { resize: vertical; }
+
+.button {
+  background: #f04a12;
+  border-color: #f04a12;
+  color: #111;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.button:disabled { cursor: wait; opacity: .65; }
+.error { color: #9b2317; }
+
+.dialog {
+  background: white;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+  max-width: min(360px, calc(100% - 32px));
+  padding: 20px;
+  text-align: center;
+}
+
+.dialog::backdrop { background: rgb(0 0 0 / 45%); }
+
+@media (max-width: 520px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
