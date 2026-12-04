@@ -328,7 +328,8 @@ export const landingMarkup = String.raw`
 
     <!-- ==================== TRUSTED PARTNERS STRIP ==================== -->
     <section class="py-12 sm:py-16 px-5 max-w-6xl mx-auto text-center">
-      <p class="text-xs sm:text-sm font-medium text-slate-500 tracking-wide mb-8 sm:mb-10">Example maritime partner network</p>
+      <p class="text-xs sm:text-sm font-medium text-slate-500 tracking-wide mb-8 sm:mb-10">Package pickup, road transport, sea freight, and final delivery</p>
+      <p class="text-xs text-slate-500 mb-4">Example logistics partner network</p>
 
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 items-center justify-items-center gap-8 sm:gap-10 text-slate-800">
         <!-- Ferrari Wordmark -->
@@ -384,15 +385,15 @@ export const landingMarkup = String.raw`
           </span>
 
           <h2 class="text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.18] text-slate-900">
-            Navigate global trade with trusted ocean logistics
+            Package delivery and freight logistics
           </h2>
 
           <p class="text-sm sm:text-[15px] leading-relaxed text-slate-500">
-            Need to optimize production or deliver time-critical goods? Ocean Contract ensures a smoother supply chain with flexible setup, clear insights, and reliable global delivery.
+            We move packages by van and truck, from pickup through the final delivery. Sea freight is also available for shipments that need it.
           </p>
 
           <p class="text-sm sm:text-[15px] leading-relaxed text-slate-500">
-            Ocean Contract provides you with access to real-time data on all your ocean lanes with its Allocation Portal.
+            Use the tracking number on your receipt to see where your shipment is in its journey.
           </p>
 
           <div class="pt-3">
@@ -415,18 +416,18 @@ export const landingMarkup = String.raw`
         <div class="lg:col-span-7">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 h-auto sm:h-[430px]">
 
-            <!-- Left Tall Card: Aerial Top-Down Container Ship in Deep Ocean -->
+            <!-- Road delivery photo -->
             <div class="relative rounded-[20px] overflow-hidden h-[280px] sm:h-full group shadow-md">
               <img
-                src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=85"
-                alt="Aerial view of cargo vessel slicing through deep blue ocean"
+                src="/logistics-van-loading.webp"
+                alt="Logistics workers loading packages into a delivery van" style="object-position: 74% center"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
 
               />
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent opacity-80"></div>
               <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white text-xs">
-                <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md">Deep-Sea Lanes</span>
-                <span class="font-medium text-white/90">140+ Ports</span>
+                <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md">Road Delivery</span>
+                <span class="font-medium text-white/90">Parcel Pickup</span>
               </div>
             </div>
 
@@ -448,7 +449,7 @@ export const landingMarkup = String.raw`
                     <span>ISO 40' HC</span>
                   </div>
                   <div class="text-center my-auto">
-                    <span class="text-white font-bold text-3xl sm:text-4xl tracking-tight">uthao</span>
+                    <span class="text-white font-bold text-3xl sm:text-4xl tracking-tight">Atlas</span>
                   </div>
                   <div class="h-1 w-12 bg-uthao-gold rounded-full mx-auto"></div>
                 </div>
@@ -464,8 +465,8 @@ export const landingMarkup = String.raw`
                 />
                 <div class="absolute inset-0 bg-gradient-to-tr from-slate-950/55 via-transparent to-transparent"></div>
                 <div class="absolute bottom-3 left-3.5 text-white">
-                  <p class="text-xs font-medium">MV AtlasFreightShipping Meridian</p>
-                  <p class="text-[11px] text-white/75">24,000 TEU Ultra-Large Vessel</p>
+                  <p class="text-xs font-medium">Sea Freight</p>
+                  <p class="text-[11px] text-white/75">Ocean transport for cargo</p>
                 </div>
               </div>
 
@@ -488,7 +489,7 @@ export const landingMarkup = String.raw`
             </h2>
           </div>
           <p class="text-sm text-slate-500 max-w-md">
-            From guaranteed vessel space commitments to automated customs clearance, every link is synchronized in real time.
+            Vans and trucks handle parcel pickups and deliveries. Sea freight connects shipments that travel by ocean.
           </p>
         </div>
 
@@ -536,16 +537,16 @@ export const landingMarkup = String.raw`
             <div>
               <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-5">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18m0-18l-3 3m3-3l3 3m-3 15l-3-3m3 3l3-3M3 12h18M3 12l3-3m-3 3l3 3m15-3l-3-3m3 3l-3 3" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2 6h13v11H2zM15 10h4l3 4v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
                 </svg>
               </div>
-              <h3 class="text-lg font-semibold text-slate-900 mb-2">Cold Chain & Reefer</h3>
+              <h3 class="text-lg font-semibold text-slate-900 mb-2">Road Transport & Parcel Delivery</h3>
               <p class="text-sm text-slate-500 leading-relaxed">
-                IoT-monitored refrigerated containers maintaining -30°C to +30°C precision with satellite humidity alerts for pharma and perishables.
+                Vans and trucks move packages from pickup through local and regional delivery.
               </p>
             </div>
-            <button type="button" data-home-action="openBookingModal" data-home-value="Cold Chain Reefer" class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 hover:text-uthao-orange transition cursor-pointer">
-              <span>Book Reefer Slot</span>
+            <button type="button" data-home-action="openBookingModal" data-home-value="Road Transport & Parcel Delivery" class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 hover:text-uthao-orange transition cursor-pointer">
+              <span>Request road shipping</span>
               <span>↗</span>
             </button>
           </div>
@@ -880,13 +881,13 @@ export const landingMarkup = String.raw`
               <span class="text-white font-semibold text-xl tracking-tight">AtlasFreightShipping</span>
             </a>
             <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Global ocean cargo engineered for predictability. Connecting manufacturers, automotive leaders, and enterprises across 140+ international seaports.
+              Package pickup, road transport, sea freight, and final delivery. Track your shipment with the number on your receipt.
             </p>
 
             <!-- Newsletter Form -->
             <form method="post" data-home-submit="handleNewsletterSubmit" class="pt-2 max-w-sm">
               <label for="newsletterEmail" class="block text-xs font-medium text-slate-300 mb-2">
-                Subscribe to Maritime Market & Freight Index Updates
+                Subscribe to Shipping & Logistics Updates
               </label>
               <div class="flex gap-2">
                 <input
@@ -912,7 +913,7 @@ export const landingMarkup = String.raw`
             <p class="text-white font-semibold mb-3">Solutions</p>
             <a href="#services" class="block text-slate-400 hover:text-white transition">Ocean Contract</a>
             <a href="#allocation-portal" class="block text-slate-400 hover:text-white transition">Allocation Portal</a>
-            <a href="#services" class="block text-slate-400 hover:text-white transition">Reefer Logistics</a>
+            <a href="#services" class="block text-slate-400 hover:text-white transition">Road Transport</a>
             <a href="#services" class="block text-slate-400 hover:text-white transition">Customs Brokerage</a>
           </div>
 
@@ -926,7 +927,7 @@ export const landingMarkup = String.raw`
 
           <div class="lg:col-span-3 space-y-2.5 text-sm">
             <p class="text-white font-semibold mb-3">Company & Careers</p>
-            <a href="#service-overview" class="block text-slate-400 hover:text-white transition">About AtlasFreightShipping Maritime</a>
+            <a href="#service-overview" class="block text-slate-400 hover:text-white transition">About AtlasFreightShipping</a>
             <a href="#trade-lanes" class="block text-slate-400 hover:text-white transition">Green Fuel Initiative</a>
             <button type="button" data-home-action="openBookingModal" data-home-value="Maritime Careers Inquiry" class="text-left text-slate-400 hover:text-white transition flex items-center gap-2 cursor-pointer">
               <span>Careers at Sea & Shore</span>
@@ -936,7 +937,7 @@ export const landingMarkup = String.raw`
         </div>
 
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 AtlasFreightShipping Maritime Logistics Group. All rights reserved.</p>
+          <p>© 2026 AtlasFreightShipping. All rights reserved.</p>
           <div class="flex items-center gap-6"><a href="/login" class="hover:text-slate-300 transition">Log in</a>
 
 
@@ -1014,7 +1015,7 @@ export const landingMarkup = String.raw`
             <select id="bookingServiceType" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-uthao-orange">
               <option value="Ocean Contract FCL/LCL">Ocean Contract (FCL / LCL)</option>
               <option value="Allocation Portal Onboarding">Allocation Portal Onboarding</option>
-              <option value="Cold Chain Reefer">Cold Chain & Reefer</option>
+              <option value="Road Transport & Parcel Delivery">Road Transport & Parcel Delivery</option>
               <option value="Customs & Port Clearance">Customs & Port Clearance</option>
               <option value="Maritime Careers Inquiry">Maritime Careers Inquiry</option>
             </select>
