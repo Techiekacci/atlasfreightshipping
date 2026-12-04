@@ -164,11 +164,6 @@ export const landingMarkup = String.raw`
 
           <!-- Left Headline Block -->
           <div class="max-w-xl text-white">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-nav text-xs sm:text-[13px] font-medium text-white/95 mb-5">
-              <span class="w-1.5 h-1.5 rounded-full bg-uthao-gold animate-pulse"></span>
-              <span>Unmatched Worldwide Reach</span>
-            </div>
-
             <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-light tracking-[-0.025em] leading-[1.1] text-white drop-shadow-sm">
               Global ocean cargo <br class="hidden sm:inline" />
               – Efficient, on time <br class="hidden sm:inline" />

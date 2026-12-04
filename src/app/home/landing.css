@@ -2627,12 +2627,15 @@ video {
     }
 
     .hero-gradient {
-      background: linear-gradient(
-        180deg,
-        rgba(10, 32, 62, 0.45) 0%,
-        rgba(12, 36, 68, 0.18) 38%,
-        rgba(8, 22, 44, 0.72) 100%
-      );
+      background:
+        linear-gradient(90deg, rgb(8 22 44 / 40%), transparent 80%),
+        linear-gradient(180deg, rgb(10 32 62 / 45%), rgb(12 36 68 / 30%) 38%, rgb(8 22 44 / 72%));
+    }
+
+    @media (max-width: 1023px) {
+      .hero-gradient {
+        background: linear-gradient(180deg, rgb(10 32 62 / 45%), rgb(8 22 44 / 60%) 40%, rgb(8 22 44 / 72%));
+      }
     }
 
     /* Container Ribbed Texture Accent */
