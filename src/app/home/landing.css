@@ -2727,11 +2727,11 @@ video {
     .reviews-summary {
       margin-top: 1rem;
       color: #475569;
-      font-size: .8125rem;
+      font-size: 1rem;
     }
 
-    .reviews-summary + .reviews-summary { margin-top: .25rem; }
-    .reviews-summary-star { color: #f6c945; }
+    .reviews-summary strong { color: #0b1f3a; font-size: 1.125em; }
+    .reviews-summary-star { color: #f6c945; font-size: 1.25em; }
 
     .reviews-layout {
       display: grid;
@@ -2903,7 +2903,7 @@ video {
     @media (max-width: 767px) {
       .reviews-heading { margin-bottom: 1.75rem; }
       .reviews-heading h2 { font-size: 1.75rem; line-height: 1.18; }
-      .reviews-summary { font-size: .75rem; }
+      .reviews-summary { font-size: .9375rem; }
       .reviews-layout { gap: 1rem; }
       .reviews-side { display: flex; align-items: center; justify-content: center; gap: .75rem; }
       .reviews-quote { width: 28px; margin-bottom: 0; }

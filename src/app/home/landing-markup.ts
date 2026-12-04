@@ -516,7 +516,6 @@ export const landingMarkup = String.raw`
         <header class="reviews-heading">
           <h2 id="testimonials-title">Customer Reviews <strong>from Pickup to Delivery</strong></h2>
           <p class="reviews-summary"><span class="reviews-summary-star" aria-hidden="true">&#9733;</span> <strong>${reviewRating}/5</strong> from ${customerReviews.length} reviews</p>
-          <p class="reviews-summary">Illustrative portraits</p>
         </header>
 
         <div class="reviews-layout">
