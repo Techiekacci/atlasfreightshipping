@@ -1,33 +1,33 @@
 // Fictional review content for previewing the review layout.
 const demoReviews = [
-  [5, 'I sent a birthday gift to my sister. When it went out for delivery, I texted her to keep an eye out.'],
-  [4, 'I have a small online shop. When a customer asked about her order, I could give her the pickup time straight from the tracking page.'],
-  [5, 'We sent three boxes to our other office. I forwarded the tracking number so the team there could check the shipment themselves.'],
-  [5, 'I sent school supplies to my nephew. It was a relief to see the parcel marked delivered.'],
-  [4, 'The tracking page showed when the location was last recorded. That helped when my brother asked if the parcel had reached his town.'],
-  [5, 'I scanned the QR code while leaving the pickup point. It opened the right shipment straight away.'],
-  [5, 'I packed some clothes for my mum and checked the same link from pickup until they arrived.'],
-  [4, 'I checked my shipment on the bus. The status was right at the top, which was all I needed.'],
-  [5, 'I was sending a gift to a friend. I gave her the tracking number so she could follow it without waiting for me to check.'],
-  [4, 'There was an estimated date on my shipment, so I could give the person receiving it a day to plan around.'],
-  [5, 'I checked twice in the afternoon and could tell from the timestamps whether anything had changed.'],
-  [5, 'I was away the day the box arrived. Seeing it marked delivered let me know when to ask my neighbour to bring it inside.'],
-  [4, 'I needed to know if a return had been picked up. The progress steps showed it before I had to dig into the timeline.'],
-  [5, 'I kept the receipt for a box I sent by road. When my dad asked about it, I had the tracking number to hand.'],
-  [5, 'I had two parcels going out that week. The description on the tracking page helped me recognise which one I had opened.'],
-  [4, 'When someone at work asked when we sent the box, I could look up the pickup date in the timeline.'],
-  [5, 'I checked the freight status before telling the receiving team what to expect. We could all refer to the same update.'],
-  [4, 'I checked the location and timestamp before passing an update to my customer. It was clear how recent the information was.'],
-  [5, 'I sent product swatches to a colleague. Sharing the tracking number saved us a string of messages asking where the box was.'],
-  [4, 'I still had the printed ticket when I was out. Scanning it was easier than typing the number from my phone.'],
-  [5, 'This was my first parcel shipment. The stage labels made it easy to tell the difference between picked up and out for delivery.'],
-  [5, 'I sent a spare part to a branch office. I could see the delivery update before the team there got back to me.'],
-  [4, 'We needed the delivery date for an order record. I went back to the timeline and found it without having to ask around.'],
+  ['Olivia Bennett', 5, 'I sent a birthday gift to my sister. When it went out for delivery, I texted her to keep an eye out.'],
+  ['Alex Carter', 4, 'I have a small online shop. When a customer asked about her order, I could give her the pickup time straight from the tracking page.'],
+  ['Charlotte Hayes', 5, 'We sent three boxes to our other office. I forwarded the tracking number so the team there could check the shipment themselves.'],
+  ['Jordan Taylor', 5, 'I sent school supplies to my nephew. It was a relief to see the parcel marked delivered.'],
+  ['Amelia Brooks', 4, 'The tracking page showed when the location was last recorded. That helped when my brother asked if the parcel had reached his town.'],
+  ['Morgan Reed', 5, 'I scanned the QR code while leaving the pickup point. It opened the right shipment straight away.'],
+  ['Taylor Brooks', 5, 'I packed some clothes for my mum and checked the same link from pickup until they arrived.'],
+  ['Sophia Turner', 4, 'I checked my shipment on the bus. The status was right at the top, which was all I needed.'],
+  ['Eleanor Clarke', 5, 'I was sending a gift to a friend. I gave her the tracking number so she could follow it without waiting for me to check.'],
+  ['Casey Bennett', 4, 'There was an estimated date on my shipment, so I could give the person receiving it a day to plan around.'],
+  ['Hannah Collins', 5, 'I checked twice in the afternoon and could tell from the timestamps whether anything had changed.'],
+  ['Riley Parker', 5, 'I was away the day the box arrived. Seeing it marked delivered let me know when to ask my neighbour to bring it inside.'],
+  ['Grace Sullivan', 4, 'I needed to know if a return had been picked up. The progress steps showed it before I had to dig into the timeline.'],
+  ['Quinn Mercer', 5, 'I kept the receipt for a box I sent by road. When my dad asked about it, I had the tracking number to hand.'],
+  ['Chloe Parker', 5, 'I had two parcels going out that week. The description on the tracking page helped me recognise which one I had opened.'],
+  ['Avery Collins', 4, 'When someone at work asked when we sent the box, I could look up the pickup date in the timeline.'],
+  ['Abigail Foster', 5, 'I checked the freight status before telling the receiving team what to expect. We could all refer to the same update.'],
+  ['Cameron Hayes', 4, 'I checked the location and timestamp before passing an update to my customer. It was clear how recent the information was.'],
+  ['Emily Carter', 5, 'I sent product swatches to a colleague. Sharing the tracking number saved us a string of messages asking where the box was.'],
+  ['Drew Foster', 4, 'I still had the printed ticket when I was out. Scanning it was easier than typing the number from my phone.'],
+  ['Victoria Reed', 5, 'This was my first parcel shipment. The stage labels made it easy to tell the difference between picked up and out for delivery.'],
+  ['Jamie Turner', 5, 'I sent a spare part to a branch office. I could see the delivery update before the team there got back to me.'],
+  ['Natalie Brooks', 4, 'We needed the delivery date for an order record. I went back to the timeline and found it without having to ask around.'],
 ] as const
 
-const demoRating = (demoReviews.reduce((sum, [rating]) => sum + rating, 0) / demoReviews.length).toFixed(1)
+const demoRating = (demoReviews.reduce((sum, [, rating]) => sum + rating, 0) / demoReviews.length).toFixed(1)
 
-const demoReviewCards = demoReviews.map(([rating, quote], index) => `
+const demoReviewCards = demoReviews.map(([name, rating, quote], index) => `
             <li class="reviews-item"${index === 0 ? '' : ' hidden'}>
               <div class="reviews-card">
                 <p>${quote}</p>
@@ -35,7 +35,7 @@ const demoReviewCards = demoReviews.map(([rating, quote], index) => `
               </div>
               <div class="reviews-profile">
                 <span class="reviews-avatar" aria-hidden="true" style="background-position: ${(index % 6) * 20}% ${Math.floor(index / 6) * 100 / 3}%"></span>
-                <span>Demo reviewer ${index + 1}</span>
+                <span>${name}</span>
               </div>
             </li>`).join('')
 
