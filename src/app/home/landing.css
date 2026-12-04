@@ -2737,12 +2737,13 @@ video {
       color: #154273;
       font-family: Georgia, serif;
       font-size: 4.5rem;
-      line-height: .85;
+      font-weight: 900;
+      line-height: .72;
     }
 
     .reviews-intro {
       font-size: 1.3rem;
-      font-weight: 600;
+      font-weight: 800;
       line-height: 1.2;
     }
 
@@ -2754,13 +2755,20 @@ video {
     }
 
     .reviews-controls button {
-      width: 44px;
+      display: grid;
+      flex: 0 0 44px;
       height: 44px;
+      place-items: center;
+      padding: 0;
       border: 1px solid #cbd5e1;
       border-radius: 50%;
       background: #fff;
-      font-size: 1.15rem;
+      color: #0b1f3a;
       cursor: pointer;
+    }
+
+    .reviews-controls button:hover:not(:disabled) {
+      background: #e6eef8;
     }
 
     .reviews-controls button:disabled {
@@ -2769,7 +2777,8 @@ video {
     }
 
     #reviewsProgress {
-      min-width: 6rem;
+      min-width: 0;
+      white-space: nowrap;
       color: #475569;
       font-size: .75rem;
       text-align: center;
@@ -2820,15 +2829,14 @@ video {
     }
 
     .reviews-avatar {
-      display: grid;
       width: 40px;
       height: 40px;
       flex-shrink: 0;
-      place-items: center;
       border-radius: 50%;
-      background: #dbe6f3;
-      color: #0b1f3a;
-      font-size: .75rem;
+      background-color: #dbe6f3;
+      background-image: url('/review-portraits.webp');
+      background-size: 600% 400%;
+      background-repeat: no-repeat;
     }
 
     @media (min-width: 768px) {

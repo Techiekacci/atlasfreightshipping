@@ -1,38 +1,38 @@
 // Fictional review content for previewing the review layout.
 const sampleReviews = [
-  ['AM', 5, 'I used the tracking number on my receipt to follow the parcel through delivery.'],
-  ['TO', 4, 'The tracking timeline made it easy to check when the parcel was picked up.'],
-  ['NE', 5, 'The freight paperwork and tracking number were easy to keep together.'],
-  ['AO', 5, 'I sent a box to my family and could see when it was out for delivery.'],
-  ['ZI', 4, 'The last recorded location helped me answer a question about where my parcel was.'],
-  ['LF', 5, 'I scanned the QR code on the ticket and opened the shipment details right away.'],
-  ['ON', 5, 'I knew when the package had been picked up and when it reached its destination.'],
-  ['CE', 4, 'The shipment page was easy to read on my phone.'],
-  ['TA', 5, 'I shared the tracking number with the recipient so we could both follow the parcel.'],
-  ['KS', 4, 'The estimated delivery date helped me plan when to collect the package.'],
-  ['DO', 5, 'The update times made it clear which shipment milestone was the most recent.'],
-  ['ME', 5, 'I could check whether my parcel had been delivered while I was away.'],
-  ['JA', 4, 'The progress stages gave me a quick overview before I opened the timeline.'],
-  ['SI', 5, 'It was simple to check the status of a road shipment from the receipt.'],
-  ['NU', 5, 'I liked being able to see the package details alongside the tracking updates.'],
-  ['EO', 4, 'The pickup and delivery entries were easy to find in the shipment history.'],
-  ['LC', 5, 'I checked the freight status before making arrangements at the receiving end.'],
-  ['RA', 4, 'The latest location and update time answered what I needed to know.'],
-  ['OB', 5, 'Having a tracking number made it easier to coordinate the handoff with my recipient.'],
-  ['SE', 4, 'The QR code saved me from typing the tracking number on my phone.'],
-  ['MO', 5, 'The delivery stages helped me understand what to expect after pickup.'],
-  ['AF', 5, 'I could see when our shipment was delivered without asking the recipient to check.'],
-  ['IJ', 4, 'The shipment timeline was useful when I needed to review the delivery dates later.'],
+  [5, 'I sent a birthday gift to my sister. When it went out for delivery, I texted her to keep an eye out.'],
+  [4, 'I have a small online shop. When a customer asked about her order, I could give her the pickup time straight from the tracking page.'],
+  [5, 'We sent three boxes to our other office. I forwarded the tracking number so the team there could check the shipment themselves.'],
+  [5, 'I sent school supplies to my nephew. It was a relief to see the parcel marked delivered.'],
+  [4, 'The tracking page showed when the location was last recorded. That helped when my brother asked if the parcel had reached his town.'],
+  [5, 'I scanned the QR code while leaving the pickup point. It opened the right shipment straight away.'],
+  [5, 'I packed some clothes for my mum and checked the same link from pickup until they arrived.'],
+  [4, 'I checked my shipment on the bus. The status was right at the top, which was all I needed.'],
+  [5, 'I was sending a gift to a friend. I gave her the tracking number so she could follow it without waiting for me to check.'],
+  [4, 'There was an estimated date on my shipment, so I could give the person receiving it a day to plan around.'],
+  [5, 'I checked twice in the afternoon and could tell from the timestamps whether anything had changed.'],
+  [5, 'I was away the day the box arrived. Seeing it marked delivered let me know when to ask my neighbour to bring it inside.'],
+  [4, 'I needed to know if a return had been picked up. The progress steps showed it before I had to dig into the timeline.'],
+  [5, 'I kept the receipt for a box I sent by road. When my dad asked about it, I had the tracking number to hand.'],
+  [5, 'I had two parcels going out that week. The description on the tracking page helped me recognise which one I had opened.'],
+  [4, 'When someone at work asked when we sent the box, I could look up the pickup date in the timeline.'],
+  [5, 'I checked the freight status before telling the receiving team what to expect. We could all refer to the same update.'],
+  [4, 'I checked the location and timestamp before passing an update to my customer. It was clear how recent the information was.'],
+  [5, 'I sent samples to a colleague. Sharing the tracking number saved us a string of messages asking where the box was.'],
+  [4, 'I still had the printed ticket when I was out. Scanning it was easier than typing the number from my phone.'],
+  [5, 'This was my first parcel shipment. The stage labels made it easy to tell the difference between picked up and out for delivery.'],
+  [5, 'I sent a spare part to a branch office. I could see the delivery update before the team there got back to me.'],
+  [4, 'We needed the delivery date for an order record. I went back to the timeline and found it without having to ask around.'],
 ] as const
 
-const sampleReviewCards = sampleReviews.map(([initials, rating, quote], index) => `
+const sampleReviewCards = sampleReviews.map(([rating, quote], index) => `
             <li class="reviews-item"${index === 0 ? '' : ' hidden'}>
               <div class="reviews-card">
                 <p>${quote}</p>
                 <span class="reviews-rating" role="img" aria-label="Sample rating: ${rating} out of 5 stars">${'&#9733;'.repeat(rating)}${'&#9734;'.repeat(5 - rating)}</span>
               </div>
               <div class="reviews-profile">
-                <span class="reviews-avatar" aria-hidden="true">${initials}</span>
+                <span class="reviews-avatar" aria-hidden="true" style="background-position: ${(index % 6) * 20}% ${Math.floor(index / 6) * 100 / 3}%"></span>
                 <span>Sample reviewer ${index + 1}</span>
               </div>
             </li>`).join('')
@@ -515,7 +515,7 @@ export const landingMarkup = String.raw`
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <header class="reviews-heading">
           <h2 id="testimonials-title">Customer Reviews <strong>from Pickup to Delivery</strong></h2>
-          <p id="reviews-note">Layout preview. These sample reviews and ratings are fictional.</p>
+          <p id="reviews-note">Layout preview. The reviews, ratings, and profile portraits are fictional.</p>
         </header>
 
         <div class="reviews-layout">
@@ -523,9 +523,13 @@ export const landingMarkup = String.raw`
             <span aria-hidden="true" class="reviews-quote">&#8220;</span>
             <h3 class="reviews-intro">What our customers are saying</h3>
             <div class="reviews-controls">
-              <button id="reviewsPrevious" type="button" data-home-action="page-reviews" data-home-value="previous" aria-label="Previous reviews" aria-controls="reviewCards" disabled>&larr;</button>
+              <button id="reviewsPrevious" type="button" data-home-action="page-reviews" data-home-value="previous" aria-label="Previous reviews" aria-controls="reviewCards" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+              </button>
               <span id="reviewsProgress" aria-live="polite"></span>
-              <button id="reviewsNext" type="button" data-home-action="page-reviews" data-home-value="next" aria-label="Next reviews" aria-controls="reviewCards" disabled>&rarr;</button>
+              <button id="reviewsNext" type="button" data-home-action="page-reviews" data-home-value="next" aria-label="Next reviews" aria-controls="reviewCards" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+              </button>
             </div>
           </div>
 
