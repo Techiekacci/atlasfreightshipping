@@ -435,22 +435,37 @@ export const landingMarkup = String.raw`
           </div>
           <a href="/track" class="self-start lg:self-auto shrink-0 bg-uthao-gold hover:bg-uthao-goldHover text-slate-950 font-semibold text-sm px-5 py-2.5 rounded-full transition">Track a shipment</a>
         </div>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none pt-6">
-          <li class="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <h3 class="text-base font-semibold text-white">Delivery progress</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">See the current stage and what comes next, from pickup to delivery.</p>
+        <ul class="grid grid-cols-2 gap-3 sm:gap-4 pt-6">
+          <li class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-5">
+            <svg class="w-5 h-5 text-uthao-gold mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 15 5-5 4 4 7-7m-5 0h5v5" />
+            </svg>
+            <h3 class="text-sm sm:text-base font-semibold text-white">Delivery progress</h3>
+            <p class="mt-1 text-xs sm:text-sm leading-relaxed text-slate-300">See the current stage.</p>
           </li>
-          <li class="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <h3 class="text-base font-semibold text-white">Last recorded location</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">Check where your parcel was last recorded and when it was updated.</p>
+          <li class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-5">
+            <svg class="w-5 h-5 text-uthao-gold mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z" />
+              <circle cx="12" cy="10" r="2" />
+            </svg>
+            <h3 class="text-sm sm:text-base font-semibold text-white">Last location</h3>
+            <p class="mt-1 text-xs sm:text-sm leading-relaxed text-slate-300">See where it was last recorded.</p>
           </li>
-          <li class="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <h3 class="text-base font-semibold text-white">Shipment timeline</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">Review completed milestones with dates, times, and locations.</p>
+          <li class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-5">
+            <svg class="w-5 h-5 text-uthao-gold mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <h3 class="text-sm sm:text-base font-semibold text-white">Shipment timeline</h3>
+            <p class="mt-1 text-xs sm:text-sm leading-relaxed text-slate-300">Review dated milestones.</p>
           </li>
-          <li class="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <h3 class="text-base font-semibold text-white">Estimated delivery</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">See the expected delivery date when one is available.</p>
+          <li class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-5">
+            <svg class="w-5 h-5 text-uthao-gold mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="14" rx="2" />
+              <path d="M8 4v4m8-4v4M4 10h16m-11 5 2 2 4-4" />
+            </svg>
+            <h3 class="text-sm sm:text-base font-semibold text-white">Delivery estimate</h3>
+            <p class="mt-1 text-xs sm:text-sm leading-relaxed text-slate-300">See the date, if available.</p>
           </li>
         </ul>
       </div>
