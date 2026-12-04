@@ -14,6 +14,17 @@ export function Landing() {
     const setHidden = (id: string, hidden: boolean) => find(id).classList.toggle('hidden', hidden)
     let dialog: HTMLElement | undefined
     let previousFocus: HTMLElement | null
+    const reviewCards = find('reviewCards')
+    const reviewsPrevious = find<HTMLButtonElement>('reviewsPrevious')
+    const reviewsNext = find<HTMLButtonElement>('reviewsNext')
+    const reviewsProgress = find<HTMLProgressElement>('reviewsProgress')
+
+    function updateReviewControls() {
+      const maxScroll = reviewCards.scrollWidth - reviewCards.clientWidth
+      reviewsPrevious.disabled = reviewCards.scrollLeft <= 1
+      reviewsNext.disabled = reviewCards.scrollLeft >= maxScroll - 1
+      reviewsProgress.value = maxScroll > 0 ? (reviewCards.scrollLeft / maxScroll) * 100 : 0
+    }
 
     function closeDropdowns(openId?: string) {
       for (const trigger of root!.querySelectorAll<HTMLElement>('[data-home-action="toggleNavDropdown"]')) {
@@ -62,6 +73,15 @@ export function Landing() {
           find('heroWidget').scrollIntoView({ behavior: 'smooth' })
           find('trackingNumberInput').focus({ preventScroll: true })
           break
+        case 'scroll-reviews': {
+          const first = reviewCards.children.item(0)
+          const second = reviewCards.children.item(1)
+          if (!first || !second) break
+          const distance = second.getBoundingClientRect().left - first.getBoundingClientRect().left
+          const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+          reviewCards.scrollBy({ left: value === 'previous' ? -distance : distance, behavior })
+          break
+        }
         case 'openBookingModal':
           find<HTMLFormElement>('bookingForm').reset()
           find<HTMLSelectElement>('bookingServiceType').value = value || 'Ocean Contract FCL/LCL'
@@ -103,10 +123,16 @@ export function Landing() {
     }
 
     root.addEventListener('submit', handleSubmit)
+    reviewCards.addEventListener('scroll', updateReviewControls, { passive: true })
+    const reviewsResize = new ResizeObserver(updateReviewControls)
+    reviewsResize.observe(reviewCards)
+    updateReviewControls()
     document.addEventListener('click', handleClick)
     document.addEventListener('keydown', handleKey)
     return () => {
       root.removeEventListener('submit', handleSubmit)
+      reviewCards.removeEventListener('scroll', updateReviewControls)
+      reviewsResize.disconnect()
       document.removeEventListener('click', handleClick)
       document.removeEventListener('keydown', handleKey)
     }

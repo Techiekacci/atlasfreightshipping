@@ -2705,6 +2705,121 @@ video {
       animation: floatSlow 5s ease-in-out infinite;
     }
 
+    .reviews {
+      padding-block: clamp(3.5rem, 8vw, 6rem);
+      background: #f3f6fa;
+      color: #0b1f3a;
+    }
+
+    .reviews-heading {
+      margin-bottom: clamp(2rem, 6vw, 4rem);
+      text-align: center;
+    }
+
+    .reviews-heading h2 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
+
+    .reviews-heading strong { display: block; }
+    .reviews-heading p { margin-top: 1rem; color: #475569; }
+
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .reviews-quote {
+      display: block;
+      color: #154273;
+      font-family: Georgia, serif;
+      font-size: 4.5rem;
+      line-height: .85;
+    }
+
+    .reviews-intro {
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .reviews-controls {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+
+    .reviews-controls button {
+      width: 44px;
+      height: 44px;
+      border: 1px solid #cbd5e1;
+      border-radius: 50%;
+      background: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    .reviews-controls button:disabled {
+      opacity: .4;
+      cursor: default;
+    }
+
+    .reviews-controls progress {
+      width: 4rem;
+      height: .35rem;
+      accent-color: #154273;
+    }
+
+    .reviews-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: min(85%, clamp(16rem, 38%, 22rem));
+      gap: 1rem;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: x mandatory;
+      padding: .5rem .25rem 1.75rem;
+    }
+
+    .reviews-track:focus-visible,
+    .reviews-controls button:focus-visible {
+      outline: 2px solid #154273;
+      outline-offset: 2px;
+    }
+
+    .reviews-card {
+      position: relative;
+      scroll-snap-align: start;
+      min-height: 10rem;
+      padding: 1.25rem;
+      border-radius: 1.25rem;
+      background: #fff;
+      box-shadow: 0 4px 14px rgb(11 31 58 / 8%);
+    }
+
+    .reviews-card::after {
+      content: '';
+      position: absolute;
+      top: calc(100% - 2px);
+      left: 1.25rem;
+      border-top: 12px solid #fff;
+      border-right: 14px solid transparent;
+    }
+
+    .reviews-card h4 { font-weight: 700; }
+    .reviews-card p { margin-top: .5rem; color: #475569; font-size: .875rem; }
+
+    @media (min-width: 768px) {
+      .reviews-layout {
+        grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+        gap: 2rem;
+      }
+    }
+
     @media (max-width: 767px) {
       header:has(#heroWidget) h1 {
         font-size: clamp(2.75rem, 10.5vw, 4.75rem);

@@ -472,12 +472,38 @@ export const landingMarkup = String.raw`
     </section>
 
     <!-- Customer testimonials -->
-    <section id="testimonials" aria-labelledby="testimonials-title" class="py-16 sm:py-20 bg-slate-950 text-white">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <h2 id="testimonials-title" class="lg:col-span-5 text-3xl sm:text-4xl font-light tracking-tight leading-tight">Customer Testimonials</h2>
-        <div class="lg:col-span-7 rounded-[24px] bg-white/5 border border-white/15 p-6 sm:p-8">
-          <span aria-hidden="true" class="block text-5xl font-semibold text-uthao-gold">&#8220;</span>
-          <p class="text-lg leading-relaxed text-slate-300">Customer stories will be shared here as they become available.</p>
+    <section id="testimonials" aria-labelledby="testimonials-title" class="reviews">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <header class="reviews-heading">
+          <h2 id="testimonials-title">Customer Reviews <strong>from Pickup to Delivery</strong></h2>
+          <p>Customer reviews will appear here as they become available.</p>
+        </header>
+
+        <div class="reviews-layout">
+          <div>
+            <span aria-hidden="true" class="reviews-quote">&#8220;</span>
+            <h3 class="reviews-intro">What our customers are saying</h3>
+            <div class="reviews-controls">
+              <button id="reviewsPrevious" type="button" data-home-action="scroll-reviews" data-home-value="previous" aria-label="Previous review card" aria-controls="reviewCards" disabled>&larr;</button>
+              <progress id="reviewsProgress" max="100" value="0" aria-label="Review cards scroll position"></progress>
+              <button id="reviewsNext" type="button" data-home-action="scroll-reviews" data-home-value="next" aria-label="Next review card" aria-controls="reviewCards" disabled>&rarr;</button>
+            </div>
+          </div>
+
+          <ul id="reviewCards" class="reviews-track" tabindex="0" aria-label="Customer review placeholders">
+            <li class="reviews-card">
+              <h4>Parcel Delivery</h4>
+              <p>Reviews about sending and receiving parcels will appear here.</p>
+            </li>
+            <li class="reviews-card">
+              <h4>Shipment Tracking</h4>
+              <p>Reviews about following shipments and receiving updates will appear here.</p>
+            </li>
+            <li class="reviews-card">
+              <h4>Freight Services</h4>
+              <p>Reviews about sending freight by road or sea will appear here.</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
