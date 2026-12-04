@@ -34,6 +34,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
         <Link href="/admin/overview" className={styles.brand}>Atlas<b>Freight</b>Shipping</Link>
         <nav aria-label="Admin navigation">
           <Link href="/admin/overview" aria-current="page" className={styles.selected}>Overview</Link>
+          <Link href="/admin/users">Users</Link>
           <Link href="/admin/create-account">Create account</Link>
         </nav>
         <div className={styles.admin}><strong>{admin.name}</strong><small>Super admin</small></div>
