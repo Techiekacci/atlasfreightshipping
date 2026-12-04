@@ -18,6 +18,7 @@ export default async function AccountPage() {
         <p>Balance: <strong>{naira.format(account.balance)}</strong></p>
       </div>
       {(account.role === 'user' || account.role === 'super_admin') && <p><Link href="/receipts/new">New receipt</Link></p>}
+      <p><Link href="/dashboard">Dashboard</Link></p>
       {account.role === 'super_admin' && <p><Link href="/admin/create-account">Create account</Link></p>}
       <form action={logout}><button className={styles.button}>Log out</button></form>
     </main>
