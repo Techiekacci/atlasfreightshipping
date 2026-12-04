@@ -2616,6 +2616,16 @@ video {
       border-color: rgba(255, 255, 255, 0.35);
     }
 
+    header:has(#heroWidget) {
+      max-width: none;
+      padding: 0;
+    }
+
+    header:has(#heroWidget) > div:first-child {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
     .hero-gradient {
       background: linear-gradient(
         180deg,
