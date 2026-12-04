@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AtlasFreightShipping admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#111111;--orange:#F04A12;--yellow:#F5C04A;--bg:#fff;--card:#fff;--text:#111;--muted:#6B6B6B;--line:#E8E8E8;--soft:#F6F6F6;--ok:#1E9E5A;--warn:#C27A00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;font-size:14px;line-height:1.4}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--card);color:var(--text);border-right:1px solid var(--line);overflow-y:auto;padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{font-weight:700;font-size:16px;letter-spacing:-.02em;margin:0 8px 28px;overflow-wrap:anywhere}
+.logo b{color:var(--orange)}
+.grp{font-size:12px;color:var(--muted);margin:0 8px 8px}
+.side a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;margin-bottom:2px}
+.side a.on{background:var(--orange);color:#fff}
+.side a:hover:not(.on){background:var(--soft)}
+.side svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.badge{margin-left:auto;background:var(--yellow);color:#3a2a00;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px}
+.me{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;gap:10px;align-items:center}
+.av{width:34px;height:34px;border-radius:50%;background:var(--yellow);color:#3a2a00;display:grid;place-items:center;font-weight:700}
+.me small{display:block;color:var(--muted);font-size:11px}
+.main{display:grid;grid-template-columns:1fr 290px;min-width:0}
+.center{padding:18px 20px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.menu{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;width:38px;height:38px;color:var(--text);font-size:18px}
+.top h2{margin:0;font-size:17px;font-weight:600}
+.search{margin-left:auto;flex:0 1 300px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 16px;color:var(--muted);font:inherit;width:100%}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:99px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.btn i{background:var(--orange);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.btn.o{background:var(--orange)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.head h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.head p{margin:2px 0 0;color:var(--muted)}
+.date{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+.card h3{margin:0;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.dots{color:var(--muted);letter-spacing:2px}
+.g1{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.hi{background:var(--orange);color:#fff;border-color:var(--orange);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.pill{align-self:flex-start;background:rgba(255,255,255,.14);border-radius:99px;padding:3px 10px;font-size:11px}
+.hi p{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.hi p em{font-style:normal;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.hi a{color:#fff;font-size:12px;text-decoration:none}
+.big{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:10px 0 8px}
+.big sup{font-size:15px;font-weight:600;margin-right:3px;vertical-align:top;position:relative;top:6px}
+.up{color:var(--ok);font-size:12px;font-weight:600}.dn{color:var(--orange);font-size:12px;font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tx{grid-row:span 2}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0}
+.row+.row{border-top:1px solid var(--line)}
+.ico{width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--text);flex:none}
+.ico.s{color:var(--orange)}
+.row div{min-width:0;flex:1}
+.row b{display:block;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{color:var(--muted);font-size:11px}
+.st{text-align:right;flex:none!important;font-size:12px;font-weight:600}
+.st small{display:block;font-weight:400}
+.c{color:var(--ok)}.p{color:var(--warn)}
+.leg{display:flex;gap:12px;font-size:11px;color:var(--muted);font-weight:500}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:110px;margin-top:12px}
+.bars div{flex:1;display:flex;align-items:flex-end;gap:3px;height:100%}
+.bars span{flex:1;border-radius:4px 4px 0 0;background:var(--yellow)}
+.bars span+span{background:var(--orange)}
+.hb{margin-top:12px}
+.hb p{margin:0 0 4px;font-size:12px;font-weight:500;display:flex;justify-content:space-between}
+.hb div{height:16px;background:var(--soft);border-radius:6px;margin-bottom:10px;overflow:hidden}
+.hb span{display:block;height:100%;border-radius:6px}
+.side2{border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:14px;background:var(--card)}
+.side2 h3{margin:0;text-align:center;font-size:15px;font-weight:600}
+.donut{width:176px;height:176px;border-radius:50%;margin:8px auto;background:conic-gradient(var(--orange) 0 64%,var(--yellow) 64% 100%);display:grid;place-items:center}
+.donut div{width:116px;height:116px;border-radius:50%;background:var(--card);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.donut small{color:var(--muted);font-size:11px}.donut b{font-size:24px;letter-spacing:-.02em}
+.leg2{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--muted)}
+.leg2 i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.tip{text-align:center;color:var(--muted);font-size:12px;margin:0}
+.ghost{background:var(--card);border:1px solid var(--text);color:var(--text);border-radius:10px;padding:9px;font:inherit;font-weight:600;width:100%;cursor:pointer}
+.promo{margin-top:auto;border-radius:18px;padding:18px;background:#FBEBC2;color:#2a1d00;position:relative;overflow:hidden}
+.promo::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;background:repeating-conic-gradient(var(--orange) 0 12deg,transparent 12deg 30deg);border-radius:50%;opacity:.9}
+.promo h4{margin:34px 0 6px;font-size:20px;line-height:1.15;letter-spacing:-.02em;position:relative}
+.promo p{margin:0 0 14px;font-size:12px;position:relative}
+.promo .btn{width:100%;justify-content:center;position:relative}
+.scrim{display:none}
+.pg{display:none;grid-column:1/-1;padding:18px 20px;min-width:0}
+.main[data-v=alerts] #alerts,.main[data-v=live] #live{display:block}
+.main[data-v=alerts] #overview,.main[data-v=live] #overview,.main[data-v=alerts] .side2,.main[data-v=live] .side2{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.stats b{display:block;font-size:30px;letter-spacing:-.03em;margin-top:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font:600 13px Manrope,sans-serif;color:var(--muted);cursor:pointer}
+.tab.on{background:var(--text);color:#fff;border-color:var(--text)}
+.al{display:flex;gap:14px;align-items:flex-start;padding:16px 0}
+.al+.al{border-top:1px solid var(--line)}
+.sev{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:#B8B8B8}
+.sev.h{background:var(--orange)}.sev.m{background:var(--yellow)}
+.al>div{flex:1;min-width:0}.al b{display:block;font-size:14px}.al p{margin:2px 0 0;color:var(--muted);font-size:13px}.al small{color:var(--muted);font-size:12px}
+.ac{display:flex;gap:6px;flex:none}
+.sm{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font:600 12px Manrope,sans-serif;color:var(--text);cursor:pointer;text-decoration:none}
+.sm.pr{background:var(--text);color:#fff;border-color:var(--text)}
+.lv{display:grid;grid-template-columns:1fr 270px;gap:14px;align-items:start}
+.lv .kv div{padding:9px 0}.lv .kv div+div{border-top:1px solid var(--line)}.lv .kv small{display:block;color:var(--muted);font-size:12px}.lv .kv b{font-size:22px;letter-spacing:-.02em}
+.pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+@media (max-width:860px){.stats,.lv{grid-template-columns:1fr}.al{flex-wrap:wrap}.ac{width:100%}.pg .search{display:none}}
+@media (max-width:1180px){.main{grid-template-columns:1fr}.side2{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;align-items:start}.promo{margin-top:0}}
+@media (max-width:860px){
+.app{grid-template-columns:1fr}
+.side{position:fixed;inset:0 auto 0 0;width:250px;z-index:30;transform:translateX(-100%);transition:transform .2s}
+.app.open .side{transform:none}
+.app.open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
+.menu{display:block}
+.g1,.g2{grid-template-columns:1fr}.tx{grid-row:auto}
+.top .search{display:none}.top .btn span{display:none}
+.side2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<aside class="side">
+<div class="logo">Atlas<b>Freight</b>Shipping</div>
+<div class="grp">Monitor</div>
+<a class="on" href="#overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</a>
+<a href="#live"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Live activity</a>
+<a href="#alerts"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>Alerts<span class="badge">3</span></a>
+<div class="grp" style="margin-top:18px">Manage</div>
+<a href="#users"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3.2 2.5 3.5 6"/></svg>Users</a>
+<a href="#requests"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Signup requests<span class="badge">4</span></a>
+<a href="#shipments"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Shipments</a>
+<a href="#receipts"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Receipts</a>
+<a href="#topups"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Top-ups<span class="badge">6</span></a>
+<a href="#transactions"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>Transactions</a>
+<div class="grp" style="margin-top:18px">Control</div>
+<a href="#pricing"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"/></svg>Pricing and rules</a>
+<a href="#team"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>Admin team</a>
+<a href="#audit"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 12h6M9 16h6"/></svg>Audit log</a>
+<div class="grp" style="margin-top:18px">System</div>
+<a href="#settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</a>
+<a href="#security"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Security</a>
+<div class="me"><div class="av">A</div><div>Admin<small>admin@atlasfreightshipping.com</small></div></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="main">
+<main class="center" id="overview">
+<div class="top">
+<button class="menu" id="menu" aria-label="Open menu">☰</button>
+<h2>Admin</h2>
+<input class="search" placeholder="Search tracking number, email or receipt" aria-label="Search">
+<button class="btn"><span>Create account</span><i>+</i></button>
+</div>
+<div class="head">
+<div><h1>Dashboard</h1><p>Accounts, balances and shipments in one view.</p></div>
+<div class="date">Nov 2026 – Dec 2026</div>
+</div>
+
+<section class="g1">
+<div class="card hi">
+<span class="pill">Needs review</span>
+<p><em>6 top-ups</em> are waiting for your approval</p>
+<a href="#topups">Review top-ups ›</a>
+</div>
+<div class="card"><h3>Total balances held <span class="dots">•••</span></h3><div class="big"><sup>₦</sup>4,820,000</div><span class="up">▲ +12% from last month</span></div>
+<div class="card"><h3>Shipment fees collected <span class="dots">•••</span></h3><div class="big"><sup>₦</sup>1,265,500</div><span class="dn">▼ −4% from last month</span></div>
+</section>
+
+<section class="g2">
+<div class="card tx">
+<h3>Recent balance activity <span class="dots">•••</span></h3>
+<div class="row"><span class="ico">T</span><div><b>Top-up · Crypto (USDT)</b><small>Dec 3rd, 2026</small></div><span class="st p">Pending<small>TPU-90421</small></span></div>
+<div class="row"><span class="ico s">S</span><div><b>Shipment fee · Lagos to Accra</b><small>Dec 3rd, 2026</small></div><span class="st c">Completed<small>AFS-8K2M4Q9X</small></span></div>
+<div class="row"><span class="ico">T</span><div><b>Top-up · Local transfer</b><small>Dec 2nd, 2026</small></div><span class="st p">Pending<small>TPU-90417</small></span></div>
+<div class="row"><span class="ico s">S</span><div><b>Shipment fee · Abuja to Kano</b><small>Dec 2nd, 2026</small></div><span class="st c">Completed<small>AFS-3D7R1LPA</small></span></div>
+<div class="row"><span class="ico">T</span><div><b>Top-up · Local card</b><small>Dec 1st, 2026</small></div><span class="st c">Completed<small>TPU-90409</small></span></div>
+<div class="row"><span class="ico">A</span><div><b>Admin credit · Starting balance</b><small>Nov 30th, 2026</small></div><span class="st c">Completed<small>ADM-00231</small></span></div>
+<div class="row"><span class="ico s">S</span><div><b>Shipment fee · Port Harcourt to Lagos</b><small>Nov 30th, 2026</small></div><span class="st c">Completed<small>AFS-5N8C2WQE</small></span></div>
+</div>
+
+<div class="card">
+<h3>Top-ups and shipment fees <span class="leg"><span><i style="background:var(--yellow)"></i>Top-ups</span><span><i style="background:var(--orange)"></i>Fees</span></span></h3>
+<div class="big" style="margin:8px 0 0"><sup>₦</sup>4,820,000</div><span class="up">▲ +12% from last month</span>
+<div class="bars">
+<div><span style="height:55%"></span><span style="height:38%"></span></div>
+<div><span style="height:42%"></span><span style="height:50%"></span></div>
+<div><span style="height:70%"></span><span style="height:46%"></span></div>
+<div><span style="height:48%"></span><span style="height:58%"></span></div>
+<div><span style="height:86%"></span><span style="height:62%"></span></div>
+<div><span style="height:64%"></span><span style="height:44%"></span></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Shipments by status <span class="dots">•••</span></h3>
+<div class="hb">
+<p>Pending <b>38</b></p><div><span style="width:30%;background:#9AA3B5"></span></div>
+<p>Picked up <b>52</b></p><div><span style="width:42%;background:var(--yellow)"></span></div>
+<p>In transit <b>118</b></p><div><span style="width:90%;background:#3B82F6"></span></div>
+<p>Out for delivery <b>27</b></p><div><span style="width:22%;background:var(--orange)"></span></div>
+<p>Delivered <b>164</b></p><div><span style="width:100%;background:var(--ok)"></span></div>
+</div>
+</div>
+</section>
+</main>
+
+<main class="pg" id="alerts">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2><input class="search" placeholder="Search tracking number, email or receipt" aria-label="Search"></div>
+<div class="head"><div><h1>Alerts</h1><p>Things that need your attention, most urgent first.</p></div></div>
+<section class="stats"><div class="card">Open alerts<b id="cnt">7</b></div><div class="card">High priority<b id="hcnt" style="color:var(--orange)">2</b></div><div class="card">Resolved this week<b>12</b></div></section>
+<div class="tabs" id="atabs"><button class="tab on" data-f="all">All</button><button class="tab" data-f="topups">Top-ups</button><button class="tab" data-f="shipments">Shipments</button><button class="tab" data-f="payments">Payments</button><button class="tab" data-f="security">Security</button></div>
+<div class="card" id="alist">
+<div class="al" data-t="topups"><span class="sev h"></span><div><b>6 top-ups are waiting for approval</b><p>The oldest has waited 2 days. These users can’t ship until they are credited.</p><small>TPU-90417 · 12 minutes ago</small></div><div class="ac"><a class="sm pr" href="#topups">Review top-ups</a><button class="sm res">Resolve</button></div></div>
+<div class="al" data-t="security"><span class="sev h"></span><div><b>7 failed logins on one account</b><p>c.eze@email.com, from 3 locations in 10 minutes.</p><small>Security · 25 minutes ago</small></div><div class="ac"><button class="sm pr">Force logout</button><button class="sm res">Resolve</button></div></div>
+<div class="al" data-t="shipments"><span class="sev m"></span><div><b>Shipment stuck in Picked up for 4 days</b><p>Port Harcourt to Lagos. The owner hasn’t moved it to In transit.</p><small>AFS-5N8C2WQE · 1 hour ago</small></div><div class="ac"><a class="sm pr" href="#shipments">View shipment</a><button class="sm res">Resolve</button></div></div>
+<div class="al" data-t="payments"><span class="sev m"></span><div><b>Payment amount doesn’t match</b><p>₦45,000 received for a ₦50,000 top-up.</p><small>TPU-90402 · 2 hours ago</small></div><div class="ac"><a class="sm pr" href="#topups">Open top-up</a><button class="sm res">Resolve</button></div></div>
+<div class="al" data-t="payments"><span class="sev m"></span><div><b>Crypto invoice expired unpaid</b><p>₦50,000 via USDT. The user didn’t pay within 60 minutes.</p><small>TPU-90398 · 3 hours ago</small></div><div class="ac"><a class="sm pr" href="#topups">Open top-up</a><button class="sm res">Resolve</button></div></div>
+<div class="al" data-t="payments"><span class="sev"></span><div><b>Balance below the ₦10,000 shipping fee</b><p>E. Bello can’t create a new shipment until they top up.</p><small>e.bello@email.com · Yesterday</small></div><div class="ac"><a class="sm pr" href="#users">View user</a><button class="sm res">Resolve</button></div></div>
+<div class="al" data-t="shipments"><span class="sev"></span><div><b>No location update for 3 days</b><p>Shipment is In transit but its location hasn’t changed.</p><small>AFS-2B9X4TKM · Yesterday</small></div><div class="ac"><a class="sm pr" href="#shipments">View shipment</a><button class="sm res">Resolve</button></div></div>
+</div>
+</main>
+
+<main class="pg" id="live">
+<div class="top"><button class="menu" aria-label="Open menu">☰</button><h2>Admin</h2><input class="search" id="lq" placeholder="Filter by user, email or tracking number" aria-label="Filter activity"></div>
+<div class="head"><div><h1>Live activity</h1><p><span class="pulse"></span><span id="lstate">Live</span> · new events appear at the top.</p></div><button class="btn" id="pause">Pause feed</button></div>
+<div class="tabs" id="ltabs"><button class="tab on" data-f="all">All</button><button class="tab" data-f="login">Logins</button><button class="tab" data-f="receipt">Receipts</button><button class="tab" data-f="shipment">Shipments</button><button class="tab" data-f="topup">Top-ups</button><button class="tab" data-f="admin">Admin actions</button></div>
+<div class="lv">
+<div class="card" id="feed">
+<div class="row" data-t="topup"><span class="ico">T</span><div><b>Top-up submitted by E. Bello</b><small>₦20,000 via Local transfer · TPU-90421</small></div><span class="st">2 min ago</span></div>
+<div class="row" data-t="shipment"><span class="ico s">S</span><div><b>AFS-8K2M4Q9X moved to In transit</b><small>By C. Eze · Lagos hub</small></div><span class="st">6 min ago</span></div>
+<div class="row" data-t="receipt"><span class="ico">R</span><div><b>New receipt RCP-20261203-0147</b><small>A. Okoro · ₦10,000 fee deducted</small></div><span class="st">9 min ago</span></div>
+<div class="row" data-t="login"><span class="ico">L</span><div><b>c.eze@email.com logged in</b><small>Lagos, NG · Chrome on Android</small></div><span class="st">14 min ago</span></div>
+<div class="row" data-t="shipment"><span class="ico s">S</span><div><b>AFS-3D7R1LPA location changed to Ibadan, Oyo</b><small>By N. Musa</small></div><span class="st">21 min ago</span></div>
+<div class="row" data-t="admin"><span class="ico">A</span><div><b>Admin credited ₦50,000 to N. Musa</b><small>Note: starting balance · ADM-00231</small></div><span class="st">35 min ago</span></div>
+<div class="row" data-t="login"><span class="ico">L</span><div><b>Failed login for c.eze@email.com</b><small>Wrong password · Abuja, NG</small></div><span class="st">42 min ago</span></div>
+<div class="row" data-t="topup"><span class="ico">T</span><div><b>Top-up approved for N. Musa</b><small>₦100,000 · TPU-90409</small></div><span class="st">1 hr ago</span></div>
+</div>
+<div class="card"><h3>Right now</h3><div class="kv"><div><small>Users online</small><b>14</b></div><div><small>Receipts today</small><b>23</b></div><div><small>Shipment updates, last hour</small><b>41</b></div><div><small>Top-ups pending</small><b>6</b></div></div></div>
+</div>
+</main>
+
+<aside class="side2">
+<div>
+<h3>Top-ups by method</h3>
+<div class="donut"><div><small>Total count</small><b>312</b></div></div>
+<div class="leg2"><span><i style="background:var(--orange)"></i>Local 64%</span><span><i style="background:var(--yellow)"></i>Crypto 36%</span></div>
+<p class="tip" style="margin:10px 0">Most top-ups come from local transfers.</p>
+<button class="ghost">View all top-ups</button>
+</div>
+<div class="promo">
+<h4>Open an account for a new user</h4>
+<p>Set their email, password and starting balance.</p>
+<button class="btn">Create account</button>
+</div>
+</aside>
+</div>
+</div>
+<script>
+var app=document.getElementById('app');
+document.querySelectorAll('.menu').forEach(function(b){b.onclick=function(){app.classList.add('open')}});
+var main=document.querySelector('.main');
+function route(){var h=location.hash.slice(1);var v=(h==='alerts'||h==='live')?h:'overview';main.dataset.v=v;document.querySelectorAll('.side a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+v)});app.classList.remove('open');window.scrollTo(0,0)}
+function upd(){var l=document.querySelectorAll('#alist .al');document.getElementById('cnt').textContent=l.length;document.getElementById('hcnt').textContent=document.querySelectorAll('#alist .sev.h').length;document.querySelector('a[href="#alerts"] .badge').textContent=l.length}
+document.getElementById('alist').addEventListener('click',function(e){if(e.target.classList.contains('res')){e.target.closest('.al').remove();upd()}});
+document.getElementById('atabs').addEventListener('click',function(e){var f=e.target.dataset.f;if(!f)return;document.querySelectorAll('#atabs .tab').forEach(function(t){t.classList.toggle('on',t===e.target)});document.querySelectorAll('#alist .al').forEach(function(a){a.style.display=(f==='all'||a.dataset.t===f)?'':'none'})});
+var lf='all',lq='',paused=false,feed=document.getElementById('feed');
+function applyLive(){feed.querySelectorAll('.row').forEach(function(r){var ok=(lf==='all'||r.dataset.t===lf)&&r.textContent.toLowerCase().indexOf(lq)>-1;r.style.display=ok?'':'none'})}
+document.getElementById('ltabs').addEventListener('click',function(e){var f=e.target.dataset.f;if(!f)return;lf=f;document.querySelectorAll('#ltabs .tab').forEach(function(t){t.classList.toggle('on',t===e.target)});applyLive()});
+document.getElementById('lq').addEventListener('input',function(e){lq=e.target.value.toLowerCase();applyLive()});
+document.getElementById('pause').onclick=function(){paused=!paused;this.textContent=paused?'Resume feed':'Pause feed';document.getElementById('lstate').textContent=paused?'Paused':'Live'};
+var ev=[['login','L','a.okoro@email.com logged in','Abuja, NG \u00b7 Safari on iPhone'],['receipt','R','New receipt RCP-20261203-0151','N. Musa \u00b7 \u20a610,000 fee deducted'],['shipment','S','AFS-5N8C2WQE moved to Picked up','By E. Bello \u00b7 Port Harcourt'],['topup','T','Top-up submitted by A. Okoro','\u20a650,000 via Crypto (USDT) \u00b7 TPU-90425'],['admin','A','Admin approved top-up TPU-90421','\u20a620,000 credited to E. Bello']],ei=0;
+setInterval(function(){if(paused)return;var e=ev[ei++%ev.length],d=document.createElement('div');d.className='row';d.dataset.t=e[0];d.innerHTML='<span class="ico">'+e[1]+'</span><div><b>'+e[2]+'</b><small>'+e[3]+'</small></div><span class="st">just now</span>';feed.insertBefore(d,feed.firstChild);if(feed.children.length>14)feed.lastChild.remove();applyLive()},7000);
+addEventListener('hashchange',route);route();upd();
+document.getElementById('scrim').onclick=function(){app.classList.remove('open')};
+</script>
+</body>
+</html>

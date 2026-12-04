@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AtlasFreightShipping screens</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--or:#F04A12;--ye:#F5C04A;--ink:#111;--mu:#6B6B6B;--ln:#E8E8E8;--so:#F6F6F6;--ok:#1E9E5A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 Manrope,system-ui,sans-serif}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:#fff;z-index:5}
+nav b{font-size:16px;white-space:nowrap;letter-spacing:-.02em;margin-right:10px;align-self:center}nav b i{color:var(--or);font-style:normal}
+nav a{white-space:nowrap;padding:7px 12px;border-radius:99px;color:var(--mu);text-decoration:none;font-weight:600;font-size:13px}
+nav a.on{background:var(--ink);color:#fff}
+.v{display:none;margin:0 auto;padding:22px 14px 60px;max-width:880px}.v.on{display:block}.v.w{max-width:1040px}
+h1{margin:0 0 4px;font-size:26px;letter-spacing:-.03em}h1+p{margin:0 0 18px;color:var(--mu)}
+h3{margin:0 0 12px;font-size:15px}
+.c{border:1px solid var(--ln);border-radius:14px;padding:18px;margin-bottom:14px;background:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g2>.c{margin:0}
+label{display:block;font-weight:600;font-size:12px;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid var(--ln);background:var(--so);border-radius:8px;padding:10px 12px;font:inherit;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);background:#fff}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.f.one{grid-template-columns:1fr}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:600 14px Manrope,sans-serif;padding:11px 16px;cursor:pointer;text-decoration:none}
+.btn.or{background:var(--or)}.btn.ln{background:#fff;color:var(--ink);border:1px solid var(--ln)}.btn.bl{width:100%;justify-content:center}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.s-it{background:#E8F0FF;color:#1E5BD6}.s-de{background:#E3F6EA;color:var(--ok)}.s-pe{background:var(--so);color:var(--mu)}.s-pu{background:#FFF3D3;color:#8A5E00}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.prog{display:flex;position:relative;margin:22px 0 4px}
+.prog:before{content:"";position:absolute;left:10%;right:10%;top:15px;height:4px;background:var(--ln)}
+.prog:after{content:"";position:absolute;left:10%;width:48%;top:15px;height:4px;background:var(--ink)}
+.prog div{flex:1;text-align:center;font-size:12px;font-weight:600;position:relative;z-index:1}
+.prog span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;margin:0 auto 6px;background:var(--ok);color:#fff}
+.prog .n span{background:var(--ln);color:var(--mu)}.prog small{display:block;color:var(--mu);font-weight:400}
+.tl{position:relative;padding-left:34px}
+.tl div{position:relative;padding-bottom:22px}.tl div:last-child{padding-bottom:0}
+.tl div:before{content:"";position:absolute;left:-24px;top:22px;bottom:0;width:2px;background:var(--ok)}.tl div:last-child:before{display:none}
+.tl div:after{content:"✓";position:absolute;left:-34px;top:0;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;display:grid;place-items:center}
+.tl .n:after{content:"";background:var(--ln)}
+.tl b{display:block}.tl small{color:var(--mu)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kv small{display:block;color:var(--mu);font-size:12px}.kv b{font-weight:600}
+.img{height:150px;border-radius:10px;background:repeating-linear-gradient(45deg,var(--so),var(--so) 10px,#fff 10px,#fff 20px);display:grid;place-items:center;color:var(--mu);border:1px dashed #cfcfcf}
+.bal{background:var(--or);color:#fff;border-radius:14px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bal small{opacity:.85}.bal b{display:block;font-size:30px;letter-spacing:-.03em}
+.bal .btn{background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:200px 1fr auto;gap:18px;align-items:center;padding:16px 0}
+.row+.row{border-top:1px solid var(--ln)}
+.row>div:first-child b{display:block;font-size:15px}.row .tag{margin:6px 6px 0 0}
+.rt{display:flex;align-items:center;position:relative;margin:6px 0 8px}
+.rt:before{content:"";position:absolute;left:6px;right:6px;height:3px;background:var(--ln)}
+.rt i{position:absolute;left:6px;height:3px;background:var(--or)}
+.rt s{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ln);position:relative;flex:none}.rt s.d{border-color:var(--or)}.rt s:nth-child(2){margin:0 auto}
+.rl{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}.rl b{color:var(--ink);font-weight:600}
+.acts{display:flex;gap:6px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:14px;z-index:20}.modal.on{display:grid}
+.modal>div{background:#fff;border-radius:20px;padding:22px;width:100%;max-width:420px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--so);border-radius:10px;padding:4px;margin-bottom:12px;gap:4px}
+.seg button{border:0;background:none;padding:9px;border-radius:8px;font:600 13px Manrope,sans-serif;cursor:pointer}.seg .on{background:var(--ye)}
+.tk{display:grid;grid-template-columns:1fr 230px;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.tk>div{padding:22px}.tk .r{border-left:2px dashed var(--ln);text-align:center;background:var(--so)}
+.tk h2{margin:0 0 14px}#qr{display:inline-block;padding:10px;background:#fff;border-radius:10px;margin:10px 0}
+.tn{font-weight:700;letter-spacing:.04em}
+@media(max-width:720px){.g2,.f,.kv{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:10px}.tk{grid-template-columns:1fr}.tk .r{border-left:0;border-top:2px dashed var(--ln)}.prog small{display:none}.prog div{font-size:10px}}
+@media print{nav,.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<nav><b>Atlas<i>Freight</i>Shipping</b>
+<a href="#track">Track</a><a href="#dashboard">Dashboard</a><a href="#new-receipt">New receipt</a><a href="#ticket">Ticket</a><a href="#create-account">Admin: create account</a><a href="#signup">Sign up</a></nav>
+
+<section class="v on" id="track">
+<h1 style="text-align:center">Track your shipment</h1><p style="text-align:center">Enter a tracking number or scan the QR code on your ticket.</p>
+<div class="c"><label>Tracking number</label><div class="f one" style="margin:0 0 12px"><input value="AFS-8K2M4Q9X"></div><button class="btn bl">Track shipment</button></div>
+<div class="c top"><div><h2>AFS-8K2M4Q9X <span class="tag s-it">In transit</span></h2><span style="color:var(--mu)">Shipped on December 1, 2026</span></div><div class="acts noprint"><a class="btn ln" href="#ticket">Ticket</a><button class="btn ln" onclick="print()">Print</button></div></div>
+<div class="c"><h3>Delivery progress</h3><span style="color:var(--mu)">Estimated delivery: December 8, 2026</span>
+<div class="prog"><div><span>✓</span>Pending<small>Dec 1</small></div><div><span>✓</span>Picked up<small>Dec 1</small></div><div><span>✓</span>In transit<small>Dec 3</small></div><div class="n"><span>•</span>Out for delivery</div><div class="n"><span>•</span>Delivered</div></div></div>
+<div class="c"><h3>Timeline</h3><div class="tl">
+<div><b>In transit <span class="tag s-pu">Current</span></b>Still in transit, now at Ibadan<br><small>Ibadan, Oyo · Dec 3, 2026, 9:40 AM</small></div>
+<div><b>Picked up</b>Collected from sender<br><small>Lagos · Dec 1, 2026, 4:10 PM</small></div>
+<div><b>Pending</b>Shipment created<br><small>Lagos · Dec 1, 2026, 11:25 AM</small></div>
+<div class="n"><b>Delivered</b><small>Expected Dec 8, 2026</small></div></div></div>
+<div class="c"><h3>Tracking information</h3><div class="kv"><div><small>Current location</small><b>Ibadan, Oyo</b></div><div><small>Status</small><span class="tag s-it">In transit</span></div><div><small>Last update</small><b>Dec 3, 2026, 9:40 AM</b></div><div><small>Estimated delivery</small><b>December 8, 2026</b></div></div></div>
+<div class="c"><h3>Package</h3><div class="img">Package photo</div><div class="kv" style="margin-top:14px"><div><small>Description</small><b>2 boxes of printed fabric</b></div><div><small>Weight</small><b>12.5 kg</b></div></div></div>
+<div class="g2" style="margin-bottom:14px"><div class="c"><h3>Route</h3><b>Lagos</b> to <b>Abuja</b></div><div class="c"><h3>Receiver</h3><b>A. Okoro</b><br><span style="color:var(--mu)">Abuja, FCT</span></div></div>
+<div class="c" style="text-align:center"><h3>Need help with this shipment?</h3><a class="btn ln" href="#signup">Contact support</a></div>
+</section>
+
+<section class="v w" id="dashboard">
+<div class="bal"><div><small>Available balance</small><b>₦185,000</b></div><div class="acts"><button class="btn" onclick="mo('m-top')">Top up</button><a class="btn" href="#new-receipt" style="background:var(--ink);color:#fff">New receipt</a></div></div>
+<div class="top" style="margin-bottom:6px"><h2>My shipments</h2><div class="acts"><input placeholder="Search tracking number" style="width:220px"><select style="width:140px"><option>All statuses</option><option>Pending</option><option>In transit</option><option>Delivered</option></select></div></div>
+<div class="c">
+<div class="row"><div><b>AFS-8K2M4Q9X</b><span class="tag s-it">In transit</span><span class="tag s-pe">ETA Dec 8</span></div><div><div class="rt"><i style="width:48%"></i><s class="d"></s><s class="d"></s><s></s></div><div class="rl"><span><b>Lagos</b><br>Origin</span><span><b>Ibadan</b><br>Now</span><span><b>Abuja</b><br>Destination</span></div></div><div class="acts"><button class="btn ln" onclick="mo('m-up')">Update</button><a class="btn ln" href="#track">Track</a></div></div>
+<div class="row"><div><b>AFS-5N8C2WQE</b><span class="tag s-pe">Pending</span><span class="tag s-pe">ETA Dec 10</span></div><div><div class="rt"><i style="width:0"></i><s class="d"></s><s></s><s></s></div><div class="rl"><span><b>Port Harcourt</b><br>Origin and now</span><span></span><span><b>Lagos</b><br>Destination</span></div></div><div class="acts"><button class="btn ln" onclick="mo('m-up')">Update</button><a class="btn ln" href="#track">Track</a></div></div>
+<div class="row"><div><b>AFS-3D7R1LPA</b><span class="tag s-de">Delivered</span><span class="tag s-pe">Nov 28</span></div><div><div class="rt"><i style="width:calc(100% - 12px)"></i><s class="d"></s><s class="d"></s><s class="d"></s></div><div class="rl"><span><b>Abuja</b><br>Origin</span><span></span><span><b>Kano</b><br>Delivered here</span></div></div><div class="acts"><button class="btn ln" disabled style="opacity:.5">Locked</button><a class="btn ln" href="#track">Track</a></div></div>
+</div>
+<div class="c"><h3>Top-up history</h3><div class="kv" style="grid-template-columns:1fr auto auto"><b>₦100,000 · Local transfer</b><span>Dec 1</span><span class="tag s-de">Completed</span><b>₦50,000 · Crypto (USDT)</b><span>Dec 3</span><span class="tag s-pu">Pending approval</span></div></div>
+</section>
+
+<section class="v" id="new-receipt">
+<h1>New receipt</h1><p>Fill in the receipt first. The tracking page is created from it.</p>
+<div class="c"><h3>Sender</h3><div class="f"><div><label>Full name</label><input placeholder="Sender name"></div><div><label>Phone</label><input placeholder="+234"></div></div><div class="f one" style="margin:0"><div><label>Address</label><input placeholder="Street, city, state"></div></div></div>
+<div class="c"><h3>Receiver</h3><div class="f"><div><label>Full name</label><input placeholder="Receiver name"></div><div><label>Phone</label><input placeholder="+234"></div></div><div class="f one" style="margin:0"><div><label>Address</label><input placeholder="Street, city, state"></div></div></div>
+<div class="c"><h3>Package</h3><div class="f one"><div><label>Items description</label><textarea rows="2" placeholder="What is inside?"></textarea></div></div><div class="f"><div><label>Weight (kg)</label><input type="number" value="12.5"></div><div><label>Declared value (₦)</label><input type="number" placeholder="0"></div><div><label>Origin</label><input placeholder="Lagos"></div><div><label>Destination</label><input placeholder="Abuja"></div></div><label>Package photo</label><div class="img">Tap to upload a photo</div></div>
+<div class="c"><h3>Fee</h3><div class="kv"><div><small>Shipping fee</small><b>₦10,000</b></div><div><small>Your balance</small><b>₦185,000</b></div><div><small>Balance after</small><b>₦175,000</b></div></div></div>
+<a class="btn or bl" href="#ticket">Submit and pay ₦10,000 from balance</a>
+</section>
+
+<section class="v w" id="ticket">
+<div class="top noprint" style="margin-bottom:14px"><h1 style="margin:0">Receipt and ticket</h1><div class="acts"><button class="btn" onclick="print()">Print or save as PDF</button><a class="btn ln" href="#dashboard">Back to dashboard</a></div></div>
+<div class="tk"><div><h2>Receipt RCP-20261203-0147</h2>
+<div class="kv"><div><small>Date</small><b>December 3, 2026</b></div><div><small>Shipping fee</small><b>₦10,000 (paid from balance)</b></div><div><small>Sender</small><b>C. Eze · +234 801 000 0000</b></div><div><small>Receiver</small><b>A. Okoro · +234 802 000 0000</b></div><div><small>Items</small><b>2 boxes of printed fabric</b></div><div><small>Weight and value</small><b>12.5 kg · ₦240,000</b></div><div><small>Origin</small><b>Lagos</b></div><div><small>Destination</small><b>Abuja</b></div></div></div>
+<div class="r"><small style="color:var(--mu)">Tracking number</small><div class="tn">AFS-8K2M4Q9X</div><div id="qr"></div><small style="display:block;color:var(--mu)">Scan to track this shipment</small></div></div>
+</section>
+
+<section class="v" id="create-account">
+<h1>Create account</h1><p>Set the user’s login details and starting balance.</p>
+<div class="c"><div class="f"><div><label>Full name</label><input placeholder="Full name"></div><div><label>Email</label><input type="email" placeholder="user@email.com"></div><div><label>Temporary password</label><input type="password" value="changeme123"></div><div><label>Starting balance (₦)</label><input type="number" value="50000"></div></div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" checked style="width:auto"> Ask the user to change the password on first login</label></div>
+<button class="btn or bl" onclick="mo('m-ok')">Create account</button>
+</section>
+
+<section class="v" id="signup">
+<h1>Sign up</h1><p>Tell us about yourself and our support team will reach out.</p>
+<div class="c"><div class="f"><div><label>Full name</label><input placeholder="Full name"></div><div><label>Phone</label><input placeholder="+234"></div></div><div class="f one"><div><label>Email</label><input type="email" placeholder="you@email.com"></div><div><label>Message (optional)</label><textarea rows="2"></textarea></div></div><button class="btn or bl" onclick="mo('m-sup')">Sign up</button></div>
+</section>
+
+<div class="modal" id="m-top"><div><h3 style="font-size:18px">Top up balance</h3><div class="seg"><button class="on" onclick="sg(this)">Local</button><button onclick="sg(this)">Crypto</button></div><label>Amount (₦)</label><div class="f one"><input type="number" value="50000"></div><p style="color:var(--mu);font-size:12px;margin:0 0 12px">The balance updates after your payment is confirmed.</p><button class="btn or bl" onclick="mo()">Continue to payment</button></div></div>
+<div class="modal" id="m-up"><div><h3 style="font-size:18px">Update shipment</h3><div class="f one"><div><label>Current location (editable while in transit)</label><input value="Ibadan, Oyo"></div><div><label>Move to stage</label><select><option selected>In transit (current)</option><option>Out for delivery</option><option>Delivered</option></select></div><div><label>Note (optional)</label><input placeholder="Add a note"></div></div><button class="btn or bl" onclick="mo()">Save update</button></div></div>
+<div class="modal" id="m-sup"><div style="text-align:center"><h3 style="font-size:18px">Request received</h3><p style="color:var(--mu)">Contact support for further account creation process.</p><button class="btn bl" onclick="mo()">Okay</button></div></div>
+<div class="modal" id="m-ok"><div style="text-align:center"><h3 style="font-size:18px">Account created</h3><p style="color:var(--mu)">The user can now log in with the email and password you set.</p><button class="btn bl" onclick="mo()">Done</button></div></div>
+
+<script>
+var qrDone=false;
+function route(){var h=location.hash.slice(1)||'track';
+document.querySelectorAll('.v').forEach(function(s){s.classList.toggle('on',s.id===h)});
+document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});
+if(h==='ticket'&&!qrDone&&window.QRCode){try{new QRCode(document.getElementById('qr'),{text:'https://atlasfreightshipping.com/track/AFS-8K2M4Q9X',width:150,height:150});qrDone=true}catch(e){}}
+window.scrollTo(0,0)}
+function mo(id){document.querySelectorAll('.modal').forEach(function(m){m.classList.remove('on')});if(id)document.getElementById(id).classList.add('on')}
+function sg(b){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}
+document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)mo()})});
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
