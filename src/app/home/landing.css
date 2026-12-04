@@ -2722,8 +2722,28 @@ video {
       letter-spacing: -.035em;
     }
 
-    .reviews-heading strong { display: block; }
-    .reviews-heading p { margin-top: 1rem; color: #475569; }
+    .reviews-heading h2 strong { display: block; }
+
+    .reviews-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: .25rem .75rem;
+      margin-top: 1rem;
+      color: #475569;
+      font-size: .8125rem;
+    }
+
+    .reviews-summary strong {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      color: #0b1f3a;
+    }
+
+    .reviews-summary strong span { color: #154273; font-size: 1.4rem; line-height: 1; }
+    .reviews-heading p { margin-top: .5rem; color: #475569; font-size: .75rem; }
 
     .reviews-layout {
       display: grid;
@@ -2878,7 +2898,8 @@ video {
     @media (max-width: 767px) {
       .reviews-heading { margin-bottom: 1.75rem; }
       .reviews-heading h2 { font-size: 1.75rem; line-height: 1.18; }
-      .reviews-heading p { max-width: 290px; margin: .625rem auto 0; font-size: .8125rem; }
+      .reviews-summary { gap: .25rem .5rem; font-size: .75rem; }
+      .reviews-heading p { max-width: 290px; margin-inline: auto; }
       .reviews-layout { gap: 1rem; }
       .reviews-side { display: flex; align-items: center; justify-content: center; gap: .75rem; }
       .reviews-quote { width: 28px; margin-bottom: 0; }

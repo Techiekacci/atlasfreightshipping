@@ -25,6 +25,8 @@ const sampleReviews = [
   [4, 'We needed the delivery date for an order record. I went back to the timeline and found it without having to ask around.'],
 ] as const
 
+const sampleRating = (sampleReviews.reduce((sum, [rating]) => sum + rating, 0) / sampleReviews.length).toFixed(1)
+
 const sampleReviewCards = sampleReviews.map(([rating, quote], index) => `
             <li class="reviews-item"${index === 0 ? '' : ' hidden'}>
               <div class="reviews-card">
@@ -515,7 +517,12 @@ export const landingMarkup = String.raw`
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <header class="reviews-heading">
           <h2 id="testimonials-title">Customer Reviews <strong>from Pickup to Delivery</strong></h2>
-          <p id="reviews-note">Layout preview. The reviews, ratings, and profile portraits are fictional.</p>
+          <div class="reviews-summary">
+            <span>${sampleRating}/5</span>
+            <strong><span aria-hidden="true">&#9733;</span> Sample rating</strong>
+            <span>${sampleReviews.length} sample reviews</span>
+          </div>
+          <p id="reviews-note">Preview only. Reviews, ratings, and portraits are fictional.</p>
         </header>
 
         <div class="reviews-layout">
