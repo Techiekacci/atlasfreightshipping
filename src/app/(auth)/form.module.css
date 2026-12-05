@@ -118,7 +118,7 @@ body:has(.accessDialog[open]) { overflow: hidden; }
   inset: 3px auto 3px 3px;
   width: calc(50% - 3px);
   border-radius: inherit;
-  background: #fff;
+  background: #154273;
   box-shadow: 0 1px 4px rgb(0 0 0 / 14%);
   transition: transform 180ms ease;
 }
@@ -134,7 +134,7 @@ body:has(.accessDialog[open]) { overflow: hidden; }
   font: inherit;
   font-weight: 700;
 }
-.accessToggle button[aria-pressed='true'] { color: #111; }
+.accessToggle button[aria-pressed='true'] { color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {
   .accessToggle::before { transition: none; }
