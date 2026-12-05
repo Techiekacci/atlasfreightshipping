@@ -20,6 +20,7 @@ export function DeleteShipment({ id, trackingNumber }: { id: string; trackingNum
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 7h16m-10 4v6m4-6v6M9 7V4h6v3m3 0-1 13H7L6 7" />
         </svg>
+        Delete
       </button>
       <dialog ref={dialog} className={styles.dialog} aria-labelledby={title} onCancel={event => { if (pending) event.preventDefault() }}>
         <h2 id={title}>Delete this shipment?</h2>

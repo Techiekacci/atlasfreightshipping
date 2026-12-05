@@ -172,7 +172,7 @@
 .shipmentActions { gap: 6px; }
 .screen .deleteButton { background: #b42318; border-color: #b42318; color: #fff; }
 .screen .deleteButton:hover:not(:disabled) { background: #8e1b12; border-color: #8e1b12; }
-.shipmentActions > .deleteButton { display: inline-grid; place-items: center; }
+.shipmentActions > .deleteButton { display: inline-flex; align-items: center; gap: 5px; }
 
 .empty {
   margin: 0;
@@ -194,5 +194,13 @@
   .search { width: 100%; }
   .receipt { font-size: .8125rem; gap: 5px; padding-left: 9px; }
   .receipt span:last-child { width: 25px; height: 25px; }
-  .shipmentActions > :is(a, button) { padding-inline: clamp(6px, 2vw, 10px); }
+  .screen .shipmentActions { flex-wrap: nowrap; gap: 4px; }
+  .screen .shipmentActions > :is(a, button) { padding-inline: 6px; font-size: .8125rem; }
+}
+
+@media (max-width: 340px) {
+  .screen .shipmentActions { gap: 3px; }
+  .screen .shipmentActions > :is(a, button) { padding-inline: 4px; }
+  .shipmentActions > .deleteButton { gap: 3px; }
+  .shipmentActions > .deleteButton svg { width: 16px; }
 }
