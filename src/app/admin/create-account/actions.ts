@@ -14,7 +14,7 @@ export async function createAccount(_state: FormState, form: FormData): Promise<
   const creditNote = field(form, 'creditNote').trim()
 
   if (!name || name.length > 120 || !validEmail(email) || !validNewPassword(password)) {
-    return { error: 'Enter a valid name, email, and temporary password of at least 8 characters and at most 72 bytes.' }
+    return { error: 'Enter a valid name, email, and password of at least 8 characters and at most 72 bytes.' }
   }
   if (!/^\d{1,12}(\.\d{1,2})?$/.test(balance)) {
     return { error: 'Enter a starting balance of zero or more, with up to two decimal places.' }

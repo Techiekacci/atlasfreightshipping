@@ -25,7 +25,7 @@ begin
 
   if not exists (
     select 1 from public.users
-    where id = new_account and role = 'user' and balance = 15000.25 and must_change_password
+    where id = new_account and role = 'user' and balance = 15000.25 and not must_change_password
   ) or (select count(*) from public.balance_transactions where user_id = new_account) <> 1
     or not exists (
       select 1 from public.balance_transactions
@@ -33,7 +33,7 @@ begin
         and amount = 15000.25 and created_by = administrator
         and note = 'Approved opening credit'
     ) then
-    raise exception 'Late metadata must create a profile and exactly one starting credit';
+    raise exception 'Late metadata must create a profile ready for sign-in and exactly one starting credit';
   end if;
 
   if (select count(*) from public.audit_log where target_id = new_account::text) <> 1

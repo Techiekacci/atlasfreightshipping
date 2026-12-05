@@ -18,7 +18,7 @@ Build the `role` column and a permission check helper from day one, so adding Su
 
 ## 4. Accounts
 - Public signup is disabled in auth settings. The signup page only saves a row in `signup_requests` and shows: "Contact support for further account creation process."
-- The admin creates accounts with name, email, temporary password and starting balance. The user logs in with those details and must change the password on first login.
+- The admin creates regular user accounts with a name, email, password and starting balance. Regular users sign in with the password the admin sets. A first-login password change is not required for regular users. Admin and support password-change rules still apply.
 - Passwords are hashed. Nobody can view one. Admin can only reset.
 
 ## 5. Receipt and shipment
@@ -118,7 +118,7 @@ Behavior:
 
 ## 14. Build order for Codex (one step at a time)
 1. Project setup, Supabase, tables, security rules, `AGENTS.md`
-2. Login, signup lead form, admin account creation with starting balance, password change on first login
+2. Login, signup lead form, admin account creation with starting balance, password change for staff accounts when required
 3. Audit log and admin safeguards (before other admin features)
 4. Receipt form, shipment creation, fee deduction, tracking number, QR code, ticket
 5. Track page, stage changes, location edit, dashboards
