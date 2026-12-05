@@ -9,6 +9,9 @@
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .button { display: inline-block; border: 1px solid #e8e8e8; border-radius: 8px; padding: 7px 10px; background: white; color: #111; font: inherit; cursor: pointer; text-decoration: none; }
 .button:disabled { color: #555; cursor: wait; }
-.dialog { width: min(420px, calc(100% - 32px)); border: 1px solid #e8e8e8; border-radius: 16px; padding: 18px; }
-.dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.dialog {
+  composes: form-surface form-dialog from global;
+  width: min(480px, calc(100% - 32px));
+  padding: clamp(18px, 4vw, 26px);
+}
 .dialog form { margin-top: 14px; }

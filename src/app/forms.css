@@ -1,0 +1,30 @@
+.form-surface {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 8%);
+}
+
+.form-dialog {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  color: #111;
+  box-shadow: 0 20px 52px rgb(0 0 0 / 22%);
+}
+
+.form-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+  backdrop-filter: blur(4px);
+}
+
+form :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  form :is(input:not([type='checkbox'], [type='radio'], [type='hidden']), select, textarea) {
+    font-size: max(16px, 1em);
+  }
+}

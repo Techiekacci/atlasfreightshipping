@@ -14,9 +14,7 @@
 .screen h1 + p { color: #555; margin-top: 0; }
 
 .card {
-  background: white;
-  border: 1px solid #e8e8e8;
-  border-radius: 16px;
+  composes: form-surface from global;
   padding: 20px;
 }
 
@@ -35,14 +33,14 @@
   gap: 6px;
 }
 
-.screen input, .screen textarea, .button {
+.screen :is(input, textarea, select), .button {
   border: 1px solid #e8e8e8;
   border-radius: 8px;
   font: inherit;
   padding: 10px 12px;
 }
 
-.screen input, .screen textarea { width: 100%; }
+.screen :is(input, textarea, select) { width: 100%; }
 .screen textarea { resize: vertical; }
 
 .button {
@@ -59,19 +57,122 @@
 .error { color: #9b2317; }
 
 .dialog {
+  composes: form-surface form-dialog from global;
   background: white;
-  border: 1px solid #e8e8e8;
-  border-radius: 16px;
   max-width: min(360px, calc(100% - 32px));
   padding: 20px;
   text-align: center;
 }
-
-.dialog::backdrop { background: rgb(0 0 0 / 45%); }
 
 @media (max-width: 520px) {
   .screen { padding: 0 12px; }
   .card { padding: 16px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .screen input, .screen textarea { min-width: 0; font-size: 16px; }
+}
+
+.accessPage {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background: #111;
+}
+
+body:has(.accessPage) { margin: 0; }
+body:has(.accessDialog[open]) { overflow: hidden; }
+
+.accessDialog {
+  composes: form-dialog from global;
+  width: min(512px, calc(100% - 32px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+}
+
+.accessPanel {
+  composes: form-surface from global;
+  width: 100%;
+  max-width: 512px;
+  box-sizing: border-box;
+  padding: clamp(20px, 5vw, 28px);
+  color: #111;
+  font: 14px/1.45 Manrope, system-ui, sans-serif;
+}
+
+.accessHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.accessBrand {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.accessHeader h1 { margin: 6px 0 2px; font-size: clamp(1.25rem, 5vw, 1.5rem); }
+.accessHeader p { margin: 0; color: #555; }
+
+.accessClose {
+  display: grid;
+  flex: 0 0 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f6f6f6;
+  color: #111;
+  font: inherit;
+  font-size: 20px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.accessClose:hover { background: #e8e8e8; }
+
+.accessPanel .card {
+  padding: 20px 0 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.accessPanel :is(input, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d8d8d8;
+  border-radius: 10px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 16px;
+}
+
+.accessPanel input, .accessPanel .button { min-height: 44px; }
+.accessPanel textarea { resize: vertical; }
+
+.accessSwitch { margin: 16px 0 0; color: #555; }
+.accessSwitch :is(a, button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #111;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
 }

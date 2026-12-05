@@ -92,8 +92,16 @@
 .stops span:first-child { text-align: left; }
 .stops span:last-child { text-align: right; }
 .stops small { display: block; }
-.dialog { width: min(420px, calc(100% - 32px)); padding: 18px; border: 1px solid #e8e8e8; border-radius: 16px; }
-.dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.dialog {
+  composes: form-surface form-dialog from global;
+  width: min(480px, calc(100% - 32px));
+  padding: clamp(18px, 4vw, 26px);
+}
+
+.dialog h2 {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8e8e8;
+}
 
 @media (max-width: 500px) {
   .screen { padding: 0 12px; }

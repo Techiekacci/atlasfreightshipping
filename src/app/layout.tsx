@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import './forms.css'
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

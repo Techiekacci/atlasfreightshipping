@@ -1,10 +1,12 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { AuthAccessDialog, type AuthMode } from '../(auth)/auth-access'
 import { landingMarkup } from './landing-markup'
 
 export function Landing() {
   const rootRef = useRef<HTMLDivElement>(null)
+  const [authMode, setAuthMode] = useState<AuthMode | null>(null)
 
   useEffect(() => {
     const root = rootRef.current
@@ -63,6 +65,15 @@ export function Landing() {
 
     function handleClick(event: MouseEvent) {
       if (!(event.target instanceof Element)) return
+      const authLink = event.target.closest<HTMLAnchorElement>('a[href="/signup"], a[href="/login"]')
+      if (authLink && root!.contains(authLink) && !event.defaultPrevented &&
+        event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+        typeof HTMLDialogElement.prototype.showModal === 'function') {
+        event.preventDefault()
+        setAuthMode(authLink.pathname === '/signup' ? 'signup' : 'login')
+        return
+      }
+
       const control = event.target.closest<HTMLElement>('[data-home-action]')
       const action = control?.dataset.homeAction
       const value = control?.dataset.homeValue ?? ''
@@ -148,10 +159,13 @@ export function Landing() {
   }, [])
 
   return (
-    <div
-      ref={rootRef}
-      className="atlas-home antialiased selection:bg-uthao-orange selection:text-white"
-      dangerouslySetInnerHTML={{ __html: landingMarkup }}
-    />
+    <>
+      <div
+        ref={rootRef}
+        className="atlas-home antialiased selection:bg-uthao-orange selection:text-white"
+        dangerouslySetInnerHTML={{ __html: landingMarkup }}
+      />
+      <AuthAccessDialog mode={authMode} onClose={() => setAuthMode(null)} onSwitch={setAuthMode} />
+    </>
   )
 }

@@ -12,9 +12,7 @@
 }
 
 .card {
-  background: #ffffff;
-  border: 1px solid #e8e8e8;
-  border-radius: 10px;
+  composes: form-surface from global;
   padding: 1.1rem;
   display: flex;
   flex-direction: column;
@@ -23,6 +21,8 @@
 
 .card h2 {
   margin: 0;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid #e8e8e8;
   font-size: 1.02rem;
   color: #111;
 }
