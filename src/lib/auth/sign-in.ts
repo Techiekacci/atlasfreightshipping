@@ -2,7 +2,7 @@ import 'server-only'
 import { redirect } from 'next/navigation'
 import { getActiveAccount } from './account'
 import { emailField, field, validEmail, type FormState } from './fields'
-import { allowAuthAttempt, recordLoginActivity } from './security'
+import { recordLoginActivity } from './security'
 import { createSupabaseSessionClient } from '../supabase/session'
 
 export async function signIn(form: FormData, adminPortal: boolean): Promise<FormState> {
@@ -10,7 +10,6 @@ export async function signIn(form: FormData, adminPortal: boolean): Promise<Form
   const password = field(form, 'password')
   const invalid = { error: 'The email or password is incorrect, or the account is unavailable.' }
   if (!validEmail(email) || !password || password.length > 1024) return invalid
-  if (!await allowAuthAttempt('login', email)) return { error: 'Too many sign-in attempts. Try again later.' }
 
   const client = await createSupabaseSessionClient(true)
   const { error } = await client.auth.signInWithPassword({ email, password })

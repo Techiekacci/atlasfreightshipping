@@ -4,7 +4,6 @@ import { headers } from 'next/headers'
 import { createSupabaseServiceClient } from '../supabase/server'
 
 const rules = {
-  login: { account: 8, network: 60, seconds: 600 },
   signup: { account: 3, network: 25, seconds: 3600 },
   mfa: { account: 8, network: 60, seconds: 600 },
   reauthenticate: { account: 8, network: 60, seconds: 600 },

@@ -88,7 +88,7 @@ Behavior:
 4. **Required note** on every credit, debit or refund.
 5. **Hidden admin login path**, with the role checked on the server on every request.
 6. **Soft delete** for users, shipments and receipts. Deleted records are hidden, not removed.
-7. Rate-limit login and the signup form. Track failed logins and active sessions.
+7. Rate-limit signup, two-factor verification, and admin password re-entry. Track failed logins and active sessions. Password sign-in uses Supabase Auth without an additional AtlasFreightShipping lockout.
 
 ## 11. Data model
 - `users`: id, name, email, role (`user`, `support`, `super_admin`), balance, status, must_change_password, deleted_at
