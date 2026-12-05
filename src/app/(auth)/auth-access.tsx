@@ -22,7 +22,12 @@ function AuthPanel({ mode, titleId, onClose, onSwitch }: {
     <div className={styles.accessPanel}>
       <header className={styles.accessHeader}>
         <div>
-          <span className={styles.accessBrand}>AtlasFreightShipping</span>
+          {onSwitch ? (
+            <div className={styles.accessToggle} role="group" aria-label="Account access" data-mode={mode}>
+              <button type="button" aria-pressed={!isLogin} onClick={() => onSwitch('signup')}>Sign up</button>
+              <button type="button" aria-pressed={isLogin} onClick={() => onSwitch('login')}>Login</button>
+            </div>
+          ) : <span className={styles.accessBrand}>AtlasFreightShipping</span>}
           <h1 id={titleId}>{isLogin ? 'Log in' : 'Request an account'}</h1>
           <p>{isLogin ? 'Enter the email and password for your account.' : 'Tell us about yourself and our support team will reach out.'}</p>
         </div>
@@ -51,14 +56,12 @@ function AuthPanel({ mode, titleId, onClose, onSwitch }: {
         </AccountForm>
       )}
 
-      <p className={styles.accessSwitch}>
-        {isLogin ? 'Need an account?' : 'Already have an account?'}{' '}
-        {onSwitch ? (
-          <button type="button" onClick={() => onSwitch(otherMode)}>{otherLabel}</button>
-        ) : (
+      {!onSwitch && (
+        <p className={styles.accessSwitch}>
+          {isLogin ? 'Need an account?' : 'Already have an account?'}{' '}
           <Link href={`/${otherMode}`}>{otherLabel}</Link>
-        )}
-      </p>
+        </p>
+      )}
     </div>
   )
 }

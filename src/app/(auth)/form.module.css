@@ -90,6 +90,54 @@ body:has(.accessDialog[open]) { overflow: hidden; }
   padding: 0;
   border: 0;
   border-radius: 24px;
+  max-height: calc(100dvh - 24px);
+}
+
+.accessDialog .accessPanel { padding: clamp(18px, 5.5vw, 28px); }
+.accessDialog .accessHeader { padding-bottom: 12px; gap: 10px; }
+.accessDialog .accessHeader > div { flex: 1; min-width: 0; }
+.accessDialog .accessHeader h1 { margin-top: 12px; }
+.accessDialog .accessPanel .card { padding-top: 12px; }
+.accessDialog .grid { gap: 12px; }
+.accessDialog .button { margin-top: 14px; }
+
+.accessToggle {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 3px;
+  border-radius: 999px;
+  background: #f1f1f1;
+}
+
+.accessToggle::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: inherit;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 14%);
+  transition: transform 180ms ease;
+}
+
+.accessToggle[data-mode='login']::before { transform: translateX(100%); }
+.accessToggle button {
+  min-height: 38px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.accessToggle button[aria-pressed='true'] { color: #111; }
+
+@media (prefers-reduced-motion: reduce) {
+  .accessToggle::before { transition: none; }
 }
 
 .accessPanel {
@@ -166,7 +214,7 @@ body:has(.accessDialog[open]) { overflow: hidden; }
 .accessPanel textarea { resize: vertical; }
 
 .accessSwitch { margin: 16px 0 0; color: #555; }
-.accessSwitch :is(a, button) {
+.accessSwitch a {
   padding: 0;
   border: 0;
   background: none;
