@@ -34,7 +34,7 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
         <h1>Receipt and ticket</h1>
         <div className={styles.actions}>
           <PrintButton />
-          <Link className={styles.outline} href="/account">Back to your account</Link>
+          <Link className={styles.outline} href="/dashboard">Back to dashboard</Link>
         </div>
       </div>
       <article className={`${styles.card} ${styles.ticket}`}>
