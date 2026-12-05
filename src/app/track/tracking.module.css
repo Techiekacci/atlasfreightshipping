@@ -125,7 +125,9 @@ body:has(.lookup) { margin: 0; }
 
 .lookupHero {
   padding: clamp(22px, 5vw, 44px) 20px 84px;
-  background: linear-gradient(135deg, #0b1f3a, #154273);
+  background:
+    linear-gradient(110deg, rgb(11 31 58 / 87%), rgb(11 31 58 / 58%)),
+    #0b1f3a url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=2000&q=85') center 58% / cover no-repeat;
   border-radius: 0 0 28px 28px;
   color: #fff;
 }
