@@ -9,7 +9,11 @@ export async function createSupabaseSessionClient(writable = false, onReadOnlyRe
 
   const cookieStore = await cookies()
   return createServerClient(url, key, {
-    cookieOptions: { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' },
+    cookieOptions: {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production' && process.env.ATLAS_LOCAL_HTTP_PREVIEW !== '1',
+      sameSite: 'lax',
+    },
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (updates) => {
