@@ -111,3 +111,91 @@
 }
 
 @media print { .noPrint { display: none; } .card { break-inside: avoid; } }
+
+body:has(.lookup) { margin: 0; }
+
+.screen.lookup {
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0 0 40px;
+  background: #f3f6fa;
+  color: #0b1f3a;
+}
+
+.lookupHero {
+  padding: clamp(22px, 5vw, 44px) 20px 84px;
+  background: linear-gradient(135deg, #0b1f3a, #154273);
+  border-radius: 0 0 28px 28px;
+  color: #fff;
+}
+
+.lookupIntro, .lookupContent {
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+}
+
+.lookupHome {
+  display: inline-block;
+  padding-block: 8px;
+  color: #f6c945;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lookupHome:hover { text-decoration: underline; }
+.lookupHero h1 {
+  margin: 26px 0 10px;
+  font-size: clamp(30px, 7vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+.lookupIntro p { max-width: 360px; margin: 0; color: #dbe6f3; }
+
+.lookupContent {
+  position: relative;
+  width: calc(100% - 40px);
+  margin-top: -50px;
+}
+
+.lookupContent .card {
+  gap: 14px;
+  padding: clamp(16px, 4vw, 26px);
+  border: 1px solid #dbe5ef;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgb(11 31 58 / 9%);
+}
+
+.lookupContent input {
+  min-height: 48px;
+  border-color: #cdd9e7;
+  background: #f5f8fc;
+  font-size: 16px;
+  letter-spacing: .03em;
+}
+
+.lookupContent .button {
+  min-height: 48px;
+  border-color: #f6c945;
+  background: #f6c945;
+  color: #0b1f3a;
+}
+
+.lookupContent .button:hover { background: #eab92e; }
+.lookupHome:focus-visible, .lookupContent :is(input, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.lookupHint {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 18px 0 0;
+  color: #475569;
+}
+
+.lookupHint svg { flex: 0 0 20px; }
