@@ -10,6 +10,7 @@ type OwnedShipment = {
   origin: string
   destination: string
   current_location: string
+  public_update?: string | null
   eta: string | null
 }
 
@@ -19,7 +20,7 @@ type PublicTracking = Omit<OwnedShipment, 'id' | 'receipt_id'> & {
   weight: number
   receiver: string
   photo_path: string | null
-  updates: Array<{ stage: ShipmentStage; location: string; created_at: string }>
+  updates: Array<{ stage: ShipmentStage; location: string; created_at: string; public_update?: string | null }>
 }
 
 export async function getPublicTracking(number: string) {
@@ -32,15 +33,24 @@ export const shipmentPageSize = 20
 
 export async function getOwnedShipments(userId: string, number: string, status: ShipmentStage | null, page: number) {
   const offset = (page - 1) * shipmentPageSize
-  let query = createSupabaseServiceClient().from('shipments')
-    .select('id, receipt_id, tracking_number, status, origin, destination, current_location, eta, receipts!inner(voided_at)', { count: 'exact' })
-    .eq('user_id', userId).is('deleted_at', null).is('receipts.voided_at', null)
-    .order('created_at', { ascending: false }).order('id', { ascending: false })
-    .range(offset, offset + shipmentPageSize - 1)
-  if (number) query = query.ilike('tracking_number', `%${number}%`)
-  if (status) query = query.eq('status', status)
-  const { data, count, error } = await query
+  const client = createSupabaseServiceClient()
+  const columns = 'id, receipt_id, tracking_number, status, origin, destination, current_location, eta, receipts!inner(voided_at)'
+  function shipmentsQuery(selection: string) {
+    let query = client.from('shipments')
+      .select(selection, { count: 'exact' })
+      .eq('user_id', userId).is('deleted_at', null).is('receipts.voided_at', null)
+      .order('created_at', { ascending: false }).order('id', { ascending: false })
+      .range(offset, offset + shipmentPageSize - 1)
+    if (number) query = query.ilike('tracking_number', `%${number}%`)
+    if (status) query = query.eq('status', status)
+    return query
+  }
+
+  const result = await shipmentsQuery(`${columns}, public_update`)
+  const { data, count, error } = result.error?.code === '42703' && result.error.message.includes('public_update')
+    ? await shipmentsQuery(columns)
+    : result
   if (error?.code === 'PGRST103') return { shipments: [], count: 0 }
   if (error) throw new Error('Unable to load your shipments.')
-  return { shipments: data as OwnedShipment[], count: count ?? 0 }
+  return { shipments: (data ?? []) as unknown as OwnedShipment[], count: count ?? 0 }
 }

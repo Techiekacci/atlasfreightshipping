@@ -31,14 +31,14 @@ Build the `role` column and a permission check helper from day one, so adding Su
 Pending, Picked up, In transit, Out for delivery, Delivered.
 - Forward only. No skipping, no going back. Delivered is final.
 - Pending and Picked up location = origin, locked.
-- In transit location = current place, **the only user-editable location**. Editable only while In transit.
+- In transit location = current place, **the only user-editable location**. Users can also edit the short public update text while in transit. The server records the save time. Users cannot set the date or time.
 - Out for delivery and Delivered location = destination, locked.
 - Every stage change and location edit adds a timestamped `shipment_updates` row. Nothing is overwritten or deleted.
 - The server enforces all of this. Reject direct requests that break it.
 
 ## 7. Track page (public)
-Show: tracking number, status, progress bar, timeline, current location, ETA, package photo, description, weight, origin, destination, receiver name partly masked.
-Never show: sender phone or address, receiver phone or full address, declared value, fee, receipt number, payment info.
+Show: tracking number, status, progress bar, timeline, current location, ETA, package photo, description, weight, origin, destination, receiver name partly masked. Use the same lookup layout for tracking results. Show the timeline from Pending to Delivered, with green checks for completed stages and gray Pending badges for future stages. Show the current stage, its latest location and timestamp, and any public in-transit update text.
+Never show: sender phone or address, receiver phone or full address, declared value, fee, receipt number, payment info, or private shipment notes.
 
 ## 8. Balance and top-ups
 - One currency (NGN). Balance changes only through `balance_transactions` (ledger). Types: `topup`, `shipment_fee`, `admin_credit`, `admin_debit`, `refund`.

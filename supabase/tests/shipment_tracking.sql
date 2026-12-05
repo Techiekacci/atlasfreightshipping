@@ -45,6 +45,26 @@ begin
   if public.update_atlas_shipment(owner_id, shipment.id, 'in_transit', 'Ibadan', 'in_transit', 'Kano', null) <> 'stale' then
     raise exception 'A stale location change must be refused';
   end if;
+  if public.update_atlas_shipment(owner_id, shipment.id, 'in_transit', 'Ilorin', 'in_transit', 'Ilorin',
+    'Private timeline note', null, 'Arrived at the sorting hub') <> 'updated' then
+    raise exception 'Public text can change without changing the location';
+  end if;
+  if public.update_atlas_shipment(other_id, shipment.id, 'in_transit', 'Ilorin', 'in_transit', 'Ilorin',
+    null, 'Arrived at the sorting hub', 'Unauthorized update') <> 'unavailable'
+    or public.update_atlas_shipment(owner_id, shipment.id, 'in_transit', 'Ilorin', 'in_transit', 'Ilorin',
+      null, null, 'Stale edit') <> 'stale'
+    or public.update_atlas_shipment(owner_id, shipment.id, 'in_transit', 'Ilorin', 'out_for_delivery', null,
+      null, 'Arrived at the sorting hub', 'Not in transit') <> 'invalid_public_update' then
+    raise exception 'Other owners, stale public edits, and public text outside transit must be refused';
+  end if;
+  projection := public.get_atlas_public_tracking(shipment.tracking_number);
+  if projection -> 'updates' -> 0 ->> 'public_update' is distinct from 'Arrived at the sorting hub'
+    or projection -> 'updates' -> 0 ->> 'location' is distinct from 'Ilorin'
+    or (projection -> 'updates' -> 0 ->> 'created_at')::timestamptz < transaction_timestamp()
+    or projection -> 'updates' -> 0 ->> 'created_at' is null
+    or projection::text like '%Private timeline note%' then
+    raise exception 'The public update must have a server timestamp and must exclude private notes';
+  end if;
   if public.update_atlas_shipment(owner_id, shipment.id, 'in_transit', 'Ilorin', 'out_for_delivery', null, null) <> 'updated' then
     raise exception 'Out for delivery must automatically switch to the destination';
   end if;
@@ -58,7 +78,7 @@ begin
   projection := public.get_atlas_public_tracking(shipment.tracking_number);
   if projection is null or projection ->> 'receiver' <> 'P•••' or projection ->> 'destination' <> 'Abuja'
     or projection ->> 'current_location' <> 'Abuja' or projection ->> 'status' <> 'delivered'
-    or jsonb_array_length(projection -> 'updates') <> 6
+    or jsonb_array_length(projection -> 'updates') <> 7
     or projection -> 'updates' -> 0 ->> 'stage' <> 'delivered'
     or projection ?| array['sender_phone', 'sender_address', 'receiver_phone', 'receiver_address', 'declared_value', 'fee', 'receipt_number', 'user_id']
     or projection::text ~ '08087654321|08012345678|Private Sender Address|Private Receiver Address|Private Receiver Name|Private timeline note|123456' then
@@ -66,7 +86,8 @@ begin
   end if;
 
   if has_function_privilege('anon', 'public.get_atlas_public_tracking(text)', 'execute')
-    or has_function_privilege('authenticated', 'public.update_atlas_shipment(uuid,uuid,public.shipment_stage,text,public.shipment_stage,text,text)', 'execute') then
+    or has_function_privilege('authenticated', 'public.update_atlas_shipment(uuid,uuid,public.shipment_stage,text,public.shipment_stage,text,text)', 'execute')
+    or has_function_privilege('authenticated', 'public.update_atlas_shipment(uuid,uuid,public.shipment_stage,text,public.shipment_stage,text,text,text,text)', 'execute') then
     raise exception 'Browser clients must not bypass the tracking and update routes';
   end if;
 end;

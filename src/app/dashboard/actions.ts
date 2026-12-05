@@ -7,13 +7,13 @@ import { receiptIdPattern } from '../../lib/receipts/fields'
 import { isStage } from '../../lib/shipments/stages'
 import { createSupabaseServiceClient } from '../../lib/supabase/server'
 
-const allowedFields = new Set(['shipmentId', 'expectedStage', 'expectedLocation', 'stage', 'location', 'note'])
+const allowedFields = new Set(['shipmentId', 'expectedStage', 'expectedLocation', 'expectedPublicUpdate', 'stage', 'location', 'note', 'publicUpdate'])
 
 export async function updateShipment(_state: FormState, form: FormData): Promise<FormState> {
   const account = await requireAccount(true)
   if (account.role !== 'user' && account.role !== 'super_admin') return { error: 'Shipment updates are unavailable.' }
   if (Array.from(form.keys()).some(key => !allowedFields.has(key) && !key.startsWith('$ACTION_'))) {
-    return { error: 'Only the stage and in-transit location can be changed.' }
+    return { error: 'Only shipment stages, in-transit details, and notes can be updated.' }
   }
 
   const shipmentId = field(form, 'shipmentId')
@@ -22,10 +22,15 @@ export async function updateShipment(_state: FormState, form: FormData): Promise
   const stage = field(form, 'stage')
   const location = field(form, 'location').trim()
   const note = field(form, 'note').trim()
+  const expectedPublicUpdate = field(form, 'expectedPublicUpdate')
+  const publicUpdate = field(form, 'publicUpdate').trim()
   if (!receiptIdPattern.test(shipmentId) || !isStage(expectedStage) || !isStage(stage)
-    || !expectedLocation || expectedLocation.length > 120 || location.length > 120 || note.length > 500) {
-    return { error: 'Check the stage, location, and note, then try again.' }
+    || !expectedLocation || expectedLocation.length > 120 || location.length > 120 || note.length > 500
+    || publicUpdate.length > 120 || expectedPublicUpdate.length > 120) {
+    return { error: 'Check the stage, location, update text, and note, then try again.' }
   }
+
+  if (publicUpdate && stage !== 'in_transit') return { error: 'Public update text can only be edited during transit.' }
 
   const { data, error } = await createSupabaseServiceClient().rpc('update_atlas_shipment', {
     account_id: account.id,
@@ -35,7 +40,12 @@ export async function updateShipment(_state: FormState, form: FormData): Promise
     desired_stage: stage,
     desired_location: location || null,
     update_note: note || null,
+    ...(expectedPublicUpdate || publicUpdate ? {
+      expected_public_update: expectedPublicUpdate || null,
+      desired_public_update: publicUpdate || null,
+    } : {}),
   })
+  if (error?.code === 'PGRST202' && publicUpdate) return { error: 'Public update text is unavailable until the tracking database update is applied.' }
   if (error) return { error: 'The update could not be saved. Try again.' }
   if (data === 'stale') {
     revalidatePath('/dashboard')
@@ -44,7 +54,8 @@ export async function updateShipment(_state: FormState, form: FormData): Promise
   if (data === 'invalid_stage') return { error: 'Move forward one stage at a time.' }
   if (data === 'locked_location') return { error: 'You can only edit the location for In transit.' }
   if (data === 'invalid_location') return { error: 'Enter the current city or area for In transit.' }
-  if (data === 'no_change') return { error: 'Choose a different location or move to the next stage.' }
+  if (data === 'no_change') return { error: 'Change the location or public update text, or move to the next stage.' }
+  if (data === 'invalid_public_update') return { error: 'Use up to 120 characters for the in-transit update.' }
   if (data !== 'updated') return { error: 'This shipment is unavailable or already delivered.' }
 
   revalidatePath('/dashboard')

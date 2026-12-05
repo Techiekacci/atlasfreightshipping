@@ -5,7 +5,7 @@ import { stages, stageLabels, type ShipmentStage } from '../../lib/shipments/sta
 import styles from '../track/tracking.module.css'
 import { updateShipment } from './actions'
 
-export function UpdateShipment({ id, stage, currentLocation }: { id: string; stage: ShipmentStage; currentLocation: string }) {
+export function UpdateShipment({ id, stage, currentLocation, publicUpdate }: { id: string; stage: ShipmentStage; currentLocation: string; publicUpdate: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [state, action, pending] = useActionState(updateShipment, {})
   const nextStage = stages[stages.indexOf(stage) + 1]
@@ -31,18 +31,25 @@ export function UpdateShipment({ id, stage, currentLocation }: { id: string; sta
           <input type="hidden" name="shipmentId" value={id} />
           <input type="hidden" name="expectedStage" value={stage} />
           <input type="hidden" name="expectedLocation" value={currentLocation} />
+          <input type="hidden" name="expectedPublicUpdate" value={publicUpdate} />
           <label>Move to stage
             <select name="stage" value={selected} onChange={event => select(event.target.value as ShipmentStage)}>
-              {stage === 'in_transit' && <option value={stage}>In transit (edit location)</option>}
+              {stage === 'in_transit' && <option value={stage}>In transit (edit update)</option>}
               <option value={nextStage}>{stageLabels[nextStage]}</option>
             </select>
           </label>
           {selected === 'in_transit' && (
-            <label>Current location
-              <input name="location" defaultValue={stage === 'in_transit' ? currentLocation : ''} placeholder="City or area" maxLength={120} required />
-            </label>
+            <>
+              <label>Current location
+                <input name="location" defaultValue={stage === 'in_transit' ? currentLocation : ''} placeholder="City or area" maxLength={120} required />
+              </label>
+              <label>Public update (optional)
+                <input name="publicUpdate" defaultValue={publicUpdate} placeholder="Arrived at the sorting hub" maxLength={120} aria-describedby={`public-update-help-${id}`} />
+                <small id={`public-update-help-${id}`}>Shown on the tracking page. Leave out names, addresses and phone numbers.</small>
+              </label>
+            </>
           )}
-          <label>Note (optional)<textarea name="note" rows={2} maxLength={500} /></label>
+          <label>Private note (optional)<textarea name="note" rows={2} maxLength={500} /></label>
           {state.error && <p role="alert" className={styles.error}>{state.error}</p>}
           <div className={styles.actions}>
             <button type="button" className={styles.button} onClick={() => dialog.current?.close()} disabled={pending}>Cancel</button>

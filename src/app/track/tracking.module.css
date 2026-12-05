@@ -61,20 +61,62 @@
 .steps span { position: relative; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 6px; border-radius: 50%; color: #555; background: #e8e8e8; }
 .steps li[data-reached='true'] span { background: #1e9e5a; color: white; }
 .steps time { display: block; font-weight: 400; color: #555; }
-.timeline { list-style: none; padding: 0 0 0 34px; margin: 0; }
-.timeline li { position: relative; padding-bottom: 22px; }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline li:not(:last-child)::before { content: ''; position: absolute; left: -24px; top: 22px; bottom: 0; width: 2px; background: #1e9e5a; }
-.timeline li::after { content: '✓' / ''; position: absolute; left: -34px; top: 0; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #1e9e5a; color: white; font-size: 12px; }
+.timeline { list-style: none; padding: 0; margin: 12px 0 0; }
+.timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px 8px 14px;
+}
+
+.timeline > li[aria-current] { border-radius: 12px; background: #e8f1fd; }
+.timeline > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 20px;
+  bottom: -20px;
+  width: 2px;
+  background: #cbd5e1;
+}
+
+.timeline > li[data-completed='true']:not([aria-current])::before { background: #1e9e5a; }
+
+.timelineMarker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 2px solid #9aa3b5;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 13px;
+}
+
+.timeline > li[aria-current] .timelineMarker {
+  border-color: #154273;
+  background: radial-gradient(circle, #154273 40%, #fff 43%);
+}
+
+.timeline > li[data-completed='true'] .timelineMarker {
+  border-color: #1e9e5a;
+  background: #1e9e5a;
+  color: #fff;
+}
+
+.timeline > li[data-upcoming='true'] { color: #555; }
+.timelineEntry { overflow-wrap: anywhere; }
+.timelineLocation, .timelineHistory { margin: 4px 0 0; font-size: 12px; }
+.timelineHistory summary { cursor: pointer; width: fit-content; }
+.timelineHistory ul { margin: 4px 0 0; padding-left: 18px; }
 .eta { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; }
 .eta dt { color: #555; }
 .eta dd { margin: 0; font-weight: 700; }
-.timeline .expected { color: #555; }
-.timeline .expected::after { content: ''; background: #e8e8e8; }
-.timeline .expected::before { background: #e8e8e8; }
-.timeline .tag { margin-left: 6px; }
 .timeline .stageDescription { margin: 3px 0; }
-.timeline div, .timeline .expected time, .values dt { font-size: 12px; }
+.values dt { font-size: 12px; }
 .values dt { display: block; }
 .values, .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .values { margin: 0; }
@@ -273,3 +315,15 @@ body:has(.lookup) { margin: 0; }
 }
 
 .lookupHint svg { flex: 0 0 20px; }
+
+.lookupResults {
+  max-width: 880px;
+  margin: 20px auto 0;
+}
+
+.lookupResults .trackingScreen { padding-bottom: 0; }
+
+@media print {
+  .screen.lookup { background: white; padding: 0; }
+  .lookupResults { max-width: none; margin: 0; }
+}
