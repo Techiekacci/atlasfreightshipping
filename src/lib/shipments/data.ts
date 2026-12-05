@@ -11,6 +11,7 @@ type OwnedShipment = {
   destination: string
   current_location: string
   public_update?: string | null
+  public_update_description?: string | null
   eta: string | null
 }
 
@@ -20,7 +21,13 @@ type PublicTracking = Omit<OwnedShipment, 'id' | 'receipt_id'> & {
   weight: number
   receiver: string
   photo_path: string | null
-  updates: Array<{ stage: ShipmentStage; location: string; created_at: string; public_update?: string | null }>
+  updates: Array<{
+    stage: ShipmentStage
+    location: string
+    created_at: string
+    public_update?: string | null
+    public_update_description?: string | null
+  }>
 }
 
 export async function getPublicTracking(number: string) {
@@ -46,10 +53,14 @@ export async function getOwnedShipments(userId: string, number: string, status: 
     return query
   }
 
-  const result = await shipmentsQuery(`${columns}, public_update`)
-  const { data, count, error } = result.error?.code === '42703' && result.error.message.includes('public_update')
-    ? await shipmentsQuery(columns)
-    : result
+  let result = await shipmentsQuery(`${columns}, public_update, public_update_description`)
+  if (result.error?.code === '42703' && result.error.message.includes('public_update_description')) {
+    result = await shipmentsQuery(`${columns}, public_update`)
+  }
+  if (result.error?.code === '42703' && result.error.message.includes('public_update')) {
+    result = await shipmentsQuery(columns)
+  }
+  const { data, count, error } = result
   if (error?.code === 'PGRST103') return { shipments: [], count: 0 }
   if (error) throw new Error('Unable to load your shipments.')
   return { shipments: (data ?? []) as unknown as OwnedShipment[], count: count ?? 0 }

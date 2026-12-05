@@ -73,129 +73,133 @@ export const landingMarkup = (showDashboard: boolean) => String.raw`
         </div>
 
         <!-- TOP FLOATING NAVIGATION BAR -->
-        <nav class="relative z-30 flex items-center justify-between px-5 py-5 sm:px-8 sm:py-6">
-          <!-- Brand Logo -->
-          <a href="#" class="flex items-center gap-2 group focus:outline-none">
-            <div class="w-8 h-8 rounded-lg bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center group-hover:bg-uthao-orange transition-colors">
-              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
-                <path d="M5 4V13C5 16.866 8.13401 20 12 20C15.866 20 19 16.866 19 13V4" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
-                <path d="M9.5 4V12.5C9.5 13.8807 10.6193 15 12 15C13.3807 15 14.5 13.8807 14.5 12.5V4" stroke="#F6C945" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span class="text-white font-semibold text-xl tracking-tight">AtlasFreightShipping</span>
-          </a>
-
-          <!-- Center Translucent Glass Pill Navigation (Desktop) -->
-          <div class="hidden lg:flex items-center gap-1 glass-nav rounded-full px-2 py-1.5 text-sm text-white/95">
-            <a href="#" class="px-4 py-1.5 rounded-full bg-white/15 font-medium text-white transition">Home</a>
-
-            <!-- Services Dropdown -->
-            <div class="relative" id="servicesDropdownWrapper">
-              <button
-                type="button"
-                data-home-action="toggleNavDropdown" data-home-value="servicesMenu"
-                class="px-4 py-1.5 rounded-full hover:bg-white/10 transition flex items-center gap-1.5 focus:outline-none"
-              >
-                <span>Services</span>
-                <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        <div class="hero-navigation">
+          <nav class="relative z-30 flex items-center justify-between px-5 py-5 sm:px-8 sm:py-6">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2 group focus:outline-none">
+              <div class="w-8 h-8 rounded-lg bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center group-hover:bg-uthao-orange transition-colors">
+                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 4V13C5 16.866 8.13401 20 12 20C15.866 20 19 16.866 19 13V4" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M9.5 4V12.5C9.5 13.8807 10.6193 15 12 15C13.3807 15 14.5 13.8807 14.5 12.5V4" stroke="#F6C945" stroke-width="2.2" stroke-linecap="round"/>
                 </svg>
-              </button>
-              <div id="servicesMenu" class="hidden absolute left-0 mt-3 w-64 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/15 shadow-2xl p-2 text-left z-50">
-                <a href="#services" data-home-action="closeAllDropdowns" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition">
-                  <span class="w-8 h-8 rounded-lg bg-uthao-orange/20 text-uthao-orange flex items-center justify-center shrink-0 mt-0.5">🚢</span>
-                  <div>
-                    <p class="text-sm font-medium text-white">Ocean Contract (FCL/LCL)</p>
-                    <p class="text-xs text-slate-400">Guaranteed space & fixed rates</p>
-                  </div>
-                </a>
-                <a href="#tracking-features" data-home-action="closeAllDropdowns" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition">
-                  <span class="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">📊</span>
-                  <div>
-                    <p class="text-sm font-medium text-white">Shipment Tracking</p>
-                    <p class="text-xs text-slate-400">Shipment stages and delivery updates</p>
-                  </div>
-                </a>
-                <a href="#services" data-home-action="closeAllDropdowns" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition">
-                  <span class="w-8 h-8 rounded-lg bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">❄️</span>
-                  <div>
-                    <p class="text-sm font-medium text-white">Cold Chain & Reefer</p>
-                    <p class="text-xs text-slate-400">Temperature-controlled containers</p>
-                  </div>
-                </a>
-                <a href="#services" data-home-action="closeAllDropdowns" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition">
-                  <span class="w-8 h-8 rounded-lg bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">🛃</span>
-                  <div>
-                    <p class="text-sm font-medium text-white">Customs & Port Clearance</p>
-                    <p class="text-xs text-slate-400">Automated digital border filings</p>
-                  </div>
-                </a>
               </div>
-            </div>
-
-            <!-- Resources Dropdown -->
-            <div class="relative" id="resourcesDropdownWrapper">
-              <button
-                type="button"
-                data-home-action="toggleNavDropdown" data-home-value="resourcesMenu"
-                class="px-4 py-1.5 rounded-full hover:bg-white/10 transition flex items-center gap-1.5 focus:outline-none"
-              >
-                <span>Resources</span>
-                <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div id="resourcesMenu" class="hidden absolute left-0 mt-3 w-60 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/15 shadow-2xl p-2 text-left z-50">
-                <a href="#tracking-features" data-home-action="closeAllDropdowns" class="block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition">
-                  <p class="text-sm font-medium text-white">Tracking Features</p>
-                  <p class="text-xs text-slate-400">Delivery stages, location, and timeline</p>
-                </a>
-                <a href="#testimonials" data-home-action="closeAllDropdowns" class="block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition">
-                  <p class="text-sm font-medium text-white">Customer Testimonials</p>
-                  <p class="text-xs text-slate-400">Read customer shipping experiences</p>
-                </a>
-                <button type="button" data-home-action="find-tracking" class="w-full text-left block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition">
-                  <p class="text-sm font-medium text-white">Track a Shipment</p>
-                  <p class="text-xs text-slate-400">Enter the tracking number on your receipt</p>
-                </button>
-              </div>
-            </div>
-
-            <a href="#service-overview" class="px-4 py-1.5 rounded-full hover:bg-white/10 transition">About</a>
-            <a href="#footer-careers" class="px-4 py-1.5 rounded-full hover:bg-white/10 transition">Career</a>
-          </div>
-
-          <!-- Right CTA + Mobile Menu Button -->
-          <div class="flex items-center gap-2.5">
-            <a href="${showDashboard ? '/dashboard' : '/signup'}" class="group inline-flex items-center gap-2.5 glass-nav hover:bg-white/20 text-white text-sm font-medium pl-4 pr-1.5 py-1.5 rounded-full transition-colors duration-200 cursor-pointer"><span>${showDashboard ? 'Dashboard' : 'Get Started'}</span>
-              <span class="w-7 h-7 rounded-full bg-black/25 group-hover:bg-black/40 flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H8M17 7V16" />
-                </svg>
-              </span>
+              <span class="text-white font-semibold text-xl tracking-tight">AtlasFreightShipping</span>
             </a>
 
-            <!-- Mobile Hamburger -->
-            <button
-              type="button"
-              data-home-action="toggleMobileMenu"
-              aria-label="Toggle Menu"
-              class="lg:hidden w-10 h-10 rounded-full glass-nav flex items-center justify-center text-white hover:bg-white/20 transition"
-            >
-              <svg id="mobileMenuIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </button>
-          </div>
-        </nav>
+            <!-- Center Translucent Glass Pill Navigation (Desktop) -->
+            <div class="hidden lg:flex items-center gap-1 glass-nav rounded-full px-2 py-1.5 text-sm text-white/95">
+              <a href="#" class="px-4 py-1.5 rounded-full bg-white/15 font-medium text-white transition">Home</a>
 
-        <!-- Mobile Slide-Down Menu -->
-        <div id="mobileMenu" class="hidden lg:hidden relative z-30 mx-5 mb-4 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/15 p-4 text-white space-y-2">
-          <a href="#" data-home-action="toggleMobileMenu" class="block px-3 py-2 rounded-xl bg-white/10 font-medium">Home</a>
-          <a href="#services" data-home-action="toggleMobileMenu" class="block px-3 py-2 rounded-xl hover:bg-white/10">Services</a>
-          <a href="#tracking-features" data-home-action="toggleMobileMenu" class="block px-3 py-2 rounded-xl hover:bg-white/10">Tracking Features</a>
-          <a href="#service-overview" data-home-action="toggleMobileMenu" class="block px-3 py-2 rounded-xl hover:bg-white/10">About AtlasFreightShipping</a>
-          <a href="#footer-careers" data-home-action="toggleMobileMenu" class="block px-3 py-2 rounded-xl hover:bg-white/10">Careers</a>
+              <!-- Services Dropdown -->
+              <div class="relative" id="servicesDropdownWrapper">
+                <button
+                  type="button"
+                  data-home-action="toggleNavDropdown" data-home-value="servicesMenu"
+                  class="px-4 py-1.5 rounded-full hover:bg-white/10 transition flex items-center gap-1.5 focus:outline-none"
+                >
+                  <span>Services</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div id="servicesMenu" class="hidden absolute left-0 mt-3 w-64 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/15 shadow-2xl p-2 text-left z-50">
+                  <a href="#services" data-home-action="closeAllDropdowns" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition">
+                    <span class="w-8 h-8 rounded-lg bg-uthao-orange/20 text-uthao-orange flex items-center justify-center shrink-0 mt-0.5">🚢</span>
+                    <div>
+                      <p class="text-sm font-medium text-white">Ocean Contract (FCL/LCL)</p>
+                      <p class="text-xs text-slate-400">Guaranteed space & fixed rates</p>
+                    </div>
+                  </a>
+                  <a href="#tracking-features" data-home-action="closeAllDropdowns" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition">
+                    <span class="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">📊</span>
+                    <div>
+                      <p class="text-sm font-medium text-white">Shipment Tracking</p>
+                      <p class="text-xs text-slate-400">Shipment stages and delivery updates</p>
+                    </div>
+                  </a>
+                  <a href="#services" data-home-action="closeAllDropdowns" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition">
+                    <span class="w-8 h-8 rounded-lg bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">❄️</span>
+                    <div>
+                      <p class="text-sm font-medium text-white">Cold Chain & Reefer</p>
+                      <p class="text-xs text-slate-400">Temperature-controlled containers</p>
+                    </div>
+                  </a>
+                  <a href="#services" data-home-action="closeAllDropdowns" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">🛃</span>
+                    <div>
+                      <p class="text-sm font-medium text-white">Customs & Port Clearance</p>
+                      <p class="text-xs text-slate-400">Automated digital border filings</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Resources Dropdown -->
+              <div class="relative" id="resourcesDropdownWrapper">
+                <button
+                  type="button"
+                  data-home-action="toggleNavDropdown" data-home-value="resourcesMenu"
+                  class="px-4 py-1.5 rounded-full hover:bg-white/10 transition flex items-center gap-1.5 focus:outline-none"
+                >
+                  <span>Resources</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div id="resourcesMenu" class="hidden absolute left-0 mt-3 w-60 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/15 shadow-2xl p-2 text-left z-50">
+                  <a href="#tracking-features" data-home-action="closeAllDropdowns" class="block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition">
+                    <p class="text-sm font-medium text-white">Tracking Features</p>
+                    <p class="text-xs text-slate-400">Delivery stages, location, and timeline</p>
+                  </a>
+                  <a href="#testimonials" data-home-action="closeAllDropdowns" class="block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition">
+                    <p class="text-sm font-medium text-white">Customer Testimonials</p>
+                    <p class="text-xs text-slate-400">Read customer shipping experiences</p>
+                  </a>
+                  <button type="button" data-home-action="find-tracking" class="w-full text-left block px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition">
+                    <p class="text-sm font-medium text-white">Track a Shipment</p>
+                    <p class="text-xs text-slate-400">Enter the tracking number on your receipt</p>
+                  </button>
+                </div>
+              </div>
+
+              <a href="#service-overview" class="px-4 py-1.5 rounded-full hover:bg-white/10 transition">About</a>
+              <a href="#footer-careers" class="px-4 py-1.5 rounded-full hover:bg-white/10 transition">Career</a>
+            </div>
+
+            <!-- Right CTA + Mobile Menu Button -->
+            <div class="flex items-center gap-2.5">
+              <a href="${showDashboard ? '/dashboard' : '/signup'}" class="group inline-flex items-center gap-2.5 glass-nav hover:bg-white/20 text-white text-sm font-medium pl-4 pr-1.5 py-1.5 rounded-full transition-colors duration-200 cursor-pointer"><span>${showDashboard ? 'Dashboard' : 'Get Started'}</span>
+                <span class="w-7 h-7 rounded-full bg-black/25 group-hover:bg-black/40 flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H8M17 7V16" />
+                  </svg>
+                </span>
+              </a>
+
+              <!-- Mobile Hamburger -->
+              <button
+                type="button"
+                data-home-action="toggleMobileMenu"
+                aria-label="Toggle Menu"
+                aria-controls="mobileMenu"
+                aria-expanded="false"
+                class="lg:hidden w-10 h-10 rounded-full glass-nav flex items-center justify-center text-white hover:bg-white/20 transition"
+              >
+                <svg id="mobileMenuIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+          </nav>
+
+          <!-- Mobile Slide-Down Menu -->
+          <div id="mobileMenu" class="hidden lg:hidden z-30 mx-5 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-white/15 p-4 text-white space-y-2">
+            <a href="#" class="block px-3 py-2 rounded-xl bg-white/10 font-medium">Home</a>
+            <a href="#services" class="block px-3 py-2 rounded-xl hover:bg-white/10">Services</a>
+            <a href="#tracking-features" class="block px-3 py-2 rounded-xl hover:bg-white/10">Tracking Features</a>
+            <a href="#service-overview" class="block px-3 py-2 rounded-xl hover:bg-white/10">About AtlasFreightShipping</a>
+            <a href="#footer-careers" class="block px-3 py-2 rounded-xl hover:bg-white/10">Careers</a>
+          </div>
         </div>
 
         <!-- HERO BOTTOM CONTENT: HEADLINE (LEFT) + INTERACTIVE WIDGET (RIGHT) -->

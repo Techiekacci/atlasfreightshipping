@@ -77,7 +77,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               </div>
             </div>
             <div className={styles.actions}>
-              <UpdateShipment key={`${shipment.status}:${shipment.current_location}:${shipment.public_update ?? ''}`} id={shipment.id} stage={shipment.status} currentLocation={shipment.current_location} publicUpdate={shipment.public_update ?? ''} />
+              <UpdateShipment
+                key={JSON.stringify([shipment.status, shipment.current_location, shipment.public_update, shipment.public_update_description])}
+                id={shipment.id}
+                stage={shipment.status}
+                currentLocation={shipment.current_location}
+                publicUpdate={shipment.public_update ?? ''}
+                publicDescription={shipment.public_update_description ?? ''}
+              />
               <Link className={styles.button} href={`/track/${shipment.tracking_number}`}>Track</Link>
               <Link className={styles.button} href={`/ticket/${shipment.receipt_id}`}>Ticket</Link>
             </div>

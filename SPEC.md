@@ -32,7 +32,7 @@ Build the `role` column and a permission check helper from day one, so adding Su
 Pending, Picked up, In transit, Out for delivery, Delivered.
 - Forward only. No skipping, no going back. Delivered is final.
 - Pending and Picked up location = origin, locked.
-- In transit location = current place, **the only user-editable location**. Users can also edit the short public update text while in transit. The server records the save time. Users cannot set the date or time.
+- In transit location = current place, **the only user-editable location**. Users can also edit the public update title and description while in transit. The server records the save time. Users cannot set the date or time.
 - Out for delivery and Delivered location = destination, locked.
 - Every stage change and location edit adds a timestamped `shipment_updates` row. Nothing is overwritten or deleted.
 - The server enforces all of this. Reject direct requests that break it.

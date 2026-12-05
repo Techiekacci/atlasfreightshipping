@@ -14,6 +14,8 @@ export function Landing({ showDashboard }: { showDashboard: boolean }) {
 
     const find = <T extends HTMLElement = HTMLElement>(id: string) => root.querySelector<T>('#' + id)!
     const setHidden = (id: string, hidden: boolean) => find(id).classList.toggle('hidden', hidden)
+    const mobileMenu = find('mobileMenu')
+    const mobileToggle = root.querySelector<HTMLButtonElement>('[aria-controls="mobileMenu"]')!
     let dialog: HTMLElement | undefined
     let previousFocus: HTMLElement | null
     const reviewCards = Array.from(find('reviewCards').querySelectorAll<HTMLLIElement>('.reviews-item'))
@@ -63,8 +65,17 @@ export function Landing({ showDashboard }: { showDashboard: boolean }) {
       previousFocus?.focus()
     }
 
+    function setMobileMenu(open: boolean) {
+      mobileMenu.classList.toggle('hidden', !open)
+      mobileToggle.setAttribute('aria-expanded', String(open))
+    }
+
     function handleClick(event: MouseEvent) {
       if (!(event.target instanceof Element)) return
+      if (!mobileMenu.classList.contains('hidden') && !mobileToggle.contains(event.target) &&
+        (!mobileMenu.contains(event.target) || event.target.closest('#mobileMenu a'))) {
+        setMobileMenu(false)
+      }
       const authLink = event.target.closest<HTMLAnchorElement>('a[href="/signup"], a[href="/login"]')
       if (authLink && root!.contains(authLink) && !event.defaultPrevented &&
         event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
@@ -88,11 +99,9 @@ export function Landing({ showDashboard }: { showDashboard: boolean }) {
         case 'closeAllDropdowns':
           closeDropdowns()
           break
-        case 'toggleMobileMenu': {
-          const hidden = find('mobileMenu').classList.toggle('hidden')
-          root!.querySelector('[aria-label="Toggle Menu"]')?.setAttribute('aria-expanded', String(!hidden))
+        case 'toggleMobileMenu':
+          setMobileMenu(mobileMenu.classList.contains('hidden'))
           break
-        }
         case 'find-tracking':
           closeDropdowns()
           find('heroWidget').scrollIntoView({ behavior: 'smooth' })
@@ -133,7 +142,10 @@ export function Landing({ showDashboard }: { showDashboard: boolean }) {
     function handleKey(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         if (dialog) closeDialog()
-        else closeDropdowns()
+        else if (!mobileMenu.classList.contains('hidden')) {
+          setMobileMenu(false)
+          mobileToggle.focus()
+        } else closeDropdowns()
       }
       if (event.key !== 'Tab' || !dialog) return
       const controls = dialog.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea')
@@ -156,7 +168,7 @@ export function Landing({ showDashboard }: { showDashboard: boolean }) {
       document.removeEventListener('click', handleClick)
       document.removeEventListener('keydown', handleKey)
     }
-  }, [])
+  }, [showDashboard])
 
   return (
     <>

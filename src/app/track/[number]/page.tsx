@@ -82,10 +82,10 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
                         <span className={`${styles.tag} ${styles[stage]}`}>{current && stage !== 'in_transit' ? 'Current Status' : stageLabels[stage]}</span>
                       )}
                     </div>
-                    {!latest?.public_update && <p className={styles.stageDescription}>{stageDescriptions[stage]}</p>}
+                    <p className={styles.stageDescription}>{latest?.public_update_description || stageDescriptions[stage]}</p>
                     {!upcoming && latest && (
                       <p className={`${styles.muted} ${styles.timelineLocation}`}>
-                        {current && stage === 'in_transit' && 'Last recorded location: '}
+                        {current && stage === 'in_transit' && 'Location: '}
                         {latest.location} · <time dateTime={latest.created_at}>{shipmentDate(latest.created_at, true)}</time>
                       </p>
                     )}
@@ -97,6 +97,7 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
                           {updates.slice(0, -1).map((update, updateIndex) => (
                             <li key={`${update.created_at}-${updateIndex}`}>
                               {update.public_update && <><strong>{update.public_update}</strong><br /></>}
+                              {update.public_update_description && <>{update.public_update_description}<br /></>}
                               {update.location} · <time dateTime={update.created_at}>{shipmentDate(update.created_at, true)}</time>
                             </li>
                           ))}
