@@ -80,6 +80,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               <UpdateShipment
                 key={JSON.stringify([shipment.status, shipment.current_location, shipment.public_update, shipment.public_update_description])}
                 id={shipment.id}
+                trackingNumber={shipment.tracking_number}
                 stage={shipment.status}
                 currentLocation={shipment.current_location}
                 publicUpdate={shipment.public_update ?? ''}

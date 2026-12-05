@@ -74,22 +74,24 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
                 <li key={stage} data-completed={completed} data-upcoming={upcoming}
                   aria-current={current ? 'step' : undefined}>
                   <span className={styles.timelineMarker} aria-hidden="true">{completed ? '✓' : ''}</span>
-                  <div className={styles.timelineEntry}>
-                    <div className={styles.actions}>
-                      <strong>{title}</strong>
-                      {upcoming && <span className={`${styles.tag} ${styles.pending}`}>Pending</span>}
-                      {(current || title !== stageLabels[stage]) && (
-                        <span className={`${styles.tag} ${styles[stage]}`}>{current && stage !== 'in_transit' ? 'Current Status' : stageLabels[stage]}</span>
+                  <div className={styles.timelineRow}>
+                    <div className={styles.timelineEntry}>
+                      <div className={styles.actions}>
+                        <strong>{title}</strong>
+                        {upcoming && <span className={`${styles.tag} ${styles.pending}`}>Pending</span>}
+                        {(current || title !== stageLabels[stage]) && (
+                          <span className={`${styles.tag} ${current && stage === 'in_transit' ? styles.picked_up : styles[stage]}`}>{current && stage !== 'in_transit' ? 'Current Status' : stageLabels[stage]}</span>
+                        )}
+                      </div>
+                      <p className={styles.stageDescription}>{latest?.public_update_description || stageDescriptions[stage]}</p>
+                      {!upcoming && latest && (
+                        <p className={`${styles.muted} ${styles.timelineLocation}`}>
+                          {current && stage === 'in_transit' && 'Location: '}
+                          {latest.location} · <time dateTime={latest.created_at}>{shipmentDate(latest.created_at, true)}</time>
+                        </p>
                       )}
+                      {upcoming && stage === 'delivered' && eta && <small>Estimated <time dateTime={eta}>{shipmentDate(eta)}</time></small>}
                     </div>
-                    <p className={styles.stageDescription}>{latest?.public_update_description || stageDescriptions[stage]}</p>
-                    {!upcoming && latest && (
-                      <p className={`${styles.muted} ${styles.timelineLocation}`}>
-                        {current && stage === 'in_transit' && 'Location: '}
-                        {latest.location} · <time dateTime={latest.created_at}>{shipmentDate(latest.created_at, true)}</time>
-                      </p>
-                    )}
-                    {upcoming && stage === 'delivered' && eta && <small>Estimated <time dateTime={eta}>{shipmentDate(eta)}</time></small>}
                     {updates.length > 1 && (
                       <details className={styles.timelineHistory}>
                         <summary>Earlier updates</summary>

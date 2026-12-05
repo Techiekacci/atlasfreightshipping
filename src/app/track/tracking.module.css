@@ -70,7 +70,6 @@
   padding: 8px 8px 14px;
 }
 
-.timeline > li[aria-current] { border-radius: 12px; background: #e8f1fd; }
 .timeline > li:not(:last-child)::before {
   content: '';
   position: absolute;
@@ -97,6 +96,7 @@
 }
 
 .timeline > li[aria-current] .timelineMarker {
+  margin-top: 8px;
   border-color: #154273;
   background: radial-gradient(circle, #154273 40%, #fff 43%);
 }
@@ -108,8 +108,16 @@
 }
 
 .timeline > li[data-upcoming='true'] { color: #555; }
-.timelineEntry { overflow-wrap: anywhere; }
+.timelineRow { overflow-wrap: anywhere; }
+.timeline > li[aria-current] .timelineEntry {
+  padding: 12px;
+  border-radius: 12px;
+  background: #e8f1fd;
+}
+
+.timeline > li[aria-current] .timelineEntry strong { font-size: 1.125rem; }
 .timelineLocation, .timelineHistory { margin: 4px 0 0; font-size: 12px; }
+.timeline > li[aria-current] .timelineHistory { margin: 8px 12px 0; }
 .timelineHistory summary { cursor: pointer; width: fit-content; }
 .timelineHistory ul { margin: 4px 0 0; padding-left: 18px; }
 .eta { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; }
@@ -144,6 +152,60 @@
   padding-bottom: 12px;
   border-bottom: 1px solid #e8e8e8;
 }
+
+.updateDialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.screen .updateDialogHeader h2 { margin: 0; padding: 0; border: 0; font-size: clamp(20px, 5vw, 26px); }
+.updateDialogHeader p { margin: 3px 0 0; color: #555; }
+
+.updateDialogClose {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f6f6f6;
+  color: #111;
+  font: 22px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.updateDialogClose:hover { background: #e8e8e8; }
+.updateDialogClose:disabled { opacity: .5; cursor: default; }
+.updateDialog .stack { gap: 14px; }
+.updateDialog :is(input, select) { min-height: 44px; }
+.updatePrivateNote summary { width: fit-content; color: #555; cursor: pointer; }
+.updatePrivateNote textarea { margin-top: 6px; }
+
+.updateTimestamp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #555;
+}
+
+.updateTimestamp svg { flex: 0 0 18px; }
+
+.updateDialogActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.updateDialogActions .button { min-height: 44px; }
+.updateDialogActions .primary { border-color: #f04a12; background: #f04a12; color: #111; }
 
 @media (max-width: 500px) {
   .screen { padding: 0 12px; }
