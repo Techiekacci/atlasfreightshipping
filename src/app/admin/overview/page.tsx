@@ -20,7 +20,7 @@ const movementLabels: Record<string, string> = {
 }
 
 export default async function AdminOverview({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
-  const admin = await requireSuperAdmin()
+  const admin = await requireSuperAdmin(false, '/admin/overview')
   const { q } = await searchParams
   const term = typeof q === 'string' ? q.trim().slice(0, 254) : ''
   const [overview, found] = await Promise.all([getOverview(), term ? searchOverview(term) : null])

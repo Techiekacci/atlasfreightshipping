@@ -18,7 +18,7 @@ async function getMfaAccount() {
   if (!account) redirect('/admin/access')
   if (account.role !== 'super_admin') notFound()
   if (account.must_change_password) redirect('/change-password')
-  if (await hasAdminMfa(true)) redirect('/admin/create-account')
+  if (await hasAdminMfa(true)) redirect('/admin/overview')
   return account
 }
 
@@ -64,5 +64,5 @@ export async function verifyAdminMfa(_state: FormState, form: FormData): Promise
     return { error: 'The code could not be verified. Try the current code in your authenticator.' }
   }
   await recordLoginActivity('login', account.email, account.id)
-  redirect('/admin/create-account')
+  redirect('/admin/overview')
 }

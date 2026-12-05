@@ -13,7 +13,7 @@ export default async function VerifyPage() {
   if (!account) redirect('/admin/access')
   if (account.role !== 'super_admin') notFound()
   if (account.must_change_password) redirect('/change-password')
-  if (await hasAdminMfa()) redirect('/admin/create-account')
+  if (await hasAdminMfa()) redirect('/admin/overview')
 
   const client = await createSupabaseSessionClient()
   const factors = await client.auth.mfa.listFactors()

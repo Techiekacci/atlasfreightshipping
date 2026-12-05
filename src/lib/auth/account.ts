@@ -3,7 +3,7 @@ import { redirect, notFound } from 'next/navigation'
 import { createSupabaseServiceClient } from '../supabase/server'
 import { createSupabaseSessionClient } from '../supabase/session'
 
-export type AccountPath = '/' | '/account' | '/dashboard' | '/change-password' | '/admin/create-account'
+export type AccountPath = '/' | '/account' | '/dashboard' | '/change-password' | '/admin/create-account' | '/admin/overview'
 
 export async function getActiveAccount(writable = false, page?: AccountPath) {
   let needsRefresh = false
@@ -32,8 +32,8 @@ export async function requireAccount(writable = false, page: AccountPath = '/acc
   return account
 }
 
-export async function requireSuperAdmin(writable = false) {
-  const account = await getActiveAccount(writable, '/admin/create-account')
+export async function requireSuperAdmin(writable = false, page: AccountPath = '/admin/create-account') {
+  const account = await getActiveAccount(writable, page)
   if (!account || account.role !== 'super_admin') notFound()
   if (account.must_change_password) redirect('/change-password')
   await requireAdminMfa(writable)
