@@ -8,6 +8,7 @@
 .brand b { color: #f04a12; }
 .sidebar nav a { display: block; margin-bottom: 4px; padding: 10px; border-radius: 8px; text-decoration: none; }
 .sidebar nav .selected { background: #f04a12; color: #111; font-weight: 700; }
+.mobileBar, .mobileDrawer { display: none; }
 .admin { margin-top: auto; padding-top: 14px; border-top: 1px solid #e8e8e8; overflow-wrap: anywhere; }
 .main { min-width: 0; width: 100%; max-width: 1200px; margin: 0 auto; padding: 22px 24px; }
 .toolbar, .heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
@@ -55,9 +56,50 @@
 }
 @media (max-width: 650px) {
   .shell, .summary { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 14px; border-right: 0; border-bottom: 1px solid #e8e8e8; padding: 10px 12px; }
-  .sidebar nav { display: flex; flex-wrap: wrap; max-width: 100%; }
-  .admin { display: none; }
+  .desktopSidebar { display: none; }
+  .mobileBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e8e8e8;
+  }
+  .menuButton {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #e8e8e8;
+    border-radius: 50%;
+    background: #f6f6f6;
+    color: #111;
+    cursor: pointer;
+    font: inherit;
+    font-size: 24px;
+  }
+  .mobileDrawer[open] {
+    display: block;
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(320px, calc(100vw - 36px));
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    color: #111;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .mobileDrawer::backdrop { background: rgb(0 0 0 / 50%); }
+  body:has(.mobileDrawer[open]) { overflow: hidden; }
+  .mobileDrawer .sidebar { position: relative; min-height: 100%; padding: 22px 16px; border: 0; }
+  .mobileDrawer .brand { display: block; min-height: 44px; padding: 11px 50px 11px 0; }
+  .drawerClose { position: absolute; right: 16px; top: 22px; }
   .main { padding: 14px 12px; }
   .search input { font-size: 16px; }
   .legend { flex-wrap: wrap; }

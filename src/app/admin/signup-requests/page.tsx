@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { AdminNavigation } from '../admin-navigation'
 import Link from 'next/link'
 import { AlertsNavLink } from '../alerts/nav-link'
 import { requireAdminOrSupport } from '../../../lib/auth/account'
@@ -21,7 +22,7 @@ export default async function SignupRequestsPage({ searchParams }: { searchParam
 
   return (
     <div className={shell.shell}>
-      <aside className={shell.sidebar}>
+      <AdminNavigation>
         <Link href={account.role === 'super_admin' ? '/admin/overview' : '/admin/activity'} className={shell.brand}>Atlas<b>Freight</b>Shipping</Link>
         <nav aria-label="Admin navigation">
           {account.role === 'super_admin' && <Link href="/admin/overview">Overview</Link>}
@@ -37,7 +38,7 @@ export default async function SignupRequestsPage({ searchParams }: { searchParam
             <Link href="/admin/create-account">Create account</Link>
           </>}
         </nav>
-      </aside>
+      </AdminNavigation>
       <main className={shell.main}>
         <header className={shell.toolbar}><strong>Admin</strong></header>
         <h1>Signup requests</h1>

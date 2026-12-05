@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { AdminNavigation } from '../admin-navigation'
 import Link from 'next/link'
 import { AlertsNavLink } from '../alerts/nav-link'
 import type { ReactNode } from 'react'
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: 'Admin Transactions', robots: { index
 export default function TransactionsLayout({ children }: { children: ReactNode }) {
   return (
     <div className={styles.shell}>
-      <aside className={styles.sidebar}>
+      <AdminNavigation>
         <Link href="/admin/overview" className={styles.brand}>Atlas<b>Freight</b>Shipping</Link>
         <nav aria-label="Admin navigation">
           <Link href="/admin/overview">Overview</Link>
@@ -23,7 +24,7 @@ export default function TransactionsLayout({ children }: { children: ReactNode }
           <Link href="/admin/pricing">Pricing &amp; rules</Link>
           <Link href="/admin/create-account">Create account</Link>
         </nav>
-      </aside>
+      </AdminNavigation>
       <main className={styles.main}>{children}</main>
     </div>
   )

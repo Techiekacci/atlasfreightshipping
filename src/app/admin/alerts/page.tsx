@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { AdminNavigation } from '../admin-navigation'
 import Link from 'next/link'
 import { requireSuperAdmin } from '../../../lib/auth/account'
 import { shipmentDate } from '../../../lib/shipments/stages'
@@ -23,7 +24,7 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
 
   return (
     <div className={shell.shell}>
-      <aside className={shell.sidebar}>
+      <AdminNavigation>
         <Link href="/admin/overview" className={shell.brand}>Atlas<b>Freight</b>Shipping</Link>
         <nav aria-label="Admin navigation">
           <Link href="/admin/overview">Overview</Link>
@@ -37,7 +38,7 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
           <Link href="/admin/pricing">Pricing &amp; rules</Link>
           <Link href="/admin/create-account">Create account</Link>
         </nav>
-      </aside>
+      </AdminNavigation>
       <main className={shell.main}>
         <header className={shell.toolbar}><strong>Admin</strong></header>
         <h1>Alerts</h1>

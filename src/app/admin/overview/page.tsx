@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { AdminNavigation } from '../admin-navigation'
 import Link from 'next/link'
 import { AlertsNavLink } from '../alerts/nav-link'
 import { requireSuperAdmin } from '../../../lib/auth/account'
@@ -31,7 +32,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
 
   return (
     <div className={styles.shell}>
-      <aside className={styles.sidebar}>
+      <AdminNavigation>
         <Link href="/admin/overview" className={styles.brand}>Atlas<b>Freight</b>Shipping</Link>
         <nav aria-label="Admin navigation">
           <Link href="/admin/overview" aria-current="page" className={styles.selected}>Overview</Link>
@@ -46,7 +47,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
           <Link href="/admin/create-account">Create account</Link>
         </nav>
         <div className={styles.admin}><strong>{admin.name}</strong><small>Super admin</small></div>
-      </aside>
+      </AdminNavigation>
       <main className={styles.main}>
         <header className={styles.toolbar}>
           <strong>Admin</strong>
