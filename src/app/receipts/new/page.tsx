@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { requireAccount } from '../../../lib/auth/account'
 import { getShippingFee } from '../../../lib/receipts/data'
 import { ReceiptForm } from './receipt-form'
@@ -12,8 +13,15 @@ export default async function NewReceiptPage() {
 
   return (
     <main className={styles.screen}>
-      <h1>New receipt</h1>
-      <p>Fill in the receipt first. The tracking number is created from it.</p>
+      <header className={styles.receiptHeader}>
+        <h1>New receipt</h1>
+        <Link href="/dashboard" className={styles.receiptClose} aria-label="Cancel receipt and return to dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </Link>
+        <p>Fill in the receipt first. The tracking number is created from it.</p>
+      </header>
       {fee === null ? <p role="alert">The shipping fee is unavailable. Try again later.</p> : (
         <ReceiptForm submissionId={randomUUID()} balance={Number(account.balance)} fee={fee} />
       )}

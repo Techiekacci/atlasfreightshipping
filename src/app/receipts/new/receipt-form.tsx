@@ -84,7 +84,7 @@ export function ReceiptForm({ submissionId, balance, fee }: { submissionId: stri
       </section>
       {error && <p className={styles.error} role="alert">{error}</p>}
       <button className={`${styles.button} ${styles.primary}`} disabled={pending || !hasFunds}>
-        {pending ? 'Saving receipt…' : `Submit and pay ${naira.format(fee)} from balance`}
+        {pending ? 'Saving receipt…' : `Pay ${naira.format(fee)}`}
       </button>
     </form>
   )
