@@ -13,7 +13,37 @@ export default async function TrackSearchPage({ searchParams }: { searchParams: 
     <main className={`${styles.screen} ${styles.lookup}`}>
       <header className={styles.lookupHero}>
         <div className={styles.lookupIntro}>
-          <Link href="/" className={styles.lookupHome}>← AtlasFreightShipping</Link>
+          <nav className={styles.lookupNav} aria-label="Site navigation">
+            <Link href="/" className={styles.lookupNavButton} aria-label="Back to home">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M19 12H5m7-7-7 7 7 7" />
+              </svg>
+            </Link>
+            <Link href="/" className={styles.lookupBrand}>
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" strokeLinecap="round" aria-hidden="true">
+                <path d="M5 4V13C5 16.866 8.13401 20 12 20C15.866 20 19 16.866 19 13V4" stroke="currentColor" strokeWidth="2.8" />
+                <path d="M9.5 4V12.5C9.5 13.8807 10.6193 15 12 15C13.3807 15 14.5 13.8807 14.5 12.5V4" stroke="#f6c945" strokeWidth="2.2" />
+              </svg>
+              <span>AtlasFreightShipping</span>
+            </Link>
+            <button type="button" className={styles.lookupNavButton} popoverTarget="tracking-navigation" aria-label="Site menu">
+              <svg className={styles.lookupMenuIcon} width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg className={styles.lookupCloseIcon} width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+            <div id="tracking-navigation" className={styles.lookupMenu} popover="auto">
+              <ul>
+                <li><Link href="/">Home</Link></li>
+                <li><button type="button" popoverTarget="tracking-navigation" popoverTargetAction="hide" aria-current="page">Track a shipment</button></li>
+                <li><Link href="/#services">Services</Link></li>
+                <li><Link href="/#testimonials">Customer reviews</Link></li>
+                <li><Link href="/login">Log in</Link></li>
+              </ul>
+            </div>
+          </nav>
           <h1>Track your shipment</h1>
           <p>Enter the tracking number on your ticket to see the latest shipment update.</p>
         </div>
