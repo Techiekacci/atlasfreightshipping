@@ -55,22 +55,21 @@ export function UpdateShipment({ id, trackingNumber, stage, currentLocation, pub
           </label>
           {selected === 'in_transit' && (
             <>
-              <label>Public update title (optional)
-                <input name="publicUpdate" defaultValue={publicUpdate} placeholder="Arrived at the sorting hub" maxLength={120} aria-describedby={`public-update-help-${id}`} />
+              <label>Public update title
+                <input name="publicUpdate" defaultValue={publicUpdate} placeholder="Shipment on the move" maxLength={120} />
               </label>
-              <label>Public update description (optional)
-                <textarea name="publicDescription" defaultValue={publicDescription} placeholder="The parcel is being checked before moving on." rows={2} maxLength={300} aria-describedby={`public-update-help-${id}`} />
+              <label>Public update description
+                <textarea name="publicDescription" defaultValue={publicDescription} placeholder="The package travels toward its destination." rows={2} maxLength={300} />
               </label>
               <label>Location
                 <input name="location" defaultValue={stage === 'in_transit' ? currentLocation : ''} placeholder="City or area" maxLength={120} required />
               </label>
-              <small id={`public-update-help-${id}`}>Shown on the tracking page. Leave out names, addresses and phone numbers.</small>
             </>
           )}
-          <details className={styles.updatePrivateNote}>
+          {selected !== 'in_transit' && <details className={styles.updatePrivateNote}>
             <summary>Private note (optional)</summary>
             <textarea name="note" aria-label="Private note" rows={2} maxLength={500} />
-          </details>
+          </details>}
           <p className={styles.updateTimestamp}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />

@@ -76,14 +76,14 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
                   <span className={styles.timelineMarker} aria-hidden="true">{completed ? '✓' : ''}</span>
                   <div className={styles.timelineRow}>
                     <div className={styles.timelineEntry}>
-                      <div className={styles.actions}>
+                      <div className={styles.timelineTitle}>
                         <strong>{title}</strong>
                         {upcoming && <span className={`${styles.tag} ${styles.pending}`}>Pending</span>}
                         {(current || title !== stageLabels[stage]) && (
                           <span className={`${styles.tag} ${current && stage === 'in_transit' ? styles.picked_up : styles[stage]}`}>{current && stage !== 'in_transit' ? 'Current Status' : stageLabels[stage]}</span>
                         )}
                       </div>
-                      <p className={styles.stageDescription}>{latest?.public_update_description || stageDescriptions[stage]}</p>
+                      {current && <p className={styles.stageDescription}>{latest?.public_update_description || stageDescriptions[stage]}</p>}
                       {!upcoming && latest && (
                         <p className={`${styles.muted} ${styles.timelineLocation}`}>
                           {current && stage === 'in_transit' && 'Location: '}

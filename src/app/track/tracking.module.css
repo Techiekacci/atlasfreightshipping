@@ -109,21 +109,26 @@
 
 .timeline > li[data-upcoming='true'] { color: #555; }
 .timelineRow { overflow-wrap: anywhere; }
+.timelineTitle { display: grid; justify-items: start; gap: 5px; }
+.timelineTitle strong { font-size: 1.0625rem; line-height: 1.24; }
+.timelineTitle .tag { margin: 0; }
 .timeline > li[aria-current] .timelineEntry {
   padding: 12px;
   border-radius: 12px;
-  background: #e8f1fd;
+  background: #dbe9fc;
 }
 
 .timeline > li[aria-current] .timelineEntry strong { font-size: 1.125rem; }
-.timelineLocation, .timelineHistory { margin: 4px 0 0; font-size: 12px; }
+.timelineLocation, .timelineHistory { margin: 6px 0 0; font-size: 0.875rem; }
 .timeline > li[aria-current] .timelineHistory { margin: 8px 12px 0; }
-.timelineHistory summary { cursor: pointer; width: fit-content; }
+.timelineHistory summary { display: flex; align-items: center; gap: 9px; cursor: pointer; width: fit-content; font-weight: 700; }
+.timelineHistory summary::after { content: ''; width: 6px; height: 6px; border-right: 2px solid; border-top: 2px solid; transform: rotate(45deg); }
+.timelineHistory[open] summary::after { transform: rotate(135deg); }
 .timelineHistory ul { margin: 4px 0 0; padding-left: 18px; }
 .eta { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; }
 .eta dt { color: #555; }
 .eta dd { margin: 0; font-weight: 700; }
-.timeline .stageDescription { margin: 3px 0; }
+.timeline .stageDescription { margin: 8px 0 0; }
 .values dt { font-size: 12px; }
 .values dt { display: block; }
 .values, .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
