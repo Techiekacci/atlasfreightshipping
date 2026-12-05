@@ -8,8 +8,7 @@ import styles from '../receipt.module.css'
 export const metadata: Metadata = { robots: { index: false } }
 
 export default async function NewReceiptPage() {
-  const account = await requireAccount()
-  const fee = await getShippingFee()
+  const [account, fee] = await Promise.all([requireAccount(), getShippingFee()])
 
   return (
     <main className={styles.screen}>
