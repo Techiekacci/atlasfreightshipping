@@ -23,6 +23,11 @@ form :is(input, select, textarea, button):focus-visible {
   outline-offset: 2px;
 }
 
+button:enabled:active,
+a[href]:active {
+  opacity: .72;
+}
+
 @media (max-width: 600px) {
   form :is(input:not([type='checkbox'], [type='radio'], [type='hidden']), select, textarea) {
     font-size: max(16px, 1em);
