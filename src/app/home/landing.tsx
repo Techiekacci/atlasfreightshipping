@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AuthAccessDialog, type AuthMode } from '../(auth)/auth-access'
 import { landingMarkup } from './landing-markup'
 
-export function Landing() {
+export function Landing({ showDashboard }: { showDashboard: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null)
   const [authMode, setAuthMode] = useState<AuthMode | null>(null)
 
@@ -163,7 +163,7 @@ export function Landing() {
       <div
         ref={rootRef}
         className="atlas-home antialiased selection:bg-uthao-orange selection:text-white"
-        dangerouslySetInnerHTML={{ __html: landingMarkup }}
+        dangerouslySetInnerHTML={{ __html: landingMarkup(showDashboard) }}
       />
       <AuthAccessDialog mode={authMode} onClose={() => setAuthMode(null)} onSwitch={setAuthMode} />
     </>

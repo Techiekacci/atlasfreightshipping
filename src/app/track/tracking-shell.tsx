@@ -3,12 +3,19 @@ import Link from 'next/link'
 import { TrackingSearch } from './search'
 import styles from './tracking.module.css'
 
-export function TrackingShell({ number, error, children }: { number?: string; error?: string; children?: ReactNode }) {
+const creationDate = new Intl.DateTimeFormat('en-NG', { dateStyle: 'long', timeZone: 'Africa/Lagos' })
+
+export function TrackingShell({ number, error, result, children }: {
+  number?: string
+  error?: string
+  result?: { number: string; createdAt: string }
+  children?: ReactNode
+}) {
   return (
     <main className={`${styles.screen} ${styles.lookup}`}>
-      <header className={`${styles.lookupHero} ${styles.noPrint}`}>
+      <header className={`${styles.lookupHero} ${result ? styles.resultHero : styles.noPrint}`}>
         <div className={styles.lookupIntro}>
-          <nav className={styles.lookupNav} aria-label="Site navigation">
+          <nav className={`${styles.lookupNav} ${styles.noPrint}`} aria-label="Site navigation">
             <Link href="/" className={styles.lookupNavButton} aria-label="Back to home">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M19 12H5m7-7-7 7 7 7" />
@@ -32,27 +39,40 @@ export function TrackingShell({ number, error, children }: { number?: string; er
             <div id="tracking-navigation" className={styles.lookupMenu} popover="auto">
               <ul>
                 <li><Link href="/">Home</Link></li>
-                <li><button type="button" popoverTarget="tracking-navigation" popoverTargetAction="hide" aria-current="page">Track a shipment</button></li>
+                <li>{result ? <Link href="/track">Track a shipment</Link> : (
+                  <button type="button" popoverTarget="tracking-navigation" popoverTargetAction="hide" aria-current="page">Track a shipment</button>
+                )}</li>
                 <li><Link href="/#services">Services</Link></li>
                 <li><Link href="/#testimonials">Customer reviews</Link></li>
                 <li><Link href="/login">Log in</Link></li>
               </ul>
             </div>
           </nav>
-          <h1>Track your shipment</h1>
-          <p>Enter the tracking number on your ticket to see the latest shipment update.</p>
+          {result ? (
+            <>
+              <h1>{result.number}</h1>
+              <p>Shipment created <time dateTime={result.createdAt}>{creationDate.format(new Date(result.createdAt))}</time></p>
+            </>
+          ) : (
+            <>
+              <h1>Track your shipment</h1>
+              <p>Enter the tracking number on your ticket to see the latest shipment update.</p>
+            </>
+          )}
         </div>
       </header>
-      <div className={`${styles.lookupContent} ${styles.noPrint}`}>
-        <TrackingSearch number={number} />
-        {error && <p role="alert" className={styles.error}>{error}</p>}
-        <p className={styles.lookupHint}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 8h3v3H8zm5 5h3v3h-3m3-8h-2v2m-6 6v-2" />
-          </svg>
-          You can also scan the QR code on your ticket with your phone’s camera.
-        </p>
-      </div>
+      {!result && (
+        <div className={`${styles.lookupContent} ${styles.noPrint}`}>
+          <TrackingSearch number={number} />
+          {error && <p role="alert" className={styles.error}>{error}</p>}
+          <p className={styles.lookupHint}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 8h3v3H8zm5 5h3v3h-3m3-8h-2v2m-6 6v-2" />
+            </svg>
+            You can also scan the QR code on your ticket with your phone’s camera.
+          </p>
+        </div>
+      )}
       {children && <div className={styles.lookupResults}>{children}</div>}
     </main>
   )

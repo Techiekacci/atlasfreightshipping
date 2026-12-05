@@ -32,20 +32,13 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
   const history = shipment.updates.toReversed()
 
   return (
-    <TrackingShell number={trackingNumber}>
+    <TrackingShell result={{ number: shipment.tracking_number, createdAt: shipment.created_at }}>
       <div className={styles.trackingScreen}>
-        <section className={`${styles.card} ${styles.row} ${styles.summary}`} aria-label="Shipment summary">
-          <div>
-            <div className={styles.actions}>
-              <h2>{shipment.tracking_number}</h2>
-              <span className={`${styles.tag} ${styles[shipment.status]}`}>{stageLabels[shipment.status]}</span>
-            </div>
-            <span className={styles.muted}>Shipment created {shipmentDate(shipment.created_at)}</span>
-          </div>
-          <div className={styles.noPrint}><PrintButton /></div>
-        </section>
         <section className={styles.card}>
-          <h2>Delivery progress</h2>
+          <div className={`${styles.row} ${styles.resultProgressHeading}`}>
+            <h2>Delivery progress</h2>
+            <div className={styles.noPrint}><PrintButton /></div>
+          </div>
           {eta && (
             <dl className={styles.eta}>
               <dt>Estimated delivery</dt>
@@ -139,7 +132,10 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
         </div>
         <section className={`${styles.card} ${styles.center} ${styles.noPrint}`}>
           <h2>Need help with this shipment?</h2>
-          <Link className={styles.button} href="/signup">Contact support</Link>
+          <div className={styles.resultActions}>
+            <Link className={styles.button} href="/signup">Contact support</Link>
+            <Link href="/track">Track another shipment</Link>
+          </div>
         </section>
       </div>
     </TrackingShell>

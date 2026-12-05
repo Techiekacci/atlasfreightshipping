@@ -7,7 +7,7 @@ import styles from '../form.module.css'
 export default async function ChangePasswordPage() {
   const account = await getActiveAccount(false, '/change-password')
   if (!account) redirect('/login')
-  if (!account.must_change_password) redirect('/account')
+  if (!account.must_change_password) redirect(account.role === 'user' ? '/dashboard' : '/account')
 
   return (
     <main className={styles.screen}>

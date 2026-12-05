@@ -19,6 +19,7 @@ Build the `role` column and a permission check helper from day one, so adding Su
 ## 4. Accounts
 - Public signup is disabled in auth settings. The signup page only saves a row in `signup_requests` and shows: "Contact support for further account creation process."
 - The admin creates regular user accounts with a name, email, password and starting balance. Regular users sign in with the password the admin sets. A first-login password change is not required for regular users. Admin and support password-change rules still apply.
+- Regular users land on Dashboard after sign-in. The homepage shows a Dashboard link when it recognizes a regular user session.
 - Passwords are hashed. Nobody can view one. Admin can only reset.
 
 ## 5. Receipt and shipment
@@ -37,7 +38,7 @@ Pending, Picked up, In transit, Out for delivery, Delivered.
 - The server enforces all of this. Reject direct requests that break it.
 
 ## 7. Track page (public)
-Show: tracking number, status, progress bar, timeline, current location, ETA, package photo, description, weight, origin, destination, receiver name partly masked. Use the same lookup layout for tracking results. Show the timeline from Pending to Delivered, with green checks for completed stages and gray Pending badges for future stages. Show the current stage, its latest location and timestamp, and any public in-transit update text.
+Show: tracking number, status, progress bar, timeline, current location, ETA, package photo, description, weight, origin, destination, receiver name partly masked. Keep the lookup header and navigation on tracking results. For a found shipment, show its tracking number and creation date in the header in place of the search form. Put Contact support and Track another shipment together below the results. Show the timeline from Pending to Delivered, with green checks for completed stages and gray Pending badges for future stages. Show the current stage, its latest location and timestamp, and any public in-transit update text.
 Never show: sender phone or address, receiver phone or full address, declared value, fee, receipt number, payment info, or private shipment notes.
 
 ## 8. Balance and top-ups

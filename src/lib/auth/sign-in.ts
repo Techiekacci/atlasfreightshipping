@@ -28,5 +28,5 @@ export async function signIn(form: FormData, adminPortal: boolean): Promise<Form
   if (account.must_change_password) redirect('/change-password')
   if (adminPortal) redirect('/admin/access/verify')
   await recordLoginActivity('login', account.email, account.id)
-  redirect('/account')
+  redirect(account.role === 'user' ? '/dashboard' : '/account')
 }

@@ -3,7 +3,7 @@ import { redirect, notFound } from 'next/navigation'
 import { createSupabaseServiceClient } from '../supabase/server'
 import { createSupabaseSessionClient } from '../supabase/session'
 
-export type AccountPath = '/account' | '/change-password' | '/admin/create-account'
+export type AccountPath = '/' | '/account' | '/dashboard' | '/change-password' | '/admin/create-account'
 
 export async function getActiveAccount(writable = false, page?: AccountPath) {
   let needsRefresh = false

@@ -38,7 +38,7 @@ const reviewCards = customerReviews.map(({ name, quote, rating, portrait }, inde
             </li>`).join('')
 
 // Static markup adapted from the supplied landing design.
-export const landingMarkup = String.raw`
+export const landingMarkup = (showDashboard: boolean) => String.raw`
 
   <!-- MAIN PAGE WRAPPER -->
   <div class="min-h-screen bg-white">
@@ -167,7 +167,7 @@ export const landingMarkup = String.raw`
 
           <!-- Right CTA + Mobile Menu Button -->
           <div class="flex items-center gap-2.5">
-            <a href="/signup" class="group inline-flex items-center gap-2.5 glass-nav hover:bg-white/20 text-white text-sm font-medium pl-4 pr-1.5 py-1.5 rounded-full transition-colors duration-200 cursor-pointer"><span>Get Started</span>
+            <a href="${showDashboard ? '/dashboard' : '/signup'}" class="group inline-flex items-center gap-2.5 glass-nav hover:bg-white/20 text-white text-sm font-medium pl-4 pr-1.5 py-1.5 rounded-full transition-colors duration-200 cursor-pointer"><span>${showDashboard ? 'Dashboard' : 'Get Started'}</span>
               <span class="w-7 h-7 rounded-full bg-black/25 group-hover:bg-black/40 flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H8M17 7V16" />
@@ -616,7 +616,7 @@ export const landingMarkup = String.raw`
 
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© 2026 AtlasFreightShipping. All rights reserved.</p>
-          <div class="flex items-center gap-6"><a href="/login" class="hover:text-slate-300 transition">Log in</a>
+          <div class="flex items-center gap-6"><a href="${showDashboard ? '/dashboard' : '/login'}" class="hover:text-slate-300 transition">${showDashboard ? 'Dashboard' : 'Log in'}</a>
 
 
 

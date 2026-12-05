@@ -15,7 +15,7 @@ export async function login(_state: FormState, form: FormData): Promise<FormStat
 export async function changePassword(_state: FormState, form: FormData): Promise<FormState> {
   const account = await getActiveAccount(true)
   if (!account) redirect('/login')
-  if (!account.must_change_password) redirect('/account')
+  if (!account.must_change_password) redirect(account.role === 'user' ? '/dashboard' : '/account')
 
   const current = field(form, 'currentPassword')
   const password = field(form, 'password')
@@ -41,7 +41,7 @@ export async function changePassword(_state: FormState, form: FormData): Promise
 
   if (account.role === 'super_admin') redirect('/admin/access/verify')
   await recordLoginActivity('login', account.email, account.id)
-  redirect('/account')
+  redirect(account.role === 'user' ? '/dashboard' : '/account')
 }
 
 export async function submitSignup(_state: FormState, form: FormData): Promise<FormState> {

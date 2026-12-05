@@ -13,7 +13,7 @@ export const metadata: Metadata = { robots: { index: false } }
 type SearchParams = Record<string, string | string[] | undefined>
 
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const account = await requireAccount()
+  const account = await requireAccount(false, '/dashboard')
   const params = await searchParams
   const rawNumber = typeof params.number === 'string' ? params.number.trim().toUpperCase() : ''
   const number = /^[A-Z0-9-]{0,12}$/.test(rawNumber) ? rawNumber : ''
