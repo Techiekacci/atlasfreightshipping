@@ -74,3 +74,24 @@ export async function updateShipment(_state: FormState, form: FormData): Promise
   revalidatePath('/track/[number]', 'page')
   return { success: true }
 }
+
+export async function deleteShipment(_state: FormState, form: FormData): Promise<FormState> {
+  const account = await requireAccount(true)
+  const id = field(form, 'shipmentId')
+  if (account.role !== 'user' || !receiptIdPattern.test(id)) return { error: 'This shipment is unavailable.' }
+
+  const { data, error } = await createSupabaseServiceClient().from('shipments')
+    .update({ deleted_at: new Date().toISOString() })
+    .eq('id', id)
+    .eq('user_id', account.id)
+    .is('deleted_at', null)
+    .select('id')
+    .maybeSingle()
+
+  if (error) return { error: 'The shipment could not be deleted. Try again.' }
+  if (!data) return { error: 'This shipment is unavailable or has already been deleted.' }
+
+  revalidatePath('/dashboard')
+  revalidatePath('/track/[number]', 'page')
+  return { success: true }
+}

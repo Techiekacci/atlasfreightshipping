@@ -7,6 +7,8 @@ import { isStage, shipmentDate, stageLabels, stages } from '../../lib/shipments/
 import styles from '../track/tracking.module.css'
 import dashboard from './dashboard.module.css'
 import { UpdateShipment } from './update-shipment'
+import { DeleteShipment } from './delete-shipment'
+import { ShipmentFilterLink } from './shipment-filter-link'
 
 export const metadata: Metadata = { robots: { index: false } }
 
@@ -29,19 +31,20 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     <main className={`${styles.screen} ${dashboard.screen}`}>
       <header className={dashboard.header}>
         <Link href="/" className={dashboard.brand}>Atlas<span>Freight</span>Shipping</Link>
-        <nav className={dashboard.navigation} aria-label="Dashboard navigation">
-          <Link href="/dashboard" aria-current="page">Dashboard</Link>
-          <a href="#my-shipments">My shipments</a>
-          <Link href="/account">Your account</Link>
-        </nav>
         {(account.role === 'user' || account.role === 'super_admin') && (
-          <Link className={dashboard.receipt} href="/receipts/new"><span>New receipt</span><span aria-hidden="true">↗</span></Link>
+          <Link className={dashboard.receipt} href="/receipts/new"><span>Create shipment</span><span aria-hidden="true">+</span></Link>
         )}
       </header>
       <section className={dashboard.balance} aria-labelledby="dashboard-title">
         <h1 id="dashboard-title">Dashboard</h1>
         <p>Available balance</p>
         <strong>{naira.format(account.balance)}</strong>
+        <button type="button" className={dashboard.fund} disabled>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M21 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9M3 8h16m-1 5v8m-4-4h8" />
+          </svg>
+          Fund account
+        </button>
       </section>
       <div className={dashboard.sectionHeader} id="my-shipments">
         <h2>My shipments</h2>
@@ -52,9 +55,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </form>
       </div>
       <nav className={dashboard.filters} aria-label="Filter shipments by status">
-        <Link href={pageUrl(1, null)} aria-current={!status ? 'true' : undefined}>All</Link>
+        <ShipmentFilterLink href={pageUrl(1, null)} current={!status}>All</ShipmentFilterLink>
         {stages.map(stage => (
-          <Link key={stage} href={pageUrl(1, stage)} aria-current={status === stage ? 'true' : undefined}>{stageLabels[stage]}</Link>
+          <ShipmentFilterLink key={stage} href={pageUrl(1, stage)} current={status === stage}>{stageLabels[stage]}</ShipmentFilterLink>
         ))}
       </nav>
       <section className={dashboard.shipments} aria-label="Shipments">
@@ -76,7 +79,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 <span><b>{shipment.destination}</b><small>Destination</small></span>
               </div>
             </div>
-            <div className={styles.actions}>
+            <div className={`${styles.actions} ${dashboard.shipmentActions}`}>
               <UpdateShipment
                 key={JSON.stringify([shipment.status, shipment.current_location, shipment.public_update, shipment.public_update_description])}
                 id={shipment.id}
@@ -88,6 +91,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               />
               <Link className={styles.button} href={`/track/${shipment.tracking_number}`}>Track</Link>
               <Link className={styles.button} href={`/ticket/${shipment.receipt_id}`}>Ticket</Link>
+              {account.role === 'user' && <DeleteShipment id={shipment.id} trackingNumber={shipment.tracking_number} />}
             </div>
           </article>
         ))}
