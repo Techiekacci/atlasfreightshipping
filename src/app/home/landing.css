@@ -2956,6 +2956,11 @@ video {
       }
     }
 
+    header nav > div:last-child > a[href="/dashboard"] {
+      padding-inline: 18px 12px;
+      font-size: 16px;
+    }
+
     @media (max-width: 420px) {
       header nav > a:first-child {
         gap: 5px;
@@ -2974,6 +2979,44 @@ video {
 
       header nav > div:last-child > a > span:last-child {
         display: none;
+      }
+
+    }
+
+    @media (max-width: 480px) {
+      header nav > div:last-child > a[href="/dashboard"] {
+        min-height: 40px;
+        padding-inline: 14px;
+        font-size: 14px;
+      }
+
+      header nav > div:last-child > a[href="/dashboard"] > span:last-child {
+        display: none;
+      }
+    }
+
+    @media (max-width: 360px) {
+      header nav:has(a[href="/dashboard"]) {
+        padding-inline: 8px;
+        gap: 5px;
+      }
+
+      header nav:has(a[href="/dashboard"]) > a:first-child {
+        gap: 4px;
+      }
+
+      header nav:has(a[href="/dashboard"]) > a:first-child > div {
+        width: 24px;
+        height: 24px;
+      }
+
+      header nav:has(a[href="/dashboard"]) > a:first-child > span {
+        font-size: .75rem;
+      }
+
+      header nav > div:last-child > a[href="/dashboard"] {
+        padding-inline: 12px;
+        font-size: 13px;
       }
     }
 }
