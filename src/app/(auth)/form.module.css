@@ -197,7 +197,7 @@ body:has(.accessDialog[open]) { overflow: hidden; }
   box-shadow: none;
 }
 
-.accessPanel :is(input, textarea) {
+.accessPanel :is(input, textarea, select) {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -210,11 +210,11 @@ body:has(.accessDialog[open]) { overflow: hidden; }
   font-size: 16px;
 }
 
-.accessPanel input, .accessPanel .button { min-height: 44px; }
+.accessPanel :is(input, select), .accessPanel .button { min-height: 44px; }
 .accessPanel textarea { resize: vertical; }
 
 .accessSwitch { margin: 16px 0 0; color: #555; }
-.accessSwitch a {
+.accessSwitch :is(a, button) {
   padding: 0;
   border: 0;
   background: none;
