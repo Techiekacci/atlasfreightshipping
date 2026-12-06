@@ -13,39 +13,52 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 96px;
+  width: clamp(112px, 39vw, 188px);
   aspect-ratio: 1;
 }
 
 .mark img {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  clip-path: circle(34%);
   object-fit: cover;
+  animation: brand-mark-glow 1.9s ease-in-out infinite;
 }
 
+.mark::before,
 .mark::after {
   position: absolute;
   inset: 0;
-  border: 3px solid transparent;
-  border-top-color: #f5c04a;
-  border-right-color: #f5c04a;
   border-radius: 50%;
   content: '';
-  animation: brand-orbit 900ms linear infinite;
+  mask-image: radial-gradient(circle closest-side, transparent 86%, #000 87% 99%, transparent 100%);
+}
+
+.mark::before { background: #e8e8e8; }
+
+.mark::after {
+  background: conic-gradient(from -145deg, transparent, rgb(245 192 74 / 45%) 42deg, #f5c04a 108deg, transparent 140deg);
+  animation: brand-orbit 1.9s linear infinite;
 }
 
 .label {
   position: absolute;
-  inset: calc(50% + 62px) 16px auto;
-  color: #111;
-  text-align: center;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 @keyframes brand-orbit {
   to { transform: rotate(1turn); }
 }
 
+@keyframes brand-mark-glow {
+  0%, 100% { filter: brightness(.82); }
+  45% { filter: brightness(1.1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .mark img,
   .mark::after { animation: none; }
 }
