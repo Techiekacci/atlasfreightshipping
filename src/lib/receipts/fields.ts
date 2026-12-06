@@ -1,4 +1,6 @@
-export const maxPhotoBytes = 3 * 1024 * 1024
+export const targetPhotoBytes = 150 * 1024
+export const maxPhotoBytes = 300 * 1024
+export const maxPhotoSide = 1200
 export const photoTypes = ['image/jpeg', 'image/png', 'image/webp']
 
 export const receiptTextLimits = {

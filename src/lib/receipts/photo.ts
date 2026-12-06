@@ -1,5 +1,4 @@
 import 'server-only'
-import { randomUUID } from 'node:crypto'
 import { createSupabaseServiceClient } from '../supabase/server'
 import { maxPhotoBytes, photoTypes } from './fields'
 
@@ -14,7 +13,7 @@ export async function checkPhoto(file: File) {
   return null
 }
 
-export async function uploadReceiptPhoto(accountId: string, submissionId: string, file: File, extension: string) {
+export async function uploadReceiptPhoto(accountId: string, submissionId: string, file: File) {
   const storage = createSupabaseServiceClient().storage
   let { data: bucket } = await storage.getBucket(bucketName)
   if (!bucket) {
@@ -24,14 +23,12 @@ export async function uploadReceiptPhoto(accountId: string, submissionId: string
   }
   if (!bucket || bucket.public) return null
 
-  const path = `${accountId}/${submissionId}/${randomUUID()}.${extension}`
-  const { error } = await storage.from(bucketName).upload(path, file, { contentType: file.type, upsert: false })
+  const path = `${accountId}/${submissionId}/package-photo`
+  const photos = storage.from(bucketName)
+  const { error } = await photos.upload(path, file, { contentType: file.type, upsert: false })
   if (!error) return path
-  await removeReceiptPhoto(path)
-  return null
-}
-
-export async function removeReceiptPhoto(path: string) {
-  const { error } = await createSupabaseServiceClient().storage.from(bucketName).remove([path])
-  if (error) console.error('Unable to clean up an uncommitted receipt photo', error.name)
+  // Reuse the same bytes on retry. A concurrent or completed receipt may already reference this path.
+  const { data: existing } = await photos.download(path)
+  if (existing?.size !== file.size || existing.type !== file.type) return null
+  return Buffer.from(await existing.arrayBuffer()).equals(Buffer.from(await file.arrayBuffer())) ? path : null
 }

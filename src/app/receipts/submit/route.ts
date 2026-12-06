@@ -3,7 +3,7 @@ import { getActiveAccount, hasAdminMfa } from '../../../lib/auth/account'
 import { field } from '../../../lib/auth/fields'
 import { maxPhotoBytes, moneyPattern, receiptIdPattern, receiptTextLimits, weightPattern } from '../../../lib/receipts/fields'
 import { readReceiptForm } from '../../../lib/receipts/form-data'
-import { checkPhoto, removeReceiptPhoto, uploadReceiptPhoto } from '../../../lib/receipts/photo'
+import { checkPhoto, uploadReceiptPhoto } from '../../../lib/receipts/photo'
 import { createSupabaseServiceClient } from '../../../lib/supabase/server'
 
 const maxBodyBytes = maxPhotoBytes + 64 * 1024
@@ -27,10 +27,10 @@ export async function POST(request: NextRequest) {
   }
 
   if (Number(request.headers.get('content-length')) > maxBodyBytes) {
-    return failure('The package photo must be 3 MB or smaller.', 413)
+    return failure('The prepared package photo must be 300 KB or smaller.', 413)
   }
   const form = await readReceiptForm(request, maxBodyBytes)
-  if (!form) return failure('The receipt form is invalid or the package photo exceeds 3 MB.', 400)
+  if (!form) return failure('The receipt form is invalid or the package photo exceeds 300 KB.', 400)
 
   const id = field(form, 'submissionId')
   const fee = field(form, 'fee')
@@ -61,9 +61,8 @@ export async function POST(request: NextRequest) {
   const file = form.get('photo')
   let photoPath: string | null = null
   if (file instanceof File && file.size > 0) {
-    const extension = await checkPhoto(file)
-    if (!extension) return failure('Use a JPEG, PNG, or WebP image of 3 MB or smaller.', 400)
-    photoPath = await uploadReceiptPhoto(account.id, id, file, extension)
+    if (!await checkPhoto(file)) return failure('Use a JPEG, PNG, or WebP image of 300 KB or smaller.', 400)
+    photoPath = await uploadReceiptPhoto(account.id, id, file)
     if (!photoPath) return failure('The package photo could not be saved. Try again.', 503)
   }
 
@@ -79,17 +78,10 @@ export async function POST(request: NextRequest) {
 
   if (result.error) {
     const receipt = await existing()
-    if (receipt.data) {
-      if (photoPath && receipt.data.image_url !== photoPath) await removeReceiptPhoto(photoPath)
-      return Response.json(ticket)
-    }
-    // A database rejection rolled back. After a transport failure the write
-    // may still be in flight, so keep its photo and let the same ID be retried.
-    if (photoPath && /^[0-9A-Z]{5}$/.test(result.error.code)) await removeReceiptPhoto(photoPath)
+    if (receipt.data) return Response.json(ticket)
     return failure('Could not confirm the receipt. Retry this form to check without paying twice.', 503)
   }
 
-  if (photoPath) await removeReceiptPhoto(photoPath)
   switch (result.data) {
     case 'duplicate': return Response.json(ticket)
     case 'fee_changed': return failure('The shipping fee changed. Reload the form to see the new fee.', 409)

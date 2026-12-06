@@ -1,27 +1,47 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useRef, useState, type FormEvent } from 'react'
-import { maxPhotoBytes, naira, photoTypes, receiptTextLimits } from '../../../lib/receipts/fields'
+import Image from 'next/image'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { naira, photoTypes, receiptTextLimits } from '../../../lib/receipts/fields'
+import { preparePackagePhoto } from '../../../lib/receipts/prepare-photo'
 import styles from '../receipt.module.css'
+import photoStyles from './package-photo.module.css'
 
 export function ReceiptForm({ submissionId, balance, fee }: { submissionId: string; balance: number; fee: number }) {
   const router = useRouter()
   const submitting = useRef(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
+  const [preparing, setPreparing] = useState(false)
+  const [photoError, setPhotoError] = useState('')
+  const [photo, setPhoto] = useState<{ file: File; preview: string }>()
   const hasFunds = balance >= fee
+
+  useEffect(() => {
+    const preview = photo?.preview
+    return () => { if (preview) URL.revokeObjectURL(preview) }
+  }, [photo])
+
+  async function choosePhoto(file: File) {
+    setPreparing(true)
+    setPhotoError('')
+    try {
+      const prepared = await preparePackagePhoto(file)
+      setPhoto({ file: prepared, preview: URL.createObjectURL(prepared) })
+    } catch (error) {
+      setPhotoError(error instanceof Error ? error.message : 'This photo could not be prepared.')
+    } finally {
+      setPreparing(false)
+    }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (submitting.current || !hasFunds) return
+    if (submitting.current || preparing || !hasFunds) return
     setError('')
     const form = new FormData(event.currentTarget)
-    const photo = form.get('photo')
-    if (photo instanceof File && photo.size > maxPhotoBytes) {
-      setError('The package photo must be 3 MB or smaller.')
-      return
-    }
+    if (photo) form.set('photo', photo.file)
 
     submitting.current = true
     setPending(true)
@@ -68,10 +88,25 @@ export function ReceiptForm({ submissionId, balance, fee }: { submissionId: stri
           <label>Declared value (₦)<input name="declaredValue" type="number" min="0" max="999999999999.99" step=".01" defaultValue="0" required /></label>
           <label>Origin<input name="origin" placeholder="Lagos" maxLength={receiptTextLimits.origin} required /></label>
           <label>Destination<input name="destination" placeholder="Abuja" maxLength={receiptTextLimits.destination} required /></label>
-          <label className={styles.wide}>Package photo (optional)
-            <input name="photo" type="file" accept={photoTypes.join(',')} />
-            <span className={styles.hint}>JPEG, PNG, or WebP, up to 3 MB.</span>
-          </label>
+          <div className={`${styles.wide} ${photoStyles.picker}`}>
+            <span className={photoStyles.heading}>Package photo (optional)</span>
+            <div className={photoStyles.controls}>
+              {photo && <Image src={photo.preview} alt="Selected package photo" width={64} height={64} className={photoStyles.preview} unoptimized />}
+              <div>
+                <div role="status">{preparing ? 'Preparing photo…' : photo ? 'Ready to upload' : ''}</div>
+                <label className={`${styles.outline} ${photoStyles.choose}`}>
+                  {photo ? 'Change photo' : 'Choose photo'}
+                  <input type="file" accept={photoTypes.join(',')} disabled={preparing || pending} onChange={event => {
+                    const file = event.currentTarget.files?.[0]
+                    event.currentTarget.value = ''
+                    if (file) void choosePhoto(file)
+                  }} />
+                </label>
+              </div>
+            </div>
+            {!photo && <span className={styles.hint}>JPG, PNG, or WebP. Larger photos shrink automatically.</span>}
+            {photoError && <p className={styles.error} role="alert">{photoError}</p>}
+          </div>
         </div>
       </section>
       <section className={styles.card} aria-labelledby="fee-heading">
@@ -83,7 +118,7 @@ export function ReceiptForm({ submissionId, balance, fee }: { submissionId: stri
         </dl>
       </section>
       {error && <p className={styles.error} role="alert">{error}</p>}
-      <button className={`${styles.button} ${styles.primary}`} disabled={pending || !hasFunds}>
+      <button className={`${styles.button} ${styles.primary}`} disabled={pending || preparing || !hasFunds}>
         {pending ? 'Saving receipt…' : `Pay ${naira.format(fee)}`}
       </button>
     </form>
