@@ -31,16 +31,16 @@ export function AccountNumber({ number }: { number: string }) {
 
   return (
     <div className={styles.accountNumber}>
-      <label htmlFor={id}>Account number</label>
       <div>
+        <label htmlFor={id}>Atlas account number</label>
         <input ref={input} id={id} readOnly value={number} size={12} />
-        <button type="button" aria-label="Copy account number" onClick={copy}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
-          </svg>
-        </button>
+        <small role="status">{status}</small>
       </div>
-      <small role="status">{status}</small>
+      <button type="button" aria-label="Copy account number" onClick={copy}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+        </svg>
+      </button>
     </div>
   )
 }
