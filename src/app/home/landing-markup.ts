@@ -39,21 +39,21 @@ const reviewCards = customerReviews.map(({ name, quote, rating, portrait }, inde
 
 // Static markup adapted from the supplied landing design.
 const metrics = [
-  { label: 'Years of experience', value: 2 },
-  { label: 'Shipments delivered', value: 2000, suffix: '+' },
-  { label: 'Cities served', value: 100, prefix: 'Up to' },
+  { label: 'Experience', value: 30, suffix: ' Yrs', spokenSuffix: ' years' },
+  { label: 'Shipments delivered', value: 10000, suffix: '+' },
+  { label: 'Cities served', value: 2000, suffix: '+' },
   { label: 'On-time delivery', value: 95, suffix: '%' },
 ]
 const metricNumber = new Intl.NumberFormat('en')
 
-const metricsMarkup = metrics.map(({ label, value, prefix, suffix = '' }) => {
+const metricsMarkup = metrics.map(({ label, value, suffix = '', spokenSuffix = suffix }) => {
   const number = metricNumber.format(value)
   return `
           <div class="home-metric">
             <dt>${label}</dt>
             <dd>
-              <span class="sr-only">${prefix ? prefix + ' ' : ''}${number}${suffix}</span>
-              <span aria-hidden="true">${prefix ? `<small>${prefix}</small> ` : ''}<span data-metric-value="${value}">${number}</span>${suffix}</span>
+              <span class="sr-only">${number}${spokenSuffix}</span>
+              <span aria-hidden="true"><span data-metric-value="${value}">${number}</span>${suffix}</span>
             </dd>
           </div>`
 }).join('')
