@@ -58,6 +58,10 @@
   45% { filter: brightness(1.1); }
 }
 
+@media (max-width: 600px) {
+  .mark { width: clamp(88px, 27vw, 128px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mark img,
   .mark::after { animation: none; }
