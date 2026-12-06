@@ -38,6 +38,7 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
           <Link href="/admin/signup-requests">Signup requests</Link>
           <Link href="/admin/pricing">Pricing &amp; rules</Link>
           <Link href="/admin/create-account">Create account</Link>
+          <Link href="/admin/deposits">Make a deposit</Link>
         </nav>
       </AdminNavigation>
       <main className={shell.main}>

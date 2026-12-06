@@ -30,6 +30,7 @@ export default async function ActivityPage() {
           {account.role === 'super_admin' && <>
             <Link href="/admin/pricing">Pricing &amp; rules</Link>
             <Link href="/admin/create-account">Create account</Link>
+            <Link href="/admin/deposits">Make a deposit</Link>
           </>}
         </nav>
       </AdminNavigation>

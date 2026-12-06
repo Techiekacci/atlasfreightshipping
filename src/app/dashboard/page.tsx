@@ -2,6 +2,7 @@ import Form from 'next/form'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { requireAccount } from '../../lib/auth/account'
+import { createSupabaseServiceClient } from '../../lib/supabase/server'
 import { naira } from '../../lib/receipts/fields'
 import { getOwnedShipments, shipmentPageSize } from '../../lib/shipments/data'
 import { isStage, shipmentDate, stageLabels, stages } from '../../lib/shipments/stages'
@@ -10,6 +11,7 @@ import dashboard from './dashboard.module.css'
 import { UpdateShipment } from './update-shipment'
 import { DeleteShipment } from './delete-shipment'
 import { ShipmentFilterLink } from './shipment-filter-link'
+import { AccountNumber } from './account-number'
 
 export const metadata: Metadata = { robots: { index: false } }
 
@@ -22,7 +24,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const number = /^[A-Z0-9-]{0,12}$/.test(rawNumber) ? rawNumber : ''
   const status = typeof params.status === 'string' && isStage(params.status) ? params.status : null
   const page = typeof params.page === 'string' && /^\d{1,6}$/.test(params.page) ? Math.max(1, Number(params.page)) : 1
-  const { shipments, count } = await getOwnedShipments(account.id, number, status, page)
+  const [{ shipments, count }, accountNumber] = await Promise.all([
+    getOwnedShipments(account.id, number, status, page),
+    createSupabaseServiceClient().from('users').select('account_number').eq('id', account.id).maybeSingle(),
+  ])
 
   function pageUrl(target: number, filter = status) {
     return `/dashboard?${new URLSearchParams({ number, status: filter || '', page: String(target) })}`
@@ -40,6 +45,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <h1 id="dashboard-title">Dashboard</h1>
         <p>Available balance</p>
         <strong>{naira.format(account.balance)}</strong>
+        {accountNumber.data?.account_number && <AccountNumber number={accountNumber.data.account_number} />}
         <button type="button" className={dashboard.fund} disabled>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M21 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9M3 8h16m-1 5v8m-4-4h8" />
