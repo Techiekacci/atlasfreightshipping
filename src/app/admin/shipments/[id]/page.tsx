@@ -24,7 +24,7 @@ export default async function ShipmentPage({ params, searchParams }: {
 
   return (
     <>
-      <header className={shell.toolbar}><strong>Admin</strong><Link href="/admin/shipments">Back to shipments</Link></header>
+      <header className={shell.toolbar}><Link href="/admin/shipments">Back to shipments</Link></header>
       <div className={`${shell.heading} ${styles.heading}`}>
         <h1>{shipment.tracking_number}</h1>
         <Link href={`/track/${shipment.tracking_number}`}>Open public tracking</Link>

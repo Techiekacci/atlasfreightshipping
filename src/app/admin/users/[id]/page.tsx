@@ -28,7 +28,7 @@ export default async function UserProfilePage({
 
   return (
     <>
-      <header className={shell.toolbar}><strong>Admin</strong><Link href="/admin/users">Back to users</Link></header>
+      <header className={shell.toolbar}><Link href="/admin/users">Back to users</Link></header>
       <h1>{user.name}</h1>
       <p>{user.email} · {roleLabels[user.role] ?? user.role}</p>
       <nav className={styles.tabs} aria-label="User profile sections">

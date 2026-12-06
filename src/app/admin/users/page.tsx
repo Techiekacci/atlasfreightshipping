@@ -17,7 +17,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <header className={shell.toolbar}><strong>Admin</strong><Link className={shell.primary} href="/admin/create-account">Create account</Link></header>
+      <header className={shell.toolbar}><Link className={shell.primary} href="/admin/create-account">Create account</Link></header>
       <h1>Users</h1>
       <p>Open a profile to view account details and activity.</p>
       <Form className={`${shell.search} ${styles.filters}`} action="/admin/users">

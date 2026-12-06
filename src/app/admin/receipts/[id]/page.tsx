@@ -19,7 +19,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <header className={shell.toolbar}><strong>Admin</strong><Link href="/admin/receipts">Back to receipts</Link></header>
+      <header className={shell.toolbar}><Link href="/admin/receipts">Back to receipts</Link></header>
       <div className={`${shell.heading} ${styles.heading}`}>
         <h1>{receipt.number}</h1>
         <span className={receipt.voided_at ? controls.inactive : controls.active}>{receipt.voided_at ? 'Voided' : 'Valid'}</span>

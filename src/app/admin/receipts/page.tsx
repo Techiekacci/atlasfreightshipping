@@ -19,7 +19,6 @@ export default async function ReceiptsPage({ searchParams }: { searchParams: Pro
 
   return (
     <>
-      <header className={shell.toolbar}><strong>Admin</strong></header>
       <h1>Receipts</h1>
       <p>Open a receipt to review its package, fee, and shipment.</p>
       <Form action="/admin/receipts" className={`${shell.search} ${controls.filters}`}>

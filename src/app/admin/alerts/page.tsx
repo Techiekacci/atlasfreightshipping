@@ -41,7 +41,6 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
         </nav>
       </AdminNavigation>
       <main className={shell.main}>
-        <header className={shell.toolbar}><strong>Admin</strong></header>
         <h1>Alerts</h1>
         <p>Things that need your attention, most urgent first.</p>
         <div className={shell.summary}>

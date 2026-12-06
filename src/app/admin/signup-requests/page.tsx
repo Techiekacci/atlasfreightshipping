@@ -41,7 +41,6 @@ export default async function SignupRequestsPage({ searchParams }: { searchParam
         </nav>
       </AdminNavigation>
       <main className={shell.main}>
-        <header className={shell.toolbar}><strong>Admin</strong></header>
         <h1>Signup requests</h1>
         <p>Review requests from people who asked for an account.</p>
         <nav className={controls.tabs} aria-label="Request status">

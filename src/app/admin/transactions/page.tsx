@@ -20,7 +20,6 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
 
   return (
     <>
-      <header className={shell.toolbar}><strong>Admin</strong></header>
       <h1>Transactions</h1>
       <p>Every balance change, in one ledger.</p>
       <Form action="/admin/transactions" className={`${shell.search} ${controls.filters}`}>

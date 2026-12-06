@@ -19,7 +19,6 @@ export default async function ShipmentsPage({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <header className={shell.toolbar}><strong>Admin</strong></header>
       <h1>Shipments</h1>
       <p>Open a shipment to view its route and update history.</p>
       <Form className={`${shell.search} ${controls.filters}`} action="/admin/shipments">
