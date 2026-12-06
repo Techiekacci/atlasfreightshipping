@@ -38,8 +38,8 @@ Pending, Picked up, In transit, Out for delivery, Delivered.
 - The server enforces all of this. Reject direct requests that break it.
 
 ## 7. Track page (public)
-Show: tracking number, status, progress bar, timeline, current location, ETA, package photo, description, weight, origin, destination, receiver name partly masked. Keep the lookup header and navigation on tracking results. For a found shipment, show its tracking number and creation date in the header in place of the search form. Put Contact support and Track another shipment together below the results. Show the timeline from Pending to Delivered, with green checks for completed stages and gray Pending badges for future stages. Show the current stage, its latest location and timestamp, and any public in-transit update text.
-Never show: sender phone or address, receiver phone or full address, declared value, fee, receipt number, payment info, or private shipment notes.
+Show: tracking number, status, progress bar, timeline, current location, ETA, package photo, description, weight, and the sender and recipient names and addresses, plus the origin and destination, in a Shipment details card above Delivery progress. Keep the lookup header and navigation on tracking results. For a found shipment, show its tracking number and creation date in the header in place of the search form. Put Contact support and Track another shipment together below the results. Show the timeline from Pending to Delivered, with green checks for completed stages and gray Pending badges for future stages. Show the current stage, its latest location and timestamp, and any public in-transit update text.
+Never show: sender or receiver phone numbers, declared value, fee, receipt number, payment info, or private shipment notes.
 
 ## 8. Balance and top-ups
 - One currency (NGN). Balance changes only through `balance_transactions` (ledger). Types: `topup`, `shipment_fee`, `admin_credit`, `admin_debit`, `refund`.

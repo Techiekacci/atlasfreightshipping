@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
-import { getPublicTracking } from '../../../lib/shipments/data'
+import { getPublicShipmentParties, getPublicTracking } from '../../../lib/shipments/data'
 import { shipmentDate, stageLabels, stages, trackingPattern } from '../../../lib/shipments/stages'
 import { PrintButton } from '../../ticket/[id]/print-button'
 import { TrackingShell } from '../tracking-shell'
@@ -23,8 +23,11 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
   const trackingNumber = number.toUpperCase()
   if (!trackingPattern.test(trackingNumber)) notFound()
   if (number !== trackingNumber) redirect(`/track/${trackingNumber}`)
-  const shipment = await getPublicTracking(trackingNumber)
-  if (!shipment) notFound()
+  const [shipment, parties] = await Promise.all([
+    getPublicTracking(trackingNumber),
+    getPublicShipmentParties(trackingNumber),
+  ])
+  if (!shipment || !parties) notFound()
 
   const stageIndex = stages.indexOf(shipment.status)
   const eta = shipment.eta
@@ -34,6 +37,27 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
   return (
     <TrackingShell result={{ number: shipment.tracking_number, createdAt: shipment.created_at }}>
       <div className={styles.trackingScreen}>
+        <section className={styles.card} aria-labelledby="shipment-details">
+          <h2 id="shipment-details">Shipment details</h2>
+          <dl className={styles.shipmentParties}>
+            <div>
+              <dt>Sender</dt>
+              <dd>
+                <strong>{parties.sender_name}</strong>
+                <span>{parties.sender_address}</span>
+                {shipment.origin !== parties.sender_address && <span>{shipment.origin}</span>}
+              </dd>
+            </div>
+            <div>
+              <dt>Recipient</dt>
+              <dd>
+                <strong>{parties.receiver_name}</strong>
+                <span>{parties.receiver_address}</span>
+                {shipment.destination !== parties.receiver_address && <span>{shipment.destination}</span>}
+              </dd>
+            </div>
+          </dl>
+        </section>
         <section className={styles.card}>
           <div className={`${styles.row} ${styles.resultProgressHeading}`}>
             <h2>Delivery progress</h2>
@@ -129,10 +153,6 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
             <div><dt>Weight</dt><dd>{shipment.weight} kg</dd></div>
           </dl>
         </section>
-        <div className={styles.columns}>
-          <section className={styles.card}><h2>Route</h2><p><b>{shipment.origin}</b> to <b>{shipment.destination}</b></p></section>
-          <section className={styles.card}><h2>Receiver</h2><p>{shipment.receiver}</p></section>
-        </div>
         <section className={`${styles.card} ${styles.center} ${styles.noPrint}`}>
           <h2>Need help with this shipment?</h2>
           <div className={styles.resultActions}>

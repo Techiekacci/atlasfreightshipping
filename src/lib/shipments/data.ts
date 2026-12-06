@@ -36,6 +36,16 @@ export async function getPublicTracking(number: string) {
   return data as PublicTracking | null
 }
 
+export async function getPublicShipmentParties(number: string) {
+  const { data, error } = await createSupabaseServiceClient().from('shipments')
+    .select('receipt:receipts!inner(sender_name,sender_address,receiver_name,receiver_address)')
+    .eq('tracking_number', number).is('deleted_at', null).is('receipt.voided_at', null)
+    .maybeSingle()
+    .overrideTypes<{ receipt: { sender_name: string; sender_address: string; receiver_name: string; receiver_address: string } }, { merge: false }>()
+  if (error) throw new Error('Unable to load the shipment details.')
+  return data?.receipt ?? null
+}
+
 export const shipmentPageSize = 20
 
 export async function getOwnedShipments(userId: string, number: string, status: ShipmentStage | null, page: number) {
