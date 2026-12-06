@@ -1,0 +1,42 @@
+.loader {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-block: 32px;
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  aspect-ratio: 1;
+}
+
+.mark img {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mark::after {
+  position: absolute;
+  inset: 0;
+  border: 3px solid transparent;
+  border-top-color: #f5c04a;
+  border-right-color: #f5c04a;
+  border-radius: 50%;
+  content: '';
+  animation: brand-orbit 900ms linear infinite;
+}
+
+.label { text-align: center; }
+
+@keyframes brand-orbit {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark::after { animation: none; }
+}
