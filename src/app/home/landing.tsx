@@ -28,6 +28,43 @@ export function Landing({ showDashboard }: { showDashboard: boolean }) {
     const reviewDots = Array.from(find('reviewsDots').querySelectorAll('span'))
     const wideReviews = window.matchMedia('(min-width: 768px)')
     let firstReview = 0
+    const metrics = find('homeMetrics')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const metricCounters = Array.from(metrics.querySelectorAll<HTMLElement>('[data-metric-value]'), element => ({
+      element,
+      target: Number(element.dataset.metricValue),
+      finalText: element.textContent,
+    }))
+    const metricFormat = new Intl.NumberFormat('en')
+    let counterFrame = 0
+    let metricObserver: IntersectionObserver | undefined
+
+    function stopMetricAnimation() {
+      cancelAnimationFrame(counterFrame)
+      for (const { element, finalText } of metricCounters) element.textContent = finalText
+    }
+
+    if (!reducedMotion.matches && typeof IntersectionObserver !== 'undefined') {
+      metricObserver = new IntersectionObserver(([entry], observer) => {
+        if (!entry?.isIntersecting) return
+        observer.disconnect()
+        if (reducedMotion.matches) return
+
+        const startedAt = performance.now()
+        function count(now: number) {
+          const progress = Math.min(1, Math.max(0, (now - startedAt) / 1100))
+          const eased = 1 - (1 - progress) ** 3
+          for (const { element, target } of metricCounters) {
+            const value = metricFormat.format(Math.round(target * eased))
+            if (element.textContent !== value) element.textContent = value
+          }
+          if (progress < 1) counterFrame = requestAnimationFrame(count)
+        }
+        counterFrame = requestAnimationFrame(count)
+      }, { threshold: 0.25 })
+      metricObserver.observe(metrics)
+      reducedMotion.addEventListener('change', stopMetricAnimation)
+    }
 
     function updateReviewControls() {
       const pageSize = wideReviews.matches ? 2 : 1
@@ -174,6 +211,9 @@ export function Landing({ showDashboard }: { showDashboard: boolean }) {
     document.addEventListener('click', handleClick)
     document.addEventListener('keydown', handleKey)
     return () => {
+      metricObserver?.disconnect()
+      reducedMotion.removeEventListener('change', stopMetricAnimation)
+      stopMetricAnimation()
       root.removeEventListener('submit', handleSubmit)
       wideReviews.removeEventListener('change', updateReviewControls)
       document.removeEventListener('click', handleClick)

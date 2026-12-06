@@ -38,6 +38,26 @@ const reviewCards = customerReviews.map(({ name, quote, rating, portrait }, inde
             </li>`).join('')
 
 // Static markup adapted from the supplied landing design.
+const metrics = [
+  { label: 'Years of experience', value: 2 },
+  { label: 'Shipments delivered', value: 2000, suffix: '+' },
+  { label: 'Cities served', value: 100, prefix: 'Up to' },
+  { label: 'On-time delivery', value: 95, suffix: '%' },
+]
+const metricNumber = new Intl.NumberFormat('en')
+
+const metricsMarkup = metrics.map(({ label, value, prefix, suffix = '' }) => {
+  const number = metricNumber.format(value)
+  return `
+          <div class="home-metric">
+            <dt>${label}</dt>
+            <dd>
+              <span class="sr-only">${prefix ? prefix + ' ' : ''}${number}${suffix}</span>
+              <span aria-hidden="true">${prefix ? `<small>${prefix}</small> ` : ''}<span data-metric-value="${value}">${number}</span>${suffix}</span>
+            </dd>
+          </div>`
+}).join('')
+
 export const landingMarkup = (showDashboard: boolean) => String.raw`
 
   <!-- MAIN PAGE WRAPPER -->
@@ -518,6 +538,10 @@ export const landingMarkup = (showDashboard: boolean) => String.raw`
           </li>
         </ul>
       </div>
+    </section>
+
+    <section id="homeMetrics" class="home-metrics" aria-label="AtlasFreightShipping in numbers">
+      <dl class="home-metrics-grid">${metricsMarkup}</dl>
     </section>
 
     <!-- Customer testimonials -->

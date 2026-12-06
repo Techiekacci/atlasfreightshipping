@@ -2725,6 +2725,53 @@ video {
       animation: floatSlow 5s ease-in-out infinite;
     }
 
+    .home-metrics {
+      padding: clamp(2rem, 6vw, 4.5rem) 1.25rem;
+      background: #fff;
+      color: #0b1f3a;
+    }
+
+    .home-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 72rem;
+      margin-inline: auto;
+    }
+
+    .home-metric {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      padding: .875rem clamp(.75rem, 3vw, 2rem);
+    }
+
+    .home-metric:nth-child(even) { border-inline-start: 1px solid #e2e8f0; }
+    .home-metric:nth-child(n+3) { border-block-start: 1px solid #e2e8f0; }
+
+    .home-metric dt {
+      margin-top: .375rem;
+      color: #475569;
+      font-size: clamp(.8125rem, 1.8vw, .9375rem);
+      font-weight: 600;
+    }
+
+    .home-metric dd {
+      font-size: clamp(1.75rem, 6vw, 3.75rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.05em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .home-metric small { font-size: .45em; letter-spacing: normal; }
+
+    @media (min-width: 768px) {
+      .home-metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .home-metric:nth-child(n+3) { border-block-start: 0; }
+      .home-metric + .home-metric { border-inline-start: 1px solid #e2e8f0; }
+    }
+
     .reviews {
       padding-block: clamp(3.5rem, 8vw, 6rem);
       background: #f3f6fa;
