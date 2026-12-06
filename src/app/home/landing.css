@@ -2626,7 +2626,7 @@ video {
       border-top-right-radius: 0;
     }
 
-    header:has(#heroWidget) > div:first-child > div:first-child > img {
+    header:has(#heroWidget) > div:first-child > div:first-child > picture > img {
       position: absolute;
       inset: -8% 0 auto;
       height: 108%;

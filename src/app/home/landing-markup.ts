@@ -49,12 +49,15 @@ export const landingMarkup = (showDashboard: boolean) => String.raw`
 
         <!-- Background Maritime Cargo Ship Image + Branded Orange Container Accent -->
         <div class="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=2000&q=85"
-            alt="AtlasFreightShipping ocean cargo container ship on deep blue sea"
-            class="w-full h-full object-cover object-center scale-[1.01]"
-
-          />
+          <picture>
+            <source media="(max-width: 767px)" srcset="/hero-cargo-mobile.webp" />
+            <img
+              src="/hero-cargo-desktop.webp"
+              alt="AtlasFreightShipping ocean cargo container ship on deep blue sea"
+              class="w-full h-full object-cover object-center scale-[1.01]"
+              fetchpriority="high"
+            />
+          </picture>
           <!-- Atmospheric Deep Blue & Sunset Sky Tint -->
           <div class="absolute inset-0 hero-gradient"></div>
 
@@ -314,6 +317,7 @@ export const landingMarkup = (showDashboard: boolean) => String.raw`
             <div class="relative rounded-[20px] overflow-hidden h-[280px] sm:h-full group shadow-md">
               <img
                 src="/logistics-van-loading.webp"
+                loading="lazy" decoding="async"
                 alt="Logistics workers loading packages into a delivery van" style="object-position: 74% center"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
 
@@ -332,6 +336,7 @@ export const landingMarkup = (showDashboard: boolean) => String.raw`
               <div class="relative rounded-[20px] overflow-hidden group shadow-md bg-[#D94E1F]">
                 <img
                   src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=85"
+                  loading="lazy" decoding="async"
                   alt="Suspended orange shipping container"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-85"
 
@@ -353,6 +358,7 @@ export const landingMarkup = (showDashboard: boolean) => String.raw`
               <div class="relative rounded-[20px] overflow-hidden group shadow-md">
                 <img
                   src="https://images.unsplash.com/photo-1605745341112-85968b19335b?auto=format&fit=crop&w=800&q=85"
+                  loading="lazy" decoding="async"
                   alt="Loaded cargo container ship sailing on open water"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
 
