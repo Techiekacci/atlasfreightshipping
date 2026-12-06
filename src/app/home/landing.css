@@ -2731,6 +2731,16 @@ video {
       color: #0b1f3a;
     }
 
+    .home-metrics h2 {
+      margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+      text-align: center;
+      text-wrap: balance;
+    }
+
     .home-metrics-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
