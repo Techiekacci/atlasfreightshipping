@@ -31,7 +31,12 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
   const largestCount = Math.max(1, ...overview.counts.map(item => item.count))
   const createAccount = (
     <Link className={styles.createAccount} href="/admin/create-account">
-      <span>Create account</span><span aria-hidden="true">+</span>
+      <span>Create account</span>
+      <span aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </span>
     </Link>
   )
 

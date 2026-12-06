@@ -26,10 +26,12 @@
   height: 44px;
   place-items: center;
   padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: #f04a12;
   color: #111;
 }
-.overviewToolbar .search button:hover { background: #f6f6f6; }
+.overviewToolbar .search button:hover { background: #e7430e; }
 .shell .createAccount {
   display: inline-flex;
   flex: 0 0 auto;
@@ -52,9 +54,8 @@
   border-radius: 50%;
   background: #111;
   color: #fff;
-  font-size: 18px;
 }
-.createAccount:hover { box-shadow: inset 0 0 0 1px #111; }
+.shell .createAccount:hover { background: #edb744; }
 .shell h1 { margin: 0; font-size: 28px; letter-spacing: -.03em; }
 .shell h2 { margin: 0 0 12px; font-size: 15px; }
 .shell p { margin: 3px 0 0; color: #555; }
@@ -105,8 +106,8 @@
   .overviewToolbar .createAccount { display: none; }
   .mobileBar:has(.createAccount) { gap: 6px; }
   .mobileBar:has(.createAccount) .brand { min-width: 0; margin-right: auto; font-size: clamp(.675rem, 3.45vw, 1rem); overflow-wrap: anywhere; }
-  .mobileBar .createAccount { gap: 4px; padding-inline: 8px 5px; font-size: .75rem; }
-  .mobileBar .createAccount span:last-child { width: 23px; height: 23px; }
+  .mobileBar .createAccount { gap: 7px; padding-inline: 12px 7px; font-size: .75rem; }
+  .mobileBar .createAccount span:last-child { width: 27px; height: 27px; }
   .menuButton {
     display: grid;
     width: 44px;
