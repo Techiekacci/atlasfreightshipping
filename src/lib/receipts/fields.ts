@@ -6,13 +6,11 @@ export const photoTypes = ['image/jpeg', 'image/png', 'image/webp']
 export const receiptTextLimits = {
   senderName: 120,
   senderPhone: 32,
-  senderAddress: 500,
+  senderAddress: 120,
   receiverName: 120,
   receiverPhone: 32,
-  receiverAddress: 500,
+  receiverAddress: 120,
   items: 2000,
-  origin: 120,
-  destination: 120,
 }
 
 export const moneyPattern = /^\d{1,12}(\.\d{1,2})?$/

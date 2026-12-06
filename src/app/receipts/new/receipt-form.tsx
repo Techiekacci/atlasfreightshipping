@@ -73,9 +73,9 @@ export function ReceiptForm({ submissionId, balance, fee }: { submissionId: stri
         </div>
       </section>
       <section className={styles.card} aria-labelledby="receiver-heading">
-        <h2 id="receiver-heading">Receiver</h2>
+        <h2 id="receiver-heading">Recipient</h2>
         <div className={styles.grid}>
-          <label>Full name<input name="receiverName" placeholder="Receiver name" maxLength={receiptTextLimits.receiverName} required /></label>
+          <label>Full name<input name="receiverName" placeholder="Recipient name" maxLength={receiptTextLimits.receiverName} required /></label>
           <label>Phone<input name="receiverPhone" type="tel" placeholder="+234" maxLength={receiptTextLimits.receiverPhone} required /></label>
           <label className={styles.wide}>Address<input name="receiverAddress" placeholder="Street, city, state" maxLength={receiptTextLimits.receiverAddress} required /></label>
         </div>
@@ -86,8 +86,6 @@ export function ReceiptForm({ submissionId, balance, fee }: { submissionId: stri
           <label className={styles.wide}>Items description<textarea name="items" rows={2} placeholder="What is inside?" maxLength={receiptTextLimits.items} required /></label>
           <label>Weight (kg)<input name="weight" type="number" min=".001" max="99999999.999" step=".001" required /></label>
           <label>Declared value (₦)<input name="declaredValue" type="number" min="0" max="999999999999.99" step=".01" defaultValue="0" required /></label>
-          <label>Origin<input name="origin" placeholder="Lagos" maxLength={receiptTextLimits.origin} required /></label>
-          <label>Destination<input name="destination" placeholder="Abuja" maxLength={receiptTextLimits.destination} required /></label>
           <div className={`${styles.wide} ${photoStyles.picker}`}>
             <span className={photoStyles.heading}>Package photo (optional)</span>
             <div className={photoStyles.controls}>

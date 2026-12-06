@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
     Object.entries(receiptTextLimits).map(([name]) => [name, field(form, name).trim()]),
   )
   if (Object.entries(receiptTextLimits).some(([name, limit]) => !details[name] || details[name].length > limit)) {
-    return failure('Check the sender, receiver, package description, origin, and destination.', 400)
+    return failure('Check the sender and recipient details and the package description. Addresses can be up to 120 characters each.', 400)
   }
 
   const weight = field(form, 'weight').trim()
@@ -70,7 +70,13 @@ export async function POST(request: NextRequest) {
     account_id: account.id,
     submission_id: id,
     agreed_fee: Number(fee),
-    details: { ...details, weight, declaredValue },
+    details: {
+      ...details,
+      origin: details.senderAddress,
+      destination: details.receiverAddress,
+      weight,
+      declaredValue,
+    },
     photo_path: photoPath,
   })
 

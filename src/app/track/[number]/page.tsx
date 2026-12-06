@@ -45,7 +45,6 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
               <dd>
                 <strong>{parties.sender_name}</strong>
                 <span>{parties.sender_address}</span>
-                {shipment.origin !== parties.sender_address && <span>{shipment.origin}</span>}
               </dd>
             </div>
             <div>
@@ -53,7 +52,6 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
               <dd>
                 <strong>{parties.receiver_name}</strong>
                 <span>{parties.receiver_address}</span>
-                {shipment.destination !== parties.receiver_address && <span>{shipment.destination}</span>}
               </dd>
             </div>
           </dl>
