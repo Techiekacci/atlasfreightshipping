@@ -29,9 +29,10 @@
   border: 0;
   border-radius: 50%;
   background: #f04a12;
-  color: #111;
+  color: #fff;
 }
 .overviewToolbar .search button:hover { background: #e7430e; }
+.overviewToolbar .search button:focus-visible { outline-color: #111; }
 .shell .createAccount {
   display: inline-flex;
   flex: 0 0 auto;
