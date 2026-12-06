@@ -29,10 +29,15 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
   const current = months[months.length - 1]
   const maximum = Math.max(1, ...months.flatMap(month => [month.topups, month.fees]))
   const largestCount = Math.max(1, ...overview.counts.map(item => item.count))
+  const createAccount = (
+    <Link className={styles.createAccount} href="/admin/create-account">
+      <span>Create account</span><span aria-hidden="true">+</span>
+    </Link>
+  )
 
   return (
     <div className={styles.shell}>
-      <AdminNavigation>
+      <AdminNavigation mobileAction={createAccount}>
         <Link href="/admin/overview" className={styles.brand}>Atlas<b>Freight</b>Shipping</Link>
         <nav aria-label="Admin navigation">
           <Link href="/admin/overview" aria-current="page" className={styles.selected}>Overview</Link>
@@ -49,14 +54,17 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
         <div className={styles.admin}><strong>{admin.name}</strong><small>Super admin</small></div>
       </AdminNavigation>
       <main className={styles.main}>
-        <header className={styles.toolbar}>
-          <strong>Admin</strong>
-          <form action="/admin/overview" className={styles.search}>
+        <header className={`${styles.toolbar} ${styles.overviewToolbar}`}>
+          <form action="/admin/overview" className={styles.search} role="search" aria-label="Search admin dashboard">
             <input name="q" type="search" defaultValue={term} maxLength={254}
               aria-label="Search tracking number, email or receipt" placeholder="Search tracking number, email or receipt" />
-            <button type="submit">Search</button>
+            <button type="submit" aria-label="Search">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" />
+              </svg>
+            </button>
           </form>
-          <Link className={styles.primary} href="/admin/create-account">Create account</Link>
+          {createAccount}
         </header>
         {term && (
           <section className={styles.card} aria-label="Search result">
@@ -68,7 +76,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
           </section>
         )}
         <div className={styles.heading}>
-          <div><h1>Dashboard</h1><p>Accounts, balances and shipments in one view.</p></div>
+          <div><h1>Admin dashboard</h1><p>Accounts, balances and shipments in one view.</p></div>
           <span className={styles.period}>{monthYear.format(months[0].start)} – {monthYear.format(current.start)}</span>
         </div>
         <div className={styles.summary}>
