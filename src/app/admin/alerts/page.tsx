@@ -1,3 +1,4 @@
+import Form from 'next/form'
 import type { Metadata } from 'next'
 import { AdminNavigation } from '../admin-navigation'
 import Link from 'next/link'
@@ -48,14 +49,14 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
           <div className={shell.card}><h2>High priority</h2><b className={shell.total}>{result.high}</b></div>
           <div className={shell.card}><h2>Resolved this week</h2><b className={shell.total}>{result.resolved}</b></div>
         </div>
-        <form action="/admin/alerts" className={`${shell.search} ${controls.filters}`}>
+        <Form action="/admin/alerts" className={`${shell.search} ${controls.filters}`}>
           <label>Category<select name="category" defaultValue={category ?? ''}>
             <option value="">All categories</option>
             {Object.entries(categoryLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select></label>
           <label>Status<select name="status" defaultValue={status}><option value="open">Open</option><option value="resolved">Resolved</option><option value="all">All statuses</option></select></label>
           <button>Filter</button>
-        </form>
+        </Form>
         <section className={shell.card} aria-label="Alerts list">
           {!result.alerts.length && <p>No alerts match these filters.</p>}
           <ul className={controls.list}>{result.alerts.map(alert => {

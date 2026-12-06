@@ -1,3 +1,4 @@
+import Form from 'next/form'
 import Link from 'next/link'
 import { requireSuperAdmin } from '../../../lib/auth/account'
 import { naira } from '../../../lib/receipts/fields'
@@ -21,13 +22,13 @@ export default async function ReceiptsPage({ searchParams }: { searchParams: Pro
       <header className={shell.toolbar}><strong>Admin</strong></header>
       <h1>Receipts</h1>
       <p>Open a receipt to review its package, fee, and shipment.</p>
-      <form action="/admin/receipts" className={`${shell.search} ${controls.filters}`}>
+      <Form action="/admin/receipts" className={`${shell.search} ${controls.filters}`}>
         <label>Search receipts<input type="search" name="q" placeholder="Search by receipt number or name" defaultValue={q} maxLength={120} /></label>
         <label>Status<select name="status" defaultValue={status}>
           <option value="">All statuses</option><option value="valid">Valid</option><option value="voided">Voided</option>
         </select></label>
         <button>Filter</button>
-      </form>
+      </Form>
       <section className={shell.card} aria-label="Receipt results">
         {!receipts.length && <p>No receipts match these filters.</p>}
         <ul className={controls.list}>{receipts.map(receipt => (

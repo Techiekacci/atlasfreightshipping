@@ -1,10 +1,13 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { trackingPattern } from '../../lib/shipments/stages'
 import { AuthAccessDialog, type AuthMode } from '../(auth)/auth-access'
 import { landingMarkup } from './landing-markup'
 
 export function Landing({ showDashboard }: { showDashboard: boolean }) {
+  const router = useRouter()
   const rootRef = useRef<HTMLDivElement>(null)
   const [authMode, setAuthMode] = useState<AuthMode | null>(null)
 
@@ -128,6 +131,14 @@ export function Landing({ showDashboard }: { showDashboard: boolean }) {
 
     function handleSubmit(event: SubmitEvent) {
       if (!(event.target instanceof HTMLFormElement)) return
+      if (event.target.getAttribute('action') === '/track') {
+        const number = find<HTMLInputElement>('trackingNumberInput').value.trim().toUpperCase()
+        if (trackingPattern.test(number)) {
+          event.preventDefault()
+          router.push(`/track/${number}`)
+        }
+        return
+      }
       const action = event.target.dataset.homeSubmit
       if (!action) return
       event.preventDefault()
@@ -168,7 +179,7 @@ export function Landing({ showDashboard }: { showDashboard: boolean }) {
       document.removeEventListener('click', handleClick)
       document.removeEventListener('keydown', handleKey)
     }
-  }, [showDashboard])
+  }, [router, showDashboard])
 
   return (
     <>

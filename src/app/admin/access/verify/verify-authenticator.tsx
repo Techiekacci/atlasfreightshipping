@@ -15,7 +15,7 @@ export function VerifyAuthenticator({ factors }: { factors: { id: string; label?
       <form action={enroll} className={styles.card}>
         <p>Set up an authenticator app to continue.</p>
         {state.error && <p className={styles.error} role="alert">{state.error}</p>}
-        <button className={styles.button} disabled={pending}>Set up authenticator</button>
+        <button className={styles.button} disabled={pending}>{pending ? 'Setting up…' : 'Set up authenticator'}</button>
       </form>
     )
   }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PendingSubmit } from '../../pending-submit'
 import { AdminNavigation } from '../admin-navigation'
 import Link from 'next/link'
 import { requireSuperAdmin } from '../../../lib/auth/account'
@@ -80,7 +81,7 @@ export default async function PricingPage() {
               <span>Minimum top-up (₦)</span>
               <input name="minimum_topup" type="number" min={0} max="999999999999.99" step="0.01" defaultValue={minimumTopup} required />
             </label>
-            <button type="submit" className={styles.button}>Save pricing</button>
+            <PendingSubmit className={styles.button} pendingLabel="Saving pricing…">Save pricing</PendingSubmit>
           </form>
 
           <form action={saveAlertThresholdsAction} className={styles.card}>
@@ -101,7 +102,7 @@ export default async function PricingPage() {
               <span>Missing in-transit location (days)</span>
               <input name="location_days" type="number" min={1} defaultValue={thresholds.location_days ?? 3} required />
             </label>
-            <button type="submit" className={styles.button}>Save rules</button>
+            <PendingSubmit className={styles.button} pendingLabel="Saving rules…">Save rules</PendingSubmit>
           </form>
 
           <form action={savePaymentDetailsAction} className={styles.card}>
@@ -126,7 +127,7 @@ export default async function PricingPage() {
               <span>Crypto address</span>
               <input name="crypto_address" type="text" defaultValue={payment.crypto_address ?? ''} />
             </label>
-            <button type="submit" className={styles.button}>Save payment details</button>
+            <PendingSubmit className={styles.button} pendingLabel="Saving payment details…">Save payment details</PendingSubmit>
           </form>
         </div>
       </main>

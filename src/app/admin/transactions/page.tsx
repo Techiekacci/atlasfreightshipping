@@ -1,3 +1,4 @@
+import Form from 'next/form'
 import Link from 'next/link'
 import { requireSuperAdmin } from '../../../lib/auth/account'
 import { naira } from '../../../lib/receipts/fields'
@@ -22,14 +23,14 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
       <header className={shell.toolbar}><strong>Admin</strong></header>
       <h1>Transactions</h1>
       <p>Every balance change, in one ledger.</p>
-      <form action="/admin/transactions" className={`${shell.search} ${controls.filters}`}>
+      <Form action="/admin/transactions" className={`${shell.search} ${controls.filters}`}>
         <label>Account<input type="search" name="account" placeholder="Search by name or email" defaultValue={account} maxLength={120} /></label>
         <label>Type<select name="type" defaultValue={type ?? ''}>
           <option value="">All types</option>
           {Object.entries(transactionLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select></label>
         <button>Filter</button>
-      </form>
+      </Form>
       <section className={shell.card} aria-label="Transaction results">
         {!entries.length ? <p>No transactions match these filters.</p> : (
           <table className={styles.ledger}>

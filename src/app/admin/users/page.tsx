@@ -1,3 +1,4 @@
+import Form from 'next/form'
 import Link from 'next/link'
 import { requireSuperAdmin } from '../../../lib/auth/account'
 import { naira } from '../../../lib/receipts/fields'
@@ -19,11 +20,11 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
       <header className={shell.toolbar}><strong>Admin</strong><Link className={shell.primary} href="/admin/create-account">Create account</Link></header>
       <h1>Users</h1>
       <p>Open a profile to view account details and activity.</p>
-      <form className={`${shell.search} ${styles.filters}`} action="/admin/users">
+      <Form className={`${shell.search} ${styles.filters}`} action="/admin/users">
         <label>Search users<input type="search" name="q" placeholder="Search by name or email" defaultValue={q} maxLength={120} /></label>
         <label>Status<select name="status" defaultValue={status}><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Disabled</option></select></label>
         <button>Filter</button>
-      </form>
+      </Form>
       <section className={shell.card} aria-label="User results">
         {!users.length && <p>No users match these filters.</p>}
         <ul className={styles.list}>

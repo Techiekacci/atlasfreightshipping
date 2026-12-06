@@ -1,3 +1,4 @@
+import Form from 'next/form'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { requireAccount } from '../../lib/auth/account'
@@ -48,11 +49,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </section>
       <div className={dashboard.sectionHeader} id="my-shipments">
         <h2>My shipments</h2>
-        <form className={dashboard.search} action="/dashboard" method="get">
+        <Form className={dashboard.search} action="/dashboard">
           <input name="number" aria-label="Tracking number" defaultValue={number} placeholder="Search tracking number" maxLength={12} />
           {status && <input type="hidden" name="status" value={status} />}
           <button className={styles.button}>Search</button>
-        </form>
+        </Form>
       </div>
       <nav className={dashboard.filters} aria-label="Filter shipments by status">
         <ShipmentFilterLink href={pageUrl(1, null)} current={!status}>All</ShipmentFilterLink>

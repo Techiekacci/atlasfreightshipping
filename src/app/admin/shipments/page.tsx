@@ -1,3 +1,4 @@
+import Form from 'next/form'
 import Link from 'next/link'
 import { requireSuperAdmin } from '../../../lib/auth/account'
 import { isStage, shipmentDate, stageLabels, stages } from '../../../lib/shipments/stages'
@@ -21,14 +22,14 @@ export default async function ShipmentsPage({ searchParams }: { searchParams: Pr
       <header className={shell.toolbar}><strong>Admin</strong></header>
       <h1>Shipments</h1>
       <p>Open a shipment to view its route and update history.</p>
-      <form className={`${shell.search} ${controls.filters}`} action="/admin/shipments">
+      <Form className={`${shell.search} ${controls.filters}`} action="/admin/shipments">
         <label>Search shipments<input name="q" type="search" placeholder="Search by tracking number or owner" maxLength={120} defaultValue={q} /></label>
         <label>Status<select name="stage" defaultValue={stage ?? ''}>
           <option value="">All statuses</option>
           {stages.map(item => <option key={item} value={item}>{stageLabels[item]}</option>)}
         </select></label>
         <button>Filter</button>
-      </form>
+      </Form>
       <section className={shell.card} aria-label="Shipment results">
         {!shipments.length && <p>No shipments match these filters.</p>}
         <ul className={controls.list}>{shipments.map(shipment => {

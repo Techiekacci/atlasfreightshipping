@@ -1,3 +1,4 @@
+import Form from 'next/form'
 import type { Metadata } from 'next'
 import { AdminNavigation } from '../admin-navigation'
 import Link from 'next/link'
@@ -48,11 +49,11 @@ export default async function SignupRequestsPage({ searchParams }: { searchParam
             <Link key={item} href={href(item)} aria-current={status === item ? 'page' : undefined}>{labels[item]}</Link>
           ))}
         </nav>
-        <form action="/admin/signup-requests" className={`${shell.search} ${controls.filters}`}>
+        <Form action="/admin/signup-requests" className={`${shell.search} ${controls.filters}`}>
           <input type="hidden" name="status" value={status} />
           <label>Search requests<input type="search" name="q" placeholder="Search by name, email, or phone" maxLength={120} defaultValue={q} /></label>
           <button>Search</button>
-        </form>
+        </Form>
         <section className={shell.card} aria-label="Signup requests">
           {!requests.length && <p>No signup requests match these filters.</p>}
           <ul className={controls.list}>

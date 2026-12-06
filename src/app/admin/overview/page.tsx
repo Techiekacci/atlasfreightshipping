@@ -1,3 +1,4 @@
+import Form from 'next/form'
 import type { Metadata } from 'next'
 import { AdminNavigation } from '../admin-navigation'
 import Link from 'next/link'
@@ -57,7 +58,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
       </AdminNavigation>
       <main className={styles.main}>
         <header className={`${styles.toolbar} ${styles.overviewToolbar}`}>
-          <form action="/admin/overview" className={styles.search} role="search" aria-label="Search admin dashboard">
+          <Form action="/admin/overview" className={styles.search} role="search" aria-label="Search admin dashboard">
             <input name="q" type="search" defaultValue={term} maxLength={254}
               aria-label="Search tracking number, email or receipt" placeholder="Search tracking number, email or receipt" />
             <button type="submit" aria-label="Search">
@@ -65,7 +66,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
                 <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" />
               </svg>
             </button>
-          </form>
+          </Form>
           <Link className={styles.createAccount} href="/admin/create-account">
             <span>Create account</span><span>{createAccountIcon}</span>
           </Link>

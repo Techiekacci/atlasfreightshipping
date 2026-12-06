@@ -2,6 +2,7 @@
 
 .shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: 100vh; background: #fff; color: #111; font: 14px/1.4 Manrope, system-ui, sans-serif; }
 .shell * { box-sizing: border-box; }
+.shell.loading { display: block; padding: 22px 24px; }
 .shell a { color: inherit; }
 .sidebar { display: flex; flex-direction: column; gap: 24px; border-right: 1px solid #e8e8e8; padding: 22px 16px; }
 .brand { font-size: 16px; font-weight: 700; text-decoration: none; }

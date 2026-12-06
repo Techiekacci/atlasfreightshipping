@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PendingSubmit } from '../../../pending-submit'
 import { notFound, redirect } from 'next/navigation'
 import { getActiveAccount, hasAdminMfa } from '../../../../lib/auth/account'
 import { createSupabaseSessionClient } from '../../../../lib/supabase/session'
@@ -31,7 +32,7 @@ export default async function VerifyPage() {
           <VerifyAuthenticator factors={factors.data.totp.map(factor => ({ id: factor.id, label: factor.friendly_name }))} />
         )}
         <form action={logout} className={styles.accessSwitch}>
-          <button type="submit">Log out</button>
+          <PendingSubmit pendingLabel="Signing out…">Log out</PendingSubmit>
         </form>
       </div>
     </main>
