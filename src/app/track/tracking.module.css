@@ -210,7 +210,7 @@
 }
 
 .updateDialogActions .button { min-height: 44px; }
-.updateDialogActions .primary { border-color: #f04a12; background: #f04a12; color: #111; }
+.updateDialogActions .primary { border-color: #f04a12; background: #f04a12; color: #fff; }
 
 @media (max-width: 500px) {
   .screen { padding: 0 12px; }

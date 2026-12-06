@@ -94,7 +94,7 @@
   cursor: pointer;
 }
 .outline { border-color: #e8e8e8; background: white; color: #111; }
-.primary { width: 100%; border-color: #f04a12; background: #f04a12; color: #111; }
+.primary { width: 100%; border-color: #f04a12; background: #f04a12; color: #fff; }
 .button:disabled { cursor: not-allowed; opacity: .6; }
 
 .values { margin: 0; }

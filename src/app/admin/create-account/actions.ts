@@ -11,16 +11,12 @@ export async function createAccount(_state: FormState, form: FormData): Promise<
   const email = emailField(form)
   const password = field(form, 'password')
   const balance = field(form, 'balance').trim()
-  const creditNote = field(form, 'creditNote').trim()
 
   if (!name || name.length > 120 || !validEmail(email) || !validNewPassword(password)) {
     return { error: 'Enter a valid name, email, and password of at least 8 characters and at most 72 bytes.' }
   }
   if (!/^\d{1,12}(\.\d{1,2})?$/.test(balance)) {
     return { error: 'Enter a starting balance of zero or more, with up to two decimal places.' }
-  }
-  if (!creditNote || creditNote.length > 500) {
-    return { error: 'Enter a credit note of up to 500 characters.' }
   }
   if (Number(balance) > 0 && field(form, 'confirmedBalance') !== balance) {
     return { error: 'Confirm the starting balance before submitting.' }
@@ -35,7 +31,12 @@ export async function createAccount(_state: FormState, form: FormData): Promise<
     password,
     email_confirm: true,
     app_metadata: {
-      atlas_provisioning: { actor_id: administrator.id, name, starting_balance: balance, credit_note: creditNote },
+      atlas_provisioning: {
+        actor_id: administrator.id,
+        name,
+        starting_balance: balance,
+        credit_note: 'Starting balance set at account creation',
+      },
     },
   })
 

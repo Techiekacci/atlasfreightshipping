@@ -8,7 +8,7 @@
 .brand { font-size: 16px; font-weight: 700; text-decoration: none; }
 .brand b { color: #f04a12; }
 .sidebar nav a { display: block; margin-bottom: 4px; padding: 10px; border-radius: 8px; text-decoration: none; }
-.sidebar nav .selected { background: #f04a12; color: #111; font-weight: 700; }
+.sidebar nav .selected { background: #f04a12; color: #fff; font-weight: 700; }
 .mobileBar, .mobileDrawer { display: none; }
 .admin { margin-top: auto; padding-top: 14px; border-top: 1px solid #e8e8e8; overflow-wrap: anywhere; }
 .main { min-width: 0; width: 100%; max-width: 1200px; margin: 0 auto; padding: 22px 24px; }
