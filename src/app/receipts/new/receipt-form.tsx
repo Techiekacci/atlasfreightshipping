@@ -16,22 +16,30 @@ export function ReceiptForm({ submissionId, balance, fee }: { submissionId: stri
   const [preparing, setPreparing] = useState(false)
   const [photoError, setPhotoError] = useState('')
   const [photo, setPhoto] = useState<{ file: File; preview: string }>()
+  const [preparingPreview, setPreparingPreview] = useState<string>()
   const hasFunds = balance >= fee
+  const preview = preparingPreview ?? photo?.preview
 
   useEffect(() => {
     const preview = photo?.preview
     return () => { if (preview) URL.revokeObjectURL(preview) }
   }, [photo])
 
+  useEffect(() => {
+    return () => { if (preparingPreview) URL.revokeObjectURL(preparingPreview) }
+  }, [preparingPreview])
+
   async function choosePhoto(file: File) {
     setPreparing(true)
     setPhotoError('')
+    if (photoTypes.includes(file.type)) setPreparingPreview(URL.createObjectURL(file))
     try {
       const prepared = await preparePackagePhoto(file)
       setPhoto({ file: prepared, preview: URL.createObjectURL(prepared) })
     } catch (error) {
       setPhotoError(error instanceof Error ? error.message : 'This photo could not be prepared.')
     } finally {
+      setPreparingPreview(undefined)
       setPreparing(false)
     }
   }
@@ -88,8 +96,8 @@ export function ReceiptForm({ submissionId, balance, fee }: { submissionId: stri
           <label>Declared value (₦)<input name="declaredValue" type="number" min="0" max="999999999999.99" step=".01" defaultValue="0" required /></label>
           <div className={`${styles.wide} ${photoStyles.picker}`}>
             <span className={photoStyles.heading}>Package photo (optional)</span>
+            {preview && <Image src={preview} alt="Selected package photo" width={240} height={160} className={photoStyles.preview} unoptimized />}
             <div className={photoStyles.controls}>
-              {photo && <Image src={photo.preview} alt="Selected package photo" width={64} height={64} className={photoStyles.preview} unoptimized />}
               <div>
                 <div role="status">{preparing ? 'Preparing photo…' : photo ? 'Ready to upload' : ''}</div>
                 <label className={`${styles.outline} ${photoStyles.choose}`}>

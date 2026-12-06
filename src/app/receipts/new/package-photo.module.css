@@ -1,7 +1,7 @@
 .picker { display: grid; gap: 8px; }
 .heading { font-weight: 600; }
 .controls { display: flex; align-items: center; gap: 12px; }
-.preview { border-radius: 8px; object-fit: contain; background: #fff; }
+.preview { display: block; width: min(100%, 240px); height: 160px; border-radius: 8px; object-fit: contain; background: #fff; }
 .picker .choose { position: relative; display: inline-flex; margin-top: 4px; }
 .choose input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
 .choose:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
