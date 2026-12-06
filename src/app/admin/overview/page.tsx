@@ -29,20 +29,17 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
   const current = months[months.length - 1]
   const maximum = Math.max(1, ...months.flatMap(month => [month.topups, month.fees]))
   const largestCount = Math.max(1, ...overview.counts.map(item => item.count))
-  const createAccount = (
-    <Link className={styles.createAccount} href="/admin/create-account">
-      <span>Create account</span>
-      <span aria-hidden="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-          <path d="M12 5v14M5 12h14" />
-        </svg>
-      </span>
-    </Link>
+  const createAccountIcon = (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" />
+    </svg>
   )
 
   return (
     <div className={styles.shell}>
-      <AdminNavigation mobileAction={createAccount}>
+      <AdminNavigation mobileAction={
+        <Link className={styles.menuButton} href="/admin/create-account" aria-label="Create account">{createAccountIcon}</Link>
+      }>
         <Link href="/admin/overview" className={styles.brand}>Atlas<b>Freight</b>Shipping</Link>
         <nav aria-label="Admin navigation">
           <Link href="/admin/overview" aria-current="page" className={styles.selected}>Overview</Link>
@@ -69,7 +66,9 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
               </svg>
             </button>
           </form>
-          {createAccount}
+          <Link className={styles.createAccount} href="/admin/create-account">
+            <span>Create account</span><span>{createAccountIcon}</span>
+          </Link>
         </header>
         {term && (
           <section className={styles.card} aria-label="Search result">
