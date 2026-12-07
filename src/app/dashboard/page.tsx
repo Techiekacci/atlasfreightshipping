@@ -12,6 +12,7 @@ import { UpdateShipment } from './update-shipment'
 import { DeleteShipment } from './delete-shipment'
 import { ShipmentFilterLink } from './shipment-filter-link'
 import { AccountNumber } from './account-number'
+import { ServiceChooser } from '../receipts/service-chooser'
 
 export const metadata: Metadata = { robots: { index: false } }
 
@@ -38,7 +39,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <header className={dashboard.header}>
         <Link href="/" className={dashboard.brand}>Atlas<span>Freight</span>Shipping</Link>
         {(account.role === 'user' || account.role === 'super_admin') && (
-          <Link className={dashboard.receipt} href="/receipts/new"><span>Create shipment</span><span aria-hidden="true">+</span></Link>
+          <ServiceChooser className={dashboard.receipt} complimentary={account.role === 'super_admin'} />
         )}
       </header>
       <section className={dashboard.balance} aria-labelledby="dashboard-title">

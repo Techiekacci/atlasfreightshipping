@@ -37,13 +37,22 @@ export async function getPublicTracking(number: string) {
 }
 
 export async function getPublicShipmentParties(number: string) {
-  const { data, error } = await createSupabaseServiceClient().from('shipments')
-    .select('receipt:receipts!inner(sender_name,sender_address,receiver_name,receiver_address)')
+  const client = createSupabaseServiceClient()
+  const receiptFields = 'receipt:receipts!inner(sender_name,sender_address,receiver_name,receiver_address)'
+  const lookup = (selection: string) => client.from('shipments').select(selection)
     .eq('tracking_number', number).is('deleted_at', null).is('receipt.voided_at', null)
     .maybeSingle()
-    .overrideTypes<{ receipt: { sender_name: string; sender_address: string; receiver_name: string; receiver_address: string } }, { merge: false }>()
+    .overrideTypes<{
+      service_type?: 'shipping' | 'logistics'
+      receipt: { sender_name: string; sender_address: string; receiver_name: string; receiver_address: string }
+    }, { merge: false }>()
+  let result = await lookup(`service_type,${receiptFields}`)
+  if (result.error?.code === '42703' && result.error.message.includes('service_type')) {
+    result = await lookup(receiptFields)
+  }
+  const { data, error } = result
   if (error) throw new Error('Unable to load the shipment details.')
-  return data?.receipt ?? null
+  return data ? { ...data.receipt, service: data.service_type ?? 'shipping' } : null
 }
 
 export const shipmentPageSize = 20

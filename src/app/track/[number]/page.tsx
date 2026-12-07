@@ -28,6 +28,7 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
     getPublicShipmentParties(trackingNumber),
   ])
   if (!shipment || !parties) notFound()
+  const isLogistics = parties.service === 'logistics'
 
   const stageIndex = stages.indexOf(shipment.status)
   const eta = shipment.eta
@@ -35,10 +36,10 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
   const history = shipment.updates.toReversed()
 
   return (
-    <TrackingShell result={{ number: shipment.tracking_number, createdAt: shipment.created_at }}>
+    <TrackingShell result={{ number: shipment.tracking_number, createdAt: shipment.created_at, isLogistics }}>
       <div className={styles.trackingScreen}>
         <section className={styles.card} aria-labelledby="shipment-details">
-          <h2 id="shipment-details">Shipment details</h2>
+          <h2 id="shipment-details">{isLogistics ? 'Logistics details' : 'Shipment details'}</h2>
           <dl className={styles.shipmentParties}>
             <div>
               <dt>Sender</dt>
@@ -82,7 +83,7 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
           </ol>
         </section>
         <section className={styles.card}>
-          <h2>Shipment timeline</h2>
+          <h2>{isLogistics ? 'Logistics timeline' : 'Shipment timeline'}</h2>
           <ol className={styles.timeline}>
             {stages.map((stage, index) => {
               const current = index === stageIndex

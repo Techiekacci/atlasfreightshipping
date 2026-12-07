@@ -7,6 +7,7 @@ import controls from '../users/users.module.css'
 import tracking from '../../track/tracking.module.css'
 import { listShipments, pageSize } from './data'
 import styles from './shipments.module.css'
+import { ServiceChooser } from '../../receipts/service-chooser'
 
 export default async function ShipmentsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await requireSuperAdmin()
@@ -21,7 +22,7 @@ export default async function ShipmentsPage({ searchParams }: { searchParams: Pr
     <>
       <header className={shell.toolbar}>
         <h1>Shipments</h1>
-        <Link className={shell.primary} href="/receipts/new">Create free shipment <span aria-hidden="true">+</span></Link>
+        <ServiceChooser className={shell.primary} complimentary />
       </header>
       <p>Open a shipment to view its route and update history.</p>
       <Form className={`${shell.search} ${controls.filters}`} action="/admin/shipments">

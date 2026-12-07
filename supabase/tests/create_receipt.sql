@@ -59,6 +59,7 @@ begin
 
   select * into strict shipment_record from public.shipments where receipt_id = submission;
   if shipment_record.tracking_number !~ '^AFS-[A-Z0-9]{8}$'
+    or shipment_record.service_type <> 'shipping'
     or shipment_record.status <> 'pending' or shipment_record.current_location <> 'Lagos'
     or (select count(*) from public.shipment_updates where shipment_id = shipment_record.id and stage = 'pending' and location = 'Lagos') <> 1 then
     raise exception 'A shipment must begin with a tracking number and one pending update at the origin';
@@ -71,19 +72,30 @@ begin
     raise exception 'One receipt must charge exactly one fee and leave the balance at 5000';
   end if;
 
+  if has_function_privilege('anon', 'public.create_atlas_logistics_receipt(uuid,uuid,numeric,jsonb,text)', 'execute')
+    or has_function_privilege('authenticated', 'public.create_atlas_logistics_receipt(uuid,uuid,numeric,jsonb,text)', 'execute')
+    or not has_function_privilege('service_role', 'public.create_atlas_logistics_receipt(uuid,uuid,numeric,jsonb,text)', 'execute') then
+    raise exception 'Logistics creation must run through the server';
+  end if;
+  if public.create_atlas_logistics_receipt(owner_id, rejected_id, 0, receipt_details, null) <> 'fee_changed'
+    or public.create_atlas_logistics_receipt(owner_id, rejected_id, 10000, receipt_details, null) <> 'insufficient_balance' then
+    raise exception 'Regular logistics submissions must still pay the configured fee';
+  end if;
+
   insert into auth.users (id, email) values (admin_id, admin_id::text || '@example.test');
   insert into public.users (id, name, email, role, balance, must_change_password)
   values (admin_id, 'Shipment Test Admin', admin_id::text || '@example.test', 'super_admin', 0, false);
 
-  if public.create_atlas_receipt(admin_id, admin_submission, 0, receipt_details, null) <> 'created' then
-    raise exception 'The admin must be able to create a free shipment';
+  if public.create_atlas_logistics_receipt(admin_id, admin_submission, 0, receipt_details, null) <> 'created' then
+    raise exception 'The admin must be able to create a free logistics record';
   end if;
-  if public.create_atlas_receipt(admin_id, admin_submission, 0, receipt_details, null) <> 'duplicate' then
+  if public.create_atlas_logistics_receipt(admin_id, admin_submission, 0, receipt_details, null) <> 'duplicate' then
     raise exception 'The admin must be able to safely retry a free shipment';
   end if;
 
   select * into strict shipment_record from public.shipments where receipt_id = admin_submission;
   if shipment_record.user_id <> admin_id
+    or shipment_record.service_type <> 'logistics'
     or shipment_record.tracking_number !~ '^AFS-[A-Z0-9]{8}$'
     or not exists (select 1 from public.receipts where id = admin_submission and fee = 0)
     or (select balance from public.users where id = admin_id) <> 0

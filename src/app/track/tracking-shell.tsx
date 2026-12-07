@@ -8,7 +8,7 @@ const creationDate = new Intl.DateTimeFormat('en-NG', { dateStyle: 'long', timeZ
 export function TrackingShell({ number, error, result, children }: {
   number?: string
   error?: string
-  result?: { number: string; createdAt: string }
+  result?: { number: string; createdAt: string; isLogistics: boolean }
   children?: ReactNode
 }) {
   return (
@@ -51,7 +51,7 @@ export function TrackingShell({ number, error, result, children }: {
           {result ? (
             <>
               <h1>{result.number}</h1>
-              <p>Shipment created <time dateTime={result.createdAt}>{creationDate.format(new Date(result.createdAt))}</time></p>
+              <p>{result.isLogistics ? 'Logistics created' : 'Shipment created'} <time dateTime={result.createdAt}>{creationDate.format(new Date(result.createdAt))}</time></p>
             </>
           ) : (
             <>

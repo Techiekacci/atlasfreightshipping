@@ -34,7 +34,8 @@ export async function POST(request: NextRequest) {
 
   const id = field(form, 'submissionId')
   const fee = field(form, 'fee')
-  if (!receiptIdPattern.test(id) || !moneyPattern.test(fee)) {
+  const service = field(form, 'service') || 'shipping'
+  if (!receiptIdPattern.test(id) || !moneyPattern.test(fee) || (service !== 'shipping' && service !== 'logistics')) {
     return failure('Reload the receipt form and try again.', 400)
   }
 
@@ -53,9 +54,8 @@ export async function POST(request: NextRequest) {
   }
 
   const weight = field(form, 'weight').trim()
-  const declaredValue = field(form, 'declaredValue').trim()
-  if (!weightPattern.test(weight) || Number(weight) <= 0 || !moneyPattern.test(declaredValue)) {
-    return failure('Enter a positive weight and a valid declared value.', 400)
+  if (!weightPattern.test(weight) || Number(weight) <= 0) {
+    return failure('Enter a positive weight.', 400)
   }
 
   const file = form.get('photo')
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
     if (!photoPath) return failure('The package photo could not be saved. Try again.', 503)
   }
 
-  const result = await client.rpc('create_atlas_receipt', {
+  const result = await client.rpc(service === 'logistics' ? 'create_atlas_logistics_receipt' : 'create_atlas_receipt', {
     account_id: account.id,
     submission_id: id,
     agreed_fee: Number(fee),
@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
       origin: details.senderAddress,
       destination: details.receiverAddress,
       weight,
-      declaredValue,
+      declaredValue: 0,
     },
     photo_path: photoPath,
   })

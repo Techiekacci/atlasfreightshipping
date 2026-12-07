@@ -3,16 +3,17 @@
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { naira, photoTypes, receiptTextLimits } from '../../../lib/receipts/fields'
+import { naira, photoTypes, receiptTextLimits, type ShipmentService } from '../../../lib/receipts/fields'
 import { preparePackagePhoto } from '../../../lib/receipts/prepare-photo'
 import styles from '../receipt.module.css'
 import photoStyles from './package-photo.module.css'
 
-export function ReceiptForm({ submissionId, balance, fee, complimentary }: {
+export function ReceiptForm({ submissionId, balance, fee, complimentary, service }: {
   submissionId: string
   balance: number
   fee: number
   complimentary: boolean
+  service: ShipmentService
 }) {
   const router = useRouter()
   const submitting = useRef(false)
@@ -77,6 +78,7 @@ export function ReceiptForm({ submissionId, balance, fee, complimentary }: {
     <form action="/receipts/submit" method="post" encType="multipart/form-data" onSubmit={submit}>
       <input type="hidden" name="submissionId" value={submissionId} />
       <input type="hidden" name="fee" value={fee} />
+      <input type="hidden" name="service" value={service} />
       <section className={styles.card} aria-labelledby="sender-heading">
         <h2 id="sender-heading">Sender</h2>
         <div className={styles.grid}>
@@ -98,7 +100,6 @@ export function ReceiptForm({ submissionId, balance, fee, complimentary }: {
         <div className={styles.grid}>
           <label className={styles.wide}>Items description<textarea name="items" rows={2} placeholder="What is inside?" maxLength={receiptTextLimits.items} required /></label>
           <label>Weight (kg)<input name="weight" type="number" min=".001" max="99999999.999" step=".001" required /></label>
-          <label>Declared value (₦)<input name="declaredValue" type="number" min="0" max="999999999999.99" step=".01" defaultValue="0" required /></label>
           <div className={`${styles.wide} ${photoStyles.picker}`}>
             <span className={photoStyles.heading}>Package photo (optional)</span>
             {preview && <Image src={preview} alt="Selected package photo" width={240} height={160} className={photoStyles.preview} unoptimized />}
@@ -132,7 +133,7 @@ export function ReceiptForm({ submissionId, balance, fee, complimentary }: {
       </section>
       {error && <p className={styles.error} role="alert">{error}</p>}
       <button className={`${styles.button} ${styles.primary}`} disabled={pending || preparing || !hasFunds}>
-        {pending ? 'Saving receipt…' : complimentary ? 'Create shipment' : `Pay ${naira.format(fee)}`}
+        {pending ? 'Saving receipt…' : complimentary ? (service === 'logistics' ? 'Create logistics' : 'Create shipment') : `Pay ${naira.format(fee)}`}
       </button>
     </form>
   )
