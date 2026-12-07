@@ -5,6 +5,7 @@ import { naira } from '../../../../lib/receipts/fields'
 import { isStage, shipmentDate, stageLabels } from '../../../../lib/shipments/stages'
 import shell from '../../overview/overview.module.css'
 import { getUserProfile, pageSize, roleLabels, statusLabels } from '../data'
+import { emptyUserBalanceAction, toggleUserStatusAction } from '../actions'
 import styles from '../users.module.css'
 
 export default async function UserProfilePage({
@@ -46,6 +47,21 @@ export default async function UserProfilePage({
           <div><dt>Last recorded sign-in</dt><dd>{lastLogin ? shipmentDate(lastLogin, true) : 'No sign-in recorded'}</dd></div>
           <div><dt>Password change required</dt><dd>{user.must_change_password ? 'Yes' : 'No'}</dd></div>
         </dl>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.25rem', alignItems: 'flex-end' }}>
+          <form action={toggleUserStatusAction}>
+            <input type="hidden" name="user_id" value={user.id} />
+            <button type="submit">
+              {user.status === 'active' ? 'Pause account' : 'Unpause account'}
+            </button>
+          </form>
+          {Number(user.balance) > 0 && (
+            <form action={emptyUserBalanceAction} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <input type="hidden" name="user_id" value={user.id} />
+              <input type="text" name="note" placeholder="Reason for emptying balance" required aria-label="Reason for emptying balance" />
+              <button type="submit">Empty balance</button>
+            </form>
+          )}
+        </div>
       </section>}
       {tab === 'shipments' && <section className={shell.card}>
         <h2>Shipments</h2>

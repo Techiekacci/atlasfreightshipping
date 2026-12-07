@@ -3,7 +3,7 @@ import { createSupabaseServiceClient } from '../../../lib/supabase/server'
 
 export const pageSize = 20
 export const roleLabels: Record<string, string> = { user: 'User', support: 'Support', super_admin: 'Super admin' }
-export const statusLabels: Record<string, string> = { active: 'Active', inactive: 'Disabled' }
+export const statusLabels: Record<string, string> = { active: 'Active', inactive: 'Paused' }
 
 export async function getUsers(term: string, status: string, page: number) {
   const offset = (page - 1) * pageSize
