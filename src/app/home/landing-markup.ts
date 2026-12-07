@@ -541,7 +541,7 @@ export const landingMarkup = (showDashboard: boolean) => String.raw`
     </section>
 
     <section id="homeMetrics" class="home-metrics" aria-labelledby="home-metrics-title">
-      <h2 id="home-metrics-title">AtlasFreightShipping in Numbers</h2>
+      <h2 id="home-metrics-title">AtlasFreightShipping<br>in Numbers</h2>
       <dl class="home-metrics-grid">${metricsMarkup}</dl>
     </section>
 
