@@ -3,6 +3,8 @@ begin;
 do $$
 declare
   owner_id uuid := gen_random_uuid();
+  admin_id uuid := gen_random_uuid();
+  admin_submission uuid := gen_random_uuid();
   submission uuid := gen_random_uuid();
   rejected_id uuid := gen_random_uuid();
   shipment_record public.shipments;
@@ -25,6 +27,10 @@ begin
 
   if public.create_atlas_receipt(owner_id, submission, 9000, receipt_details, null) <> 'fee_changed' then
     raise exception 'An outdated fee quote must be rejected';
+  end if;
+
+  if public.create_atlas_receipt(owner_id, rejected_id, 0, receipt_details, null) <> 'fee_changed' then
+    raise exception 'A regular user cannot select the free admin fee';
   end if;
 
   begin
@@ -63,6 +69,28 @@ begin
     or not exists (select 1 from public.balance_transactions where related_id = submission and type = 'shipment_fee' and amount = -10000)
     or exists (select 1 from public.receipts where id = rejected_id) then
     raise exception 'One receipt must charge exactly one fee and leave the balance at 5000';
+  end if;
+
+  insert into auth.users (id, email) values (admin_id, admin_id::text || '@example.test');
+  insert into public.users (id, name, email, role, balance, must_change_password)
+  values (admin_id, 'Shipment Test Admin', admin_id::text || '@example.test', 'super_admin', 0, false);
+
+  if public.create_atlas_receipt(admin_id, admin_submission, 0, receipt_details, null) <> 'created' then
+    raise exception 'The admin must be able to create a free shipment';
+  end if;
+  if public.create_atlas_receipt(admin_id, admin_submission, 0, receipt_details, null) <> 'duplicate' then
+    raise exception 'The admin must be able to safely retry a free shipment';
+  end if;
+
+  select * into strict shipment_record from public.shipments where receipt_id = admin_submission;
+  if shipment_record.user_id <> admin_id
+    or shipment_record.tracking_number !~ '^AFS-[A-Z0-9]{8}$'
+    or not exists (select 1 from public.receipts where id = admin_submission and fee = 0)
+    or (select balance from public.users where id = admin_id) <> 0
+    or exists (select 1 from public.balance_transactions where user_id = admin_id)
+    or (select count(*) from public.shipment_updates where shipment_id = shipment_record.id and stage = 'pending') <> 1
+    or (select count(*) from public.audit_log where actor_id = admin_id and action = 'create_free_shipment') <> 1 then
+    raise exception 'A free shipment must create one tracked receipt without charging the admin';
   end if;
 end;
 $$;

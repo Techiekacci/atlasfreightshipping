@@ -61,6 +61,7 @@ export async function updateShipment(_state: FormState, form: FormData): Promise
   if (error) return { error: 'The update could not be saved. Try again.' }
   if (data === 'stale') {
     revalidatePath('/dashboard')
+    if (account.role === 'super_admin') revalidatePath(`/admin/shipments/${shipmentId}`)
     return { error: 'This shipment changed. Review the current status and try again.' }
   }
   if (data === 'invalid_stage') return { error: 'Move forward one stage at a time.' }
@@ -71,6 +72,10 @@ export async function updateShipment(_state: FormState, form: FormData): Promise
   if (data !== 'updated') return { error: 'This shipment is unavailable or already delivered.' }
 
   revalidatePath('/dashboard')
+  if (account.role === 'super_admin') {
+    revalidatePath('/admin/shipments')
+    revalidatePath(`/admin/shipments/${shipmentId}`)
+  }
   revalidatePath('/track/[number]', 'page')
   return { success: true }
 }

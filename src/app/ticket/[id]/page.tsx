@@ -34,7 +34,9 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
         <h1>Receipt and ticket</h1>
         <div className={styles.actions}>
           <PrintButton />
-          <Link className={styles.outline} href="/dashboard">Back to dashboard</Link>
+          {account.role === 'super_admin'
+            ? <Link className={styles.outline} href={`/admin/shipments/${shipment.id}`}>Manage shipment</Link>
+            : <Link className={styles.outline} href="/dashboard">Back to dashboard</Link>}
         </div>
       </div>
       <article className={`${styles.card} ${styles.ticket}`}>
@@ -42,7 +44,7 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
           <h2>Receipt {receipt.number}</h2>
           <dl className={`${styles.grid} ${styles.values}`}>
             <div><dt>Date</dt><dd>{receiptDate.format(new Date(receipt.created_at))}</dd></div>
-            <div><dt>Shipping fee</dt><dd>{naira.format(receipt.fee)} (paid from balance)</dd></div>
+            <div><dt>Shipping fee</dt><dd>{Number(receipt.fee) === 0 ? 'Free' : `${naira.format(receipt.fee)} (paid from balance)`}</dd></div>
             <div><dt>Sender</dt><dd>{receipt.sender_name} · {receipt.sender_phone}</dd></div>
             <div><dt>Receiver</dt><dd>{receipt.receiver_name} · {receipt.receiver_phone}</dd></div>
             <div><dt>Items</dt><dd>{receipt.items}</dd></div>

@@ -49,9 +49,9 @@ export async function listShipments(term: string, stage: ShipmentStage | null, p
 
 export async function getShipment(id: string, page: number) {
   const client = createSupabaseServiceClient()
-  const { data: shipment, error } = await client.from('shipments').select(fields)
+  const { data: shipment, error } = await client.from('shipments').select(`${fields},receipt_id,public_update,public_update_description`)
     .eq('id', id).is('deleted_at', null).is('receipt.voided_at', null).maybeSingle()
-    .overrideTypes<Shipment, { merge: false }>()
+    .overrideTypes<Shipment & { receipt_id: string; public_update: string | null; public_update_description: string | null }, { merge: false }>()
   if (error) throw new Error('Unable to load the shipment.')
   if (!shipment) return null
 

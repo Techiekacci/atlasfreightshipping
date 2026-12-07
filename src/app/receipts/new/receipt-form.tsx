@@ -8,7 +8,12 @@ import { preparePackagePhoto } from '../../../lib/receipts/prepare-photo'
 import styles from '../receipt.module.css'
 import photoStyles from './package-photo.module.css'
 
-export function ReceiptForm({ submissionId, balance, fee }: { submissionId: string; balance: number; fee: number }) {
+export function ReceiptForm({ submissionId, balance, fee, complimentary }: {
+  submissionId: string
+  balance: number
+  fee: number
+  complimentary: boolean
+}) {
   const router = useRouter()
   const submitting = useRef(false)
   const [pending, setPending] = useState(false)
@@ -17,7 +22,7 @@ export function ReceiptForm({ submissionId, balance, fee }: { submissionId: stri
   const [photoError, setPhotoError] = useState('')
   const [photo, setPhoto] = useState<{ file: File; preview: string }>()
   const [preparingPreview, setPreparingPreview] = useState<string>()
-  const hasFunds = balance >= fee
+  const hasFunds = complimentary || balance >= fee
   const preview = preparingPreview ?? photo?.preview
 
   useEffect(() => {
@@ -118,14 +123,16 @@ export function ReceiptForm({ submissionId, balance, fee }: { submissionId: stri
       <section className={styles.card} aria-labelledby="fee-heading">
         <h2 id="fee-heading">Fee</h2>
         <dl className={`${styles.grid} ${styles.values} ${styles.fees}`}>
-          <div><dt>Shipping fee</dt><dd>{naira.format(fee)}</dd></div>
-          <div><dt>Your balance</dt><dd>{naira.format(balance)}</dd></div>
-          <div><dt>Balance after</dt><dd>{hasFunds ? naira.format(balance - fee) : 'Insufficient balance'}</dd></div>
+          <div><dt>Shipping fee</dt><dd>{complimentary ? 'Free' : naira.format(fee)}</dd></div>
+          {!complimentary && <>
+            <div><dt>Your balance</dt><dd>{naira.format(balance)}</dd></div>
+            <div><dt>Balance after</dt><dd>{hasFunds ? naira.format(balance - fee) : 'Insufficient balance'}</dd></div>
+          </>}
         </dl>
       </section>
       {error && <p className={styles.error} role="alert">{error}</p>}
       <button className={`${styles.button} ${styles.primary}`} disabled={pending || preparing || !hasFunds}>
-        {pending ? 'Saving receipt…' : `Pay ${naira.format(fee)}`}
+        {pending ? 'Saving receipt…' : complimentary ? 'Create shipment' : `Pay ${naira.format(fee)}`}
       </button>
     </form>
   )

@@ -19,7 +19,10 @@ export default async function ShipmentsPage({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <h1>Shipments</h1>
+      <header className={shell.toolbar}>
+        <h1>Shipments</h1>
+        <Link className={shell.primary} href="/receipts/new">Create free shipment <span aria-hidden="true">+</span></Link>
+      </header>
       <p>Open a shipment to view its route and update history.</p>
       <Form className={`${shell.search} ${controls.filters}`} action="/admin/shipments">
         <label>Search shipments<input name="q" type="search" placeholder="Search by tracking number or owner" maxLength={120} defaultValue={q} /></label>
