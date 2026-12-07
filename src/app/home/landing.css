@@ -2775,9 +2775,12 @@ video {
       .home-metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
+    .home-metrics + .reviews {
+      margin-block-start: 1.5rem;
+    }
+
     .reviews {
       padding-block: clamp(3.5rem, 8vw, 6rem);
-      padding-block-start: calc(clamp(3.5rem, 8vw, 6rem) + 1.5rem);
       background: #f3f6fa;
       color: #0b1f3a;
     }
