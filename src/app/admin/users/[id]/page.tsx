@@ -47,18 +47,18 @@ export default async function UserProfilePage({
           <div><dt>Last recorded sign-in</dt><dd>{lastLogin ? shipmentDate(lastLogin, true) : 'No sign-in recorded'}</dd></div>
           <div><dt>Password change required</dt><dd>{user.must_change_password ? 'Yes' : 'No'}</dd></div>
         </dl>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.25rem', alignItems: 'flex-end' }}>
-          <form action={toggleUserStatusAction}>
+        <div className={styles.actions}>
+          <form action={toggleUserStatusAction} className={styles.actionForm}>
             <input type="hidden" name="user_id" value={user.id} />
-            <button type="submit">
+            <button type="submit" className={styles.actionButton}>
               {user.status === 'active' ? 'Pause account' : 'Unpause account'}
             </button>
           </form>
           {Number(user.balance) > 0 && (
-            <form action={emptyUserBalanceAction} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+            <form action={emptyUserBalanceAction} className={styles.actionForm}>
               <input type="hidden" name="user_id" value={user.id} />
-              <input type="text" name="note" placeholder="Reason for emptying balance" required aria-label="Reason for emptying balance" />
-              <button type="submit">Empty balance</button>
+              <input type="text" name="note" className={styles.actionInput} placeholder="Reason for emptying balance" required aria-label="Reason for emptying balance" />
+              <button type="submit" className={styles.dangerButton}>Empty balance</button>
             </form>
           )}
         </div>

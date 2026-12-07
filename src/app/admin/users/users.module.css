@@ -17,6 +17,13 @@
 .metrics dt { color: #555; }
 .metrics dd { margin: 4px 0 0; font-weight: 700; }
 .record { display: flex; flex-wrap: wrap; padding: 10px 0; gap: 8px 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #e8e8e8; align-items: center; }
+.actionForm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.actionInput { border: 1px solid #e8e8e8; border-radius: 8px; background: white; color: #111; padding: 8px 12px; font: inherit; min-width: 220px; }
+.actionButton, .dangerButton { border: 1px solid #e8e8e8; border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; background: white; color: #111; }
+.actionButton:hover { background: #f6f6f6; }
+.dangerButton { background: #111; color: white; border-color: #111; }
+.dangerButton:hover { opacity: 0.9; }
 @media (max-width: 720px) {
   .user { grid-template-columns: 34px minmax(0, 1fr); }
   .user > :nth-child(n+3) { grid-column: 2; }
