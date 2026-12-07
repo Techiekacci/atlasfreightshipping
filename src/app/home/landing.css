@@ -2777,6 +2777,7 @@ video {
 
     .reviews {
       padding-block: clamp(3.5rem, 8vw, 6rem);
+      padding-block-start: calc(clamp(3.5rem, 8vw, 6rem) + .75rem);
       background: #f3f6fa;
       color: #0b1f3a;
     }
