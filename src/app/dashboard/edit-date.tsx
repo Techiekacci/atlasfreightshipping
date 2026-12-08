@@ -2,7 +2,6 @@
 
 import { useActionState, useEffect, useId, useRef } from 'react'
 import styles from '../track/tracking.module.css'
-import dashboard from './dashboard.module.css'
 import { editShipmentDates } from './actions'
 
 export function EditDate({ id, trackingNumber, createdAt, eta }: {
@@ -24,14 +23,15 @@ export function EditDate({ id, trackingNumber, createdAt, eta }: {
       <button type="button" className={styles.button} onClick={() => dialog.current?.showModal()}>
         Edit Date
       </button>
-      <dialog ref={dialog} className={dashboard.dialog} aria-labelledby={titleId}>
-        <header className={dashboard.dialogHead}>
+      <dialog ref={dialog} className={`${styles.dialog} ${styles.updateDialog}`} aria-labelledby={titleId}>
+        <header className={styles.updateDialogHeader}>
           <div>
-            <h2 id={titleId}>Edit dates · {trackingNumber}</h2>
+            <h2 id={titleId}>Edit dates</h2>
+            <p>{trackingNumber}</p>
           </div>
-          <button type="button" className={styles.button} onClick={() => dialog.current?.close()}>Close</button>
+          <button type="button" className={styles.updateDialogClose} onClick={() => dialog.current?.close()} aria-label="Close" disabled={pending}>×</button>
         </header>
-        <form action={action} className={dashboard.updateForm}>
+        <form action={action} className={styles.stack}>
           <input type="hidden" name="shipmentId" value={id} />
           <label>Shipment date
             <input name="createdDate" type="date" defaultValue={createdAt ? createdAt.slice(0, 10) : ''} />
