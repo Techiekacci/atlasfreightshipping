@@ -70,12 +70,6 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
             <h2>Delivery progress</h2>
             <div className={styles.noPrint}><PrintButton /></div>
           </div>
-          {eta && (
-            <dl className={styles.eta}>
-              <dt>Estimated delivery</dt>
-              <dd><time dateTime={eta}>{shipmentDate(eta)}</time></dd>
-            </dl>
-          )}
           <ol className={styles.steps} aria-label="Delivery stages">
             {stages.map((stage, index) => {
               const date = history.find(update => update.stage === stage)?.created_at
