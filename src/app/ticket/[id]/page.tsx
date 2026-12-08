@@ -49,10 +49,7 @@ export default async function TicketPage({
       <article className={styles.sheet}>
         <div className={styles.top}>
           <div className={styles.brand}>
-            <svg className={styles.mark} viewBox="0 0 40 40" role="img" aria-label="AtlasFreightShipping logo mark">
-              <rect width="40" height="40" rx="10" fill="#F04A12" />
-              <path d="M12 29 20 11l8 18M15.5 23h9" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Image className={styles.mark} src="/loader-iconmark.png" alt="AtlasFreightShipping logo mark" width={38} height={38} unoptimized />
             <div className={styles.word}>Atlas<b>Freight</b>Shipping</div>
           </div>
           <div className={styles.doc}>Shipping receipt</div>

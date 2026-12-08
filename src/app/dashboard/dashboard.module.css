@@ -232,7 +232,7 @@
   .search { width: 100%; }
   .receipt { font-size: .8125rem; gap: 5px; padding-left: 9px; }
   .receipt span:last-child { width: 25px; height: 25px; }
-  .screen .shipmentActions { flex-wrap: nowrap; gap: 4px; }
+  .screen .shipmentActions { flex-wrap: wrap; gap: 6px; }
   .screen .shipmentActions > :is(a, button) { padding-inline: 6px; font-size: .8125rem; }
   .screen .shipmentActions > .deleteButton { padding-inline-end: 10px; }
 }
