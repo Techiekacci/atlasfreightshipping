@@ -13,7 +13,7 @@ export async function getReceiptTicket(accountId: string, receiptId: string) {
   const client = createSupabaseServiceClient()
   const [{ data: receipt, error }, { data: shipment, error: shipmentError }] = await Promise.all([
     client.from('receipts')
-      .select('number, created_at, sender_name, sender_phone, receiver_name, receiver_phone, items, weight, declared_value, origin, destination, fee')
+      .select('number, created_at, sender_name, sender_address, sender_phone, receiver_name, receiver_address, receiver_phone, items, weight, declared_value, origin, destination, fee')
       .eq('id', receiptId).eq('user_id', accountId).is('voided_at', null).maybeSingle(),
     client.from('shipments').select('id, tracking_number')
       .eq('receipt_id', receiptId).eq('user_id', accountId).is('deleted_at', null).maybeSingle(),

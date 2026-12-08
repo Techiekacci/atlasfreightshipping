@@ -98,6 +98,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 publicDescription={shipment.public_update_description ?? ''}
               />
               <Link className={styles.button} href={`/track/${shipment.tracking_number}`}>Track</Link>
+              <Link className={styles.button} href={`/ticket/${shipment.receipt_id}?print=1`}>Print receipt</Link>
               <Link className={styles.button} href={`/ticket/${shipment.receipt_id}`}>Ticket</Link>
               {account.role === 'user' && <DeleteShipment id={shipment.id} trackingNumber={shipment.tracking_number} />}
             </div>
