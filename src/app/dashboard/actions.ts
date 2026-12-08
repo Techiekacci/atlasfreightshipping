@@ -81,7 +81,7 @@ export async function updateShipment(_state: FormState, form: FormData): Promise
 }
 
 export async function editShipmentDates(_state: FormState, form: FormData): Promise<FormState> {
-  const account = await getActiveAccount(true)
+  const account = await requireAccount(true)
   if (!account) return { error: 'Sign in again to edit shipment dates.' }
 
   const shipmentId = String(form.get('shipmentId') ?? '')
