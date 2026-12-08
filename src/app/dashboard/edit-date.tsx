@@ -40,8 +40,9 @@ export function EditDate({ id, trackingNumber, createdAt, eta }: {
             <input name="arrivalDate" type="date" defaultValue={eta ? eta.slice(0, 10) : ''} />
           </label>
           {state.error && <p className={styles.error} role="alert">{state.error}</p>}
-          <div className={dashboard.dialogActions}>
-            <button type="submit" disabled={pending}>{pending ? 'Saving…' : 'Save dates'}</button>
+          <div className={styles.updateDialogActions}>
+            <button type="button" className={styles.button} onClick={() => dialog.current?.close()} disabled={pending}>Cancel</button>
+            <button type="submit" className={`${styles.button} ${styles.primary}`} disabled={pending}>{pending ? 'Saving…' : 'Save dates'}</button>
           </div>
         </form>
       </dialog>
