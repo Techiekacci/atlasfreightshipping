@@ -85,10 +85,18 @@ export async function POST(request: NextRequest) {
     const createdDate = String(form.get('createdDate') ?? '').trim()
     const arrivalDate = String(form.get('arrivalDate') ?? '').trim()
     if (datePattern.test(createdDate)) {
-      const iso = `${createdDate}T12:00:00Z`
+      const iso = `${createdDate}${new Date().toISOString().slice(10)}`
+      const { data: shipmentRow } = await client
+        .from('shipments')
+        .select('id')
+        .eq('receipt_id', id)
+        .maybeSingle()
       await Promise.all([
         client.from('receipts').update({ created_at: iso }).eq('id', id),
         client.from('shipments').update({ created_at: iso }).eq('receipt_id', id),
+        shipmentRow
+          ? client.from('shipment_updates').update({ created_at: iso }).eq('shipment_id', shipmentRow.id).eq('stage', 'pending')
+          : Promise.resolve(),
       ])
     }
     if (datePattern.test(arrivalDate)) {

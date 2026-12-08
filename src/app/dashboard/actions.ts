@@ -71,21 +71,58 @@ export async function updateShipment(_state: FormState, form: FormData): Promise
   if (data === 'invalid_public_update') return { error: 'Use up to 120 characters for the title and 300 for the description.' }
   if (data !== 'updated') return { error: 'This shipment is unavailable or already delivered.' }
 
-  const arrivalDate = String(form.get('arrivalDate') ?? '').trim()
-  if (/^\d{4}-\d{2}-\d{2}$/.test(arrivalDate)) {
-    await createSupabaseServiceClient()
-      .from('shipments')
-      .update({ eta: `${arrivalDate}T12:00:00Z` })
-      .eq('id', shipmentId)
-      .eq('user_id', account.id)
-  }
-
   revalidatePath('/dashboard')
   if (account.role === 'super_admin') {
     revalidatePath('/admin/shipments')
     revalidatePath(`/admin/shipments/${shipmentId}`)
   }
   revalidatePath('/track/[number]', 'page')
+  return { success: true }
+}
+
+export async function editShipmentDates(_state: FormState, form: FormData): Promise<FormState> {
+  const account = await getActiveAccount(true)
+  if (!account) return { error: 'Sign in again to edit shipment dates.' }
+
+  const shipmentId = String(form.get('shipmentId') ?? '')
+  if (!receiptIdPattern.test(shipmentId)) return { error: 'Shipment not found.' }
+
+  const datePattern = /^\d{4}-\d{2}-\d{2}$/
+  const createdDate = String(form.get('createdDate') ?? '').trim()
+  const arrivalDate = String(form.get('arrivalDate') ?? '').trim()
+  if (createdDate && !datePattern.test(createdDate)) return { error: 'Enter a valid shipment date.' }
+  if (arrivalDate && !datePattern.test(arrivalDate)) return { error: 'Enter a valid arrival date.' }
+
+  const client = createSupabaseServiceClient()
+  const { data: shipment, error: loadError } = await client
+    .from('shipments')
+    .select('id, receipt_id')
+    .eq('id', shipmentId)
+    .eq('user_id', account.id)
+    .is('deleted_at', null)
+    .maybeSingle()
+  if (loadError || !shipment) return { error: 'Shipment not found.' }
+
+  const shipmentUpdates: Record<string, string | null> = {
+    eta: arrivalDate ? `${arrivalDate}T12:00:00Z` : null,
+  }
+  const tasks: PromiseLike<unknown>[] = []
+
+  if (createdDate) {
+    const iso = `${createdDate}${new Date().toISOString().slice(10)}`
+    shipmentUpdates.created_at = iso
+    tasks.push(
+      client.from('receipts').update({ created_at: iso }).eq('id', shipment.receipt_id).eq('user_id', account.id),
+      client.from('shipment_updates').update({ created_at: iso }).eq('shipment_id', shipment.id).eq('stage', 'pending'),
+    )
+  }
+
+  tasks.push(client.from('shipments').update(shipmentUpdates).eq('id', shipment.id).eq('user_id', account.id))
+  await Promise.all(tasks)
+
+  revalidatePath('/dashboard')
+  revalidatePath('/track/[number]', 'page')
+  revalidatePath(`/ticket/${shipment.receipt_id}`)
   return { success: true }
 }
 

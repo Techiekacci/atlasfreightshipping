@@ -62,7 +62,7 @@ export const shipmentPageSize = 20
 export async function getOwnedShipments(userId: string, number: string, status: ShipmentStage | null, page: number) {
   const offset = (page - 1) * shipmentPageSize
   const client = createSupabaseServiceClient()
-  const columns = 'id, receipt_id, tracking_number, status, origin, destination, current_location, eta, receipts!inner(voided_at)'
+  const columns = 'id, receipt_id, tracking_number, status, origin, destination, current_location, eta, created_at, receipts!inner(voided_at)'
   function shipmentsQuery(selection: string) {
     let query = client.from('shipments')
       .select(selection, { count: 'exact' })

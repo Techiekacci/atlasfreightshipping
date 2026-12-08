@@ -5,14 +5,13 @@ import { stages, stageLabels, type ShipmentStage } from '../../lib/shipments/sta
 import styles from '../track/tracking.module.css'
 import { updateShipment } from './actions'
 
-export function UpdateShipment({ id, trackingNumber, stage, currentLocation, publicUpdate, publicDescription, eta }: {
+export function UpdateShipment({ id, trackingNumber, stage, currentLocation, publicUpdate, publicDescription }: {
   id: string
   trackingNumber: string
   stage: ShipmentStage
   currentLocation: string
   publicUpdate: string
   publicDescription: string
-  eta?: string | null
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
@@ -53,9 +52,6 @@ export function UpdateShipment({ id, trackingNumber, stage, currentLocation, pub
               {stage === 'in_transit' && <option value={stage}>In transit (edit update)</option>}
               <option value={nextStage}>{stageLabels[nextStage]}</option>
             </select>
-          </label>
-          <label>Arrival date (optional)
-            <input name="arrivalDate" type="date" defaultValue={eta ? eta.slice(0, 10) : ''} />
           </label>
           {selected === 'in_transit' && (
             <>
