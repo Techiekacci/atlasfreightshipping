@@ -318,13 +318,11 @@
     padding: 18px;
   }
 
-  .head,
-  .parties {
+  .head {
     grid-template-columns: 1fr;
   }
 
-  .trk,
-  .parties > div + div {
+  .trk {
     border-left: 0;
     border-top: 1.5px solid var(--ink);
   }
