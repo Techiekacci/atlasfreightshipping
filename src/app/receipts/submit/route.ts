@@ -80,7 +80,22 @@ export async function POST(request: NextRequest) {
     photo_path: photoPath,
   })
 
-  if (result.data === 'created') return Response.json(ticket, { status: 201 })
+  if (result.data === 'created') {
+    const datePattern = /^\d{4}-\d{2}-\d{2}$/
+    const createdDate = String(form.get('createdDate') ?? '').trim()
+    const arrivalDate = String(form.get('arrivalDate') ?? '').trim()
+    if (datePattern.test(createdDate)) {
+      const iso = `${createdDate}T12:00:00Z`
+      await Promise.all([
+        client.from('receipts').update({ created_at: iso }).eq('id', id),
+        client.from('shipments').update({ created_at: iso }).eq('receipt_id', id),
+      ])
+    }
+    if (datePattern.test(arrivalDate)) {
+      await client.from('shipments').update({ eta: `${arrivalDate}T12:00:00Z` }).eq('receipt_id', id)
+    }
+    return Response.json(ticket, { status: 201 })
+  }
 
   if (result.error) {
     const receipt = await existing()

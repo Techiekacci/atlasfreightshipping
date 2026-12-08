@@ -71,6 +71,15 @@ export async function updateShipment(_state: FormState, form: FormData): Promise
   if (data === 'invalid_public_update') return { error: 'Use up to 120 characters for the title and 300 for the description.' }
   if (data !== 'updated') return { error: 'This shipment is unavailable or already delivered.' }
 
+  const arrivalDate = String(form.get('arrivalDate') ?? '').trim()
+  if (/^\d{4}-\d{2}-\d{2}$/.test(arrivalDate)) {
+    await createSupabaseServiceClient()
+      .from('shipments')
+      .update({ eta: `${arrivalDate}T12:00:00Z` })
+      .eq('id', shipmentId)
+      .eq('user_id', account.id)
+  }
+
   revalidatePath('/dashboard')
   if (account.role === 'super_admin') {
     revalidatePath('/admin/shipments')

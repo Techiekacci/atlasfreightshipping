@@ -100,6 +100,8 @@ export function ReceiptForm({ submissionId, balance, fee, complimentary, service
         <div className={styles.grid}>
           <label className={styles.wide}>Items description<textarea name="items" rows={2} placeholder="What is inside?" maxLength={receiptTextLimits.items} required /></label>
           <label>Weight (kg)<input name="weight" type="number" min=".001" max="99999999.999" step=".001" required /></label>
+          <label>Shipment date<input name="createdDate" type="date" defaultValue={new Date().toISOString().slice(0, 10)} /></label>
+          <label>Arrival date (optional)<input name="arrivalDate" type="date" /></label>
           <div className={`${styles.wide} ${photoStyles.picker}`}>
             <span className={photoStyles.heading}>Package photo (optional)</span>
             {preview && <Image src={preview} alt="Selected package photo" width={240} height={160} className={photoStyles.preview} unoptimized />}

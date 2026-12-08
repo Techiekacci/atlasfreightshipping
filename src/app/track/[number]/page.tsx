@@ -55,6 +55,14 @@ export default async function TrackingPage({ params }: { params: Promise<{ numbe
                 <span>{parties.receiver_address}</span>
               </dd>
             </div>
+            {eta && (
+              <div>
+                <dt>Arrival date</dt>
+                <dd>
+                  <strong><time dateTime={eta}>{shipmentDate(eta)}</time></strong>
+                </dd>
+              </div>
+            )}
           </dl>
         </section>
         <section className={styles.card}>
