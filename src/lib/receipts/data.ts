@@ -15,7 +15,7 @@ export async function getReceiptTicket(accountId: string, receiptId: string) {
     client.from('receipts')
       .select('number, created_at, sender_name, sender_address, sender_phone, receiver_name, receiver_address, receiver_phone, items, weight, declared_value, origin, destination, fee')
       .eq('id', receiptId).eq('user_id', accountId).is('voided_at', null).maybeSingle(),
-    client.from('shipments').select('id, tracking_number')
+    client.from('shipments').select('id, tracking_number, eta')
       .eq('receipt_id', receiptId).eq('user_id', accountId).is('deleted_at', null).maybeSingle(),
   ])
   if (error) throw new Error('Unable to load the receipt.')

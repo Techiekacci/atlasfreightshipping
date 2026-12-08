@@ -62,6 +62,10 @@ export default async function TicketPage({
               <b className={styles.receiptNumber}>{receipt.number}</b>
             </div>
             <div>
+              <small>Arrival date</small>
+              <b>{shipment.eta ? receiptDate.format(new Date(shipment.eta)) : '—'}</b>
+            </div>
+            <div>
               <small>Issue date</small>
               <b>{receiptDate.format(new Date(receipt.created_at))}</b>
             </div>
