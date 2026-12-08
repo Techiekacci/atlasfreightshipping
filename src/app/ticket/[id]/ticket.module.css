@@ -53,6 +53,7 @@
 }
 
 .sheet {
+  box-sizing: border-box;
   width: 100%;
   max-width: 210mm;
   margin: 0 auto;
@@ -63,6 +64,10 @@
   flex-direction: column;
   gap: 14px;
   overflow-wrap: anywhere;
+}
+
+.sheet * {
+  box-sizing: border-box;
 }
 
 .top {
